@@ -38,16 +38,28 @@ dialog img{width:100%;max-height:46vh;object-fit:cover;display:block}
 dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
 .tag{display:inline-block;border:1px solid var(--bd);border-radius:99px;padding:2px 9px;margin:6px 6px 0 0;font-size:13px;color:var(--mu)}
 #x{position:absolute;right:10px;top:10px;border-radius:99px;padding:4px 11px}
+body.out header,body.out .meta,body.out #grid,body.out #fab{display:none}
+#login{display:none;min-height:80vh;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:24px}
+body.out #login{display:flex}
+.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+#fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;font-size:28px;line-height:1;padding:0;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:6}
+form{display:grid;gap:10px;padding:14px 16px 18px}
+label{display:grid;gap:4px;font-size:13px;color:var(--mu)}
+form input,form select,form textarea,.lst input{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;width:100%}
+label.chk{display:flex;align-items:center;gap:8px}label.chk input{width:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#pv{width:100%;max-height:200px;object-fit:cover;border-radius:10px;display:none}
+.lst>div{display:flex;gap:6px;margin:6px 0}.lst .o{max-width:64px}
 </style>
 </head>
-<body>
+<body class="out">
 <header>
   <input type="search" id="q" placeholder="Cerca un gioco…">
   <div class="row">
     <select id="p"><option value="">Giocatori</option></select>
     <select id="t"><option value="">Durata</option></select>
     <select id="s"><option value="name">Nome</option><option value="dur">Durata</option><option value="diff">Difficoltà</option><option value="pl">Più giocatori</option><option value="new">Ultimi aggiunti</option></select>
-    <button id="vb" title="Vista">▦</button>
+    <button id="vb" title="Vista">▦</button><button id="mg" title="Gestisci valori">⚙</button><button id="lo" title="Esci">⎋</button>
   </div>
   <details><summary>Filtri</summary>
     <div class="chips" id="cd"></div><div class="chips" id="ct"></div><div class="chips" id="cc"></div>
@@ -55,15 +67,20 @@ dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
   </details>
 </header>
 <div class="meta"><span id="n"></span> <span id="st"></span></div>
+<div id="login"><h1 style="margin:0">I miei giochi</h1><p class="meta">Accedi per vedere e gestire la tua collezione.</p><button id="gl" class="pri">Accedi con Google</button></div>
 <div id="grid"></div>
+<button id="fab" class="pri" title="Nuovo gioco">+</button>
 <dialog id="m"><button id="x">✕</button><div id="mb"></div></dialog>
+<dialog id="f"></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const SB_URL='https://ucyhbyyooybzpfbkbjnm.supabase.co', SB_KEY='sb_publishable_Rapby3tBs6q9VHF2wjrypg_nYHYDTcQ';
+const sb=supabase.createClient(SB_URL,SB_KEY);
 const $=s=>document.querySelector(s);
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let DIFF={},DMIN=1,DMAX=1,G=[],X=[];
+let DIFF={},DMIN=1,DMAX=1,G=[],X=[],T=[],D=[],C=[],U=null,FX=[],PH=null;
 const F={q:'',p:'',t:'',d:new Set(),ty:new Set(),c:new Set(),o:false};
-const img=n=>`${SB_URL}/storage/v1/object/public/covers/${encodeURIComponent(n||'')}`;
+const img=n=>`${SB_URL}/storage/v1/object/public/covers/${(n||'').split('/').map(encodeURIComponent).join('/')}`;
 const rng=(a,b,u='')=>a===b?a+u:a+'–'+b+u;
 
 function prep(){
@@ -87,32 +104,32 @@ function init(){
   const u=k=>[...new Set(G.flatMap(g=>k==='c'?g._c:[g[k]]).filter(Boolean))].sort((a,b)=>(DIFF[a]||0)-(DIFF[b]||0)||a.localeCompare(b,'it'));
   chips('#cd',u('difficulty'),F.d);chips('#ct',u('type'),F.ty);chips('#cc',u('c'),F.c);
   const mp=Math.max(...G.map(g=>g._mp),1);
-  if($('#p').options.length<2){
-    for(let i=1;i<=mp;i++)$('#p').add(new Option(i+(i===1?' giocatore':' giocatori'),i));
-    for(const t of [20,30,45,60,90,120])$('#t').add(new Option('fino a '+t+'′',t));
-  }
+  const ps=$('#p');ps.length=1;
+  for(let i=1;i<=mp;i++)ps.add(new Option(i+(i===1?' giocatore':' giocatori'),i));
+  ps.value=F.p;
+  if($('#t').options.length<2)for(const t of [20,30,45,60,90,120])$('#t').add(new Option('fino a '+t+'′',t));
   render();
 }
 function render(){
   const q=F.q.toLowerCase(),p=+F.p,t=+F.t;
-  let L=G.filter(g=>(!q||g.name.toLowerCase().includes(q))&&(!p||(g.min_players<=p&&p<=g._mp))&&(!t||g.min_duration<=t)
+  let L=G.filter(g=>(!q||g.title.toLowerCase().includes(q))&&(!p||(g.min_players<=p&&p<=g._mp))&&(!t||g.min_duration<=t)
     &&(!F.d.size||F.d.has(g.difficulty))&&(!F.ty.size||F.ty.has(g.type))&&(!F.c.size||[...F.c].every(c=>g._c.includes(c)))&&(!F.o||g.one_shot));
-  const s=$('#s').value,N=(a,b)=>a.name.localeCompare(b.name,'it');
+  const s=$('#s').value,N=(a,b)=>a.title.localeCompare(b.title,'it');
   const S={name:N,dur:(a,b)=>a.min_duration-b.min_duration||N(a,b),diff:(a,b)=>DIFF[a.difficulty]-DIFF[b.difficulty]||N(a,b),
     pl:(a,b)=>b._mp-a._mp||N(a,b),new:(a,b)=>(b.created_at||'').localeCompare(a.created_at||'')||N(a,b)};
   L.sort(S[s]);
   $('#n').textContent=L.length+' giochi';
   $('#grid').innerHTML=L.map(g=>`<div class="card" data-id="${g.id}"><img loading="lazy" src="${img(g.image_name)}" alt="">
-    <div class="t"><b>${e(g.name)}</b><small>👥 ${rng(g.min_players,g._mp)} · ⏱ ${rng(g.min_duration,g.max_duration,'′')}</small><br>
+    <div class="t"><b>${e(g.title)}</b><small>👥 ${rng(g.min_players,g._mp)} · ⏱ ${rng(g.min_duration,g.max_duration,'′')}</small><br>
     <small>${dot(g)}${e(g.difficulty)}</small></div></div>`).join('')||'<p class="meta">Nessun gioco trovato.</p>';
 }
 $('#grid').onclick=ev=>{
   const c=ev.target.closest('.card');if(!c)return;
   const g=G.find(x=>x.id==c.dataset.id);
-  $('#mb').innerHTML=`<img src="${img(g.image_name)}" alt=""><div class="in"><h2>${e(g.name)}</h2>
+  $('#mb').innerHTML=`<img src="${img(g.image_name)}" alt=""><div class="in"><h2>${e(g.title)}</h2>${g.subtitle?`<div class="meta" style="padding:0">${e(g.subtitle)}</div>`:''}
     <div>${[g.type,g.difficulty,g.one_shot?'One shot':''].filter(Boolean).concat(g._c).map(x=>`<span class="tag">${e(x)}</span>`).join('')}</div>
     <p>👥 ${rng(g.min_players,g.max_players)} giocatori · ⏱ ${rng(g.min_duration,g.max_duration,' min')}</p><p>${e(g.description)}</p>
-    ${g._x.length?'<b>Espansioni</b><ul>'+g._x.map(x=>`<li>${e(x.name)}${x.additional_players?` (+${x.additional_players} giocatori)`:''}</li>`).join('')+'</ul>':''}</div>`;
+    ${g._x.length?'<b>Espansioni</b><ul>'+g._x.map(x=>`<li>${e(x.name)}${x.additional_players?` (+${x.additional_players} giocatori)`:''}</li>`).join('')+'</ul>':''}<div class="row"><button data-a="edit" data-id="${g.id}">Modifica</button><button data-a="del" data-id="${g.id}">Elimina</button></div></div>`;
   $('#m').showModal();
 };
 $('#x').onclick=()=>$('#m').close();
@@ -126,17 +143,102 @@ $('#vb').onclick=ev=>{const l=$('#grid').classList.toggle('list');ev.target.clas
 $('#rs').onclick=()=>{F.q=F.p=F.t='';F.o=false;F.d.clear();F.ty.clear();F.c.clear();$('#q').value=$('#p').value=$('#t').value='';$('#co').classList.remove('on');init()};
 try{if(localStorage.getItem('bgv')==='l')$('#vb').click()}catch{}
 
-async function load(){
-  try{const c=JSON.parse(localStorage.getItem('bg2'));if(c){G=c.g;X=c.x;init()}}catch{}
-  try{
-    const h={apikey:SB_KEY};
-    const [g,x]=await Promise.all(['games?select=*,t:types(name),d:difficulties(name,sort_order),gc:game_categories(c:categories(name))','expansions?select=*'].map(p=>
-      fetch(`${SB_URL}/rest/v1/${p}`,{headers:h}).then(r=>{if(!r.ok)throw r.status;return r.json()})));
-    G=g;X=x;init();
-    try{localStorage.setItem('bg2',JSON.stringify({g,x}))}catch{}
-  }catch(err){$('#st').textContent=G.length?'· offline, dati salvati':'· errore di caricamento ('+err+')'}
+const sorted=l=>[...l].sort((a,b)=>a.sort_order-b.sort_order||a.name.localeCompare(b.name,'it'));
+const opts=(l,s)=>sorted(l).map(x=>`<option value="${x.id}"${x.id===s?' selected':''}>${e(x.name)}</option>`).join('');
+const ck=r=>{if(r.error)throw r.error.message};
+const shrink=f=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,600/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):ko('Conversione immagine non riuscita'),'image/jpeg',.82)};i.onerror=()=>ko('Immagine non leggibile');i.src=URL.createObjectURL(f)});
+const rx=()=>{$('#fx').innerHTML=FX.map((x,i)=>`<div><span style="flex:1">${e(x.name)} (+${x.additional_players})</span><button type="button" data-i="${i}">✕</button></div>`).join('')};
+
+function openForm(g){
+  g=g||{};PH=null;FX=(g._x||[]).map(x=>({...x}));
+  const cs=new Set((g.gc||[]).map(x=>x.category_id)),F2=$('#f');
+  F2.onchange=F2.onclick=null;
+  F2.innerHTML=`<form id="gf"><h2 style="margin:0">${g.id?'Modifica gioco':'Nuovo gioco'}</h2>
+  <label>Copertina (scatta o scegli dalla libreria)<img id="pv" alt="" ${g.image_name?`src="${img(g.image_name)}" style="display:block"`:''}><input type="file" id="ph" accept="image/*"></label>
+  <label>Titolo<input name="title" required value="${e(g.title)}"></label>
+  <label>Sottotitolo<input name="subtitle" value="${e(g.subtitle)}"></label>
+  <div class="two"><label>Giocatori min<input name="min_players" type="number" min="1" required value="${g.min_players??''}"></label><label>Giocatori max<input name="max_players" type="number" min="1" required value="${g.max_players??''}"></label></div>
+  <div class="two"><label>Durata min (′)<input name="min_duration" type="number" min="1" required value="${g.min_duration??''}"></label><label>Durata max (′)<input name="max_duration" type="number" min="1" required value="${g.max_duration??''}"></label></div>
+  <div class="two"><label>Tipo<select name="type_id" required>${opts(T,g.type_id)}</select></label><label>Difficoltà<select name="difficulty_id" required>${opts(D,g.difficulty_id)}</select></label></div>
+  <label>Categorie</label><div class="chips" id="fc">${sorted(C).map(c=>`<button type="button" data-c="${c.id}" class="${cs.has(c.id)?'on':''}">${e(c.name)}</button>`).join('')}</div>
+  <label class="chk"><input type="checkbox" name="one_shot" ${g.one_shot?'checked':''}> One shot</label>
+  <label>Descrizione<textarea name="description" rows="4">${e(g.description)}</textarea></label>
+  <div class="lst"><b>Espansioni</b><div id="fx" style="display:block"></div><div><input id="xn" placeholder="Nome espansione"><input id="xp" class="o" type="number" min="0" placeholder="+giocatori" style="max-width:96px"><button type="button" id="xa">+</button></div></div>
+  <div class="row"><button type="button" id="fcn">Annulla</button><button class="pri" id="fs">Salva</button></div><div class="meta" id="fm" style="padding:0"></div></form>`;
+  rx();
+  $('#fc').onclick=ev=>{if(ev.target.dataset.c)ev.target.classList.toggle('on')};
+  $('#xa').onclick=()=>{const n=$('#xn').value.trim();if(!n)return;FX.push({name:n,additional_players:+$('#xp').value||0});$('#xn').value=$('#xp').value='';rx()};
+  $('#fx').onclick=ev=>{if(ev.target.dataset.i!=null){FX.splice(+ev.target.dataset.i,1);rx()}};
+  $('#ph').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{PH=await shrink(f);$('#pv').src=URL.createObjectURL(PH);$('#pv').style.display='block'}catch(err){$('#fm').textContent='Errore: '+err}};
+  $('#fcn').onclick=()=>F2.close();
+  $('#gf').onsubmit=ev=>{ev.preventDefault();save(g)};
+  F2.showModal();
 }
-load();
+async function save(g){
+  const f=new FormData($('#gf')),fm=$('#fm'),btn=$('#fs');btn.disabled=true;fm.textContent='Salvataggio…';
+  try{
+    const row={title:f.get('title').trim(),subtitle:f.get('subtitle').trim()||null,min_players:+f.get('min_players'),max_players:+f.get('max_players'),
+      min_duration:+f.get('min_duration'),max_duration:+f.get('max_duration'),type_id:+f.get('type_id'),difficulty_id:+f.get('difficulty_id'),
+      one_shot:f.has('one_shot'),description:f.get('description').trim()||null};
+    if(row.min_players>row.max_players||row.min_duration>row.max_duration)throw 'I valori minimi non possono superare i massimi';
+    if(PH){const p=`${U.id}/${crypto.randomUUID()}.jpg`;ck(await sb.storage.from('covers').upload(p,PH,{contentType:'image/jpeg'}));row.image_name=p}
+    let id=g.id;
+    if(id)ck(await sb.from('games').update(row).eq('id',id));
+    else{const r=await sb.from('games').insert(row).select('id').single();ck(r);id=r.data.id}
+    ck(await sb.from('game_categories').delete().eq('game_id',id));
+    const cs=[...document.querySelectorAll('#fc .on')].map(b=>({game_id:id,category_id:+b.dataset.c}));
+    if(cs.length)ck(await sb.from('game_categories').insert(cs));
+    const keep=new Set(FX.filter(x=>x.id).map(x=>x.id)),rm=(g._x||[]).map(x=>x.id).filter(i=>!keep.has(i));
+    if(rm.length)ck(await sb.from('expansions').delete().in('id',rm));
+    const nx=FX.filter(x=>!x.id).map(x=>({name:x.name,additional_players:x.additional_players,base_game_id:id}));
+    if(nx.length)ck(await sb.from('expansions').insert(nx));
+    if(PH&&g.image_name?.includes('/'))sb.storage.from('covers').remove([g.image_name]);
+    $('#f').close();load();
+  }catch(err){fm.textContent='Errore: '+(err.message||err);btn.disabled=false}
+}
+async function del(id){
+  const g=G.find(x=>x.id==id);
+  const r=await sb.from('games').delete().eq('id',id);
+  if(r.error){alert('Errore: '+r.error.message);return}
+  if(g.image_name?.includes('/'))sb.storage.from('covers').remove([g.image_name]);
+  $('#m').close();load();
+}
+function openLists(){
+  const sec=(t,k,l)=>`<h3>${t}</h3><div class="lst" data-k="${k}">${sorted(l).map(x=>`<div data-id="${x.id}"><input class="n" value="${e(x.name)}"><input class="o" type="number" value="${x.sort_order}"><button class="x">✕</button></div>`).join('')}<div><input class="n" placeholder="Nuovo valore"><input class="o" type="number" placeholder="ord."><button class="a">+</button></div></div>`;
+  const L=$('#f');
+  L.innerHTML=`<div style="padding:14px 16px 18px"><h2 style="margin:0">Gestisci valori</h2><p class="meta" style="padding:0">Modifica un nome o l’ordine ed esci dal campo per salvare. Il numero è l’ordine (nelle difficoltà, 1 = più facile).</p>${sec('Tipi','types',T)}${sec('Difficoltà','difficulties',D)}${sec('Categorie','categories',C)}<div class="row"><button id="lx" class="pri">Chiudi</button></div><div class="meta" id="lm" style="padding:0"></div></div>`;
+  const run=async(p,re)=>{const r=await p;if(r.error){$('#lm').textContent='Errore: '+(r.error.code==='23503'?'valore ancora in uso da qualche gioco':r.error.message);return}await load();if(re)openLists()};
+  L.onchange=ev=>{const r=ev.target.closest('[data-id]'),k=ev.target.closest('[data-k]')?.dataset.k;if(!r||!k)return;
+    const n=r.querySelector('.n').value.trim();if(n)run(sb.from(k).update({name:n,sort_order:+r.querySelector('.o').value||0}).eq('id',r.dataset.id))};
+  L.onclick=ev=>{const b=ev.target;if(b.id==='lx'){L.close();return}
+    const r=b.closest('[data-k] > div'),k=b.closest('[data-k]')?.dataset.k;if(!r||!k)return;
+    if(b.classList.contains('x')&&confirm('Eliminare questo valore?'))run(sb.from(k).delete().eq('id',r.dataset.id),1);
+    if(b.classList.contains('a')){const n=r.querySelector('.n').value.trim();if(n)run(sb.from(k).insert({name:n,sort_order:+r.querySelector('.o').value||0}),1)}};
+  if(!L.open)L.showModal();
+}
+$('#fab').onclick=()=>openForm();
+$('#mg').onclick=openLists;
+$('#mb').onclick=ev=>{const a=ev.target.dataset.a,id=ev.target.dataset.id;
+  if(a==='edit'){$('#m').close();openForm(G.find(x=>x.id==id))}
+  if(a==='del'&&confirm('Eliminare questo gioco?'))del(id)};
+$('#gl').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+$('#lo').onclick=()=>sb.auth.signOut();
+
+async function load(){
+  try{const c=JSON.parse(localStorage.getItem('bg3'+U.id));if(c&&!G.length){G=c.g;X=c.x;T=c.t;D=c.d;C=c.c;init()}}catch{}
+  try{
+    const q=(t,x)=>sb.from(t).select(x).then(r=>{if(r.error)throw r.error.message;return r.data});
+    [G,X,T,D,C]=await Promise.all([q('games','*,t:types(name),d:difficulties(name,sort_order),gc:game_categories(category_id,c:categories(name))'),
+      q('expansions','*'),q('types','*'),q('difficulties','*'),q('categories','*')]);
+    init();$('#st').textContent='';
+    try{localStorage.setItem('bg3'+U.id,JSON.stringify({g:G,x:X,t:T,d:D,c:C}))}catch{}
+  }catch(err){$('#st').textContent=G.length?'· offline, dati salvati':'· errore ('+err+')'}
+}
+sb.auth.onAuthStateChange((ev,ses)=>{
+  const u=ses?.user||null;if((u&&U&&u.id===U.id)||(!u&&!U))return;
+  U=u;document.body.classList.toggle('out',!U);
+  if(U)setTimeout(load,0);else{G=[];X=[];T=[];D=[];C=[];$('#grid').innerHTML=''}
+});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
