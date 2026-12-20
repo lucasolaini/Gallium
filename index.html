@@ -122,6 +122,7 @@ dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
 #mb{outline:none;flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 18px 22px}
 .ib{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
 .ib>div{border:1px solid var(--bd);border-radius:var(--r);padding:10px 12px}
+.ib .pb{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}.pbb{display:flex;gap:8px}
 .ib small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-bottom:2px}
 .ib b{font-size:18px;font-weight:700}
 #mb h3{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
@@ -254,7 +255,7 @@ function showDetail(g){
   CUR=g;
   $('#mt').innerHTML=`<h2>${e(g.title)}</h2>${g.subtitle?`<div>${e(g.subtitle)}</div>`:''}`;
   $('#mi').innerHTML=g.image_name?`<img src="${img(g.image_name)}" alt="">`:e((g.title||'?')[0].toUpperCase());
-  $('#mb').innerHTML=`<div class="ib"><div><small>Giocatori</small><b>${rng(g.min_players,g.max_players)}</b></div><div><small>Durata</small><b>${rng(g.min_duration,g.max_duration,' min')}</b></div></div>
+  $('#mb').innerHTML=`<div class="ib"><div><small>Giocatori</small><b>${rng(g.min_players,g.max_players)}</b></div><div><small>Durata</small><b>${rng(g.min_duration,g.max_duration,' min')}</b></div><div class="pb"><div><small>Partite giocate</small><b id="pc">${g._pc||0}</b></div><div class="pbb"><button class="sx" data-pm="-1" aria-label="Meno una partita"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button><button class="sx" data-pm="1" aria-label="Più una partita"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div></div></div>
     ${g.description?`<h3>Descrizione</h3><p>${e(g.description)}</p>`:''}
     ${g._x.length?'<h3>Espansioni</h3>'+g._x.map(x=>`<div class="xl" data-x="${x.id}"><span>${e(x.name)}</span><span>${x.additional_players?`+${x.additional_players} giocatori`:''}</span></div>`).join(''):''}`;
   $('#mb').scrollTop=0;$('#m').showModal();
@@ -268,7 +269,8 @@ $('#grid').onclick=ev=>{
 };
 $('#x').onclick=()=>$('#m').close();
 $('#ax').onclick=()=>{if(CUR){$('#m').close();openXForm(null,CUR)}};
-$('#mb').onclick=ev=>{const d=ev.target.closest('[data-x]');if(d&&CUR){const x=CUR._x.find(q=>q.id==d.dataset.x);if(x){$('#m').close();openXForm(x,CUR)}}};
+$('#mb').onclick=ev=>{const pm=ev.target.closest('[data-pm]');if(pm&&CUR){+pm.dataset.pm>0?addPlay(CUR.id):delPlay(CUR.id);return}
+  const d=ev.target.closest('[data-x]');if(d&&CUR){const x=CUR._x.find(q=>q.id==d.dataset.x);if(x){$('#m').close();openXForm(x,CUR)}}};
 $('#ed').onclick=()=>{if(CUR){$('#m').close();openForm(G.find(x=>x.id==CUR.id))}};
 $('#m').onclick=ev=>{if(ev.target.id==='m')$('#m').close()};
 $('#q').oninput=ev=>{F.q=ev.target.value;$('#qx').hidden=!F.q;render()};
@@ -427,17 +429,16 @@ const IC={
  chk:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.6 2.6L16 9.6"/></svg>',
  up:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>',
  down:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'};
-function toast(msg,undo){
+function toast(msg){
   const box=$('#toasts'),t=document.createElement('div');t.className='toast';
-  t.innerHTML=`<span>${e(msg)}</span>${undo?`<button aria-label="Annulla">${XI}</button>`:''}`;
+  t.innerHTML=`<span>${e(msg)}</span>`;
   const kill=()=>{if(!t.isConnected||t.classList.contains('out'))return;t.classList.add('out');setTimeout(()=>t.remove(),220)};
-  const h=setTimeout(kill,5000);
-  if(undo)t.querySelector('button').onclick=()=>{clearTimeout(h);kill();undo()};
+  setTimeout(kill,4000);
   box.append(t);
   while(box.children.length>8)box.firstChild.remove();
 }
 const paintFav=g=>document.querySelectorAll(`[data-fav="${g.id}"]`).forEach(b=>b.classList.toggle('on',!!g.is_favorite));
-const paintPlay=g=>document.querySelectorAll(`[data-play="${g.id}"] i`).forEach(i=>i.textContent=g._pc||'');
+const paintPlay=g=>{document.querySelectorAll(`[data-play="${g.id}"] i`).forEach(i=>i.textContent=g._pc||'');if(CUR&&CUR.kind==='g'&&CUR.id==g.id&&$('#pc'))$('#pc').textContent=g._pc};
 async function setFav(g,v){
   g.is_favorite=v;paintFav(g);
   const r=await sb.from('games').update({is_favorite:v}).eq('id',g.id);
@@ -447,20 +448,22 @@ async function setFav(g,v){
 function toggleFav(id){
   const g=G.find(x=>x.id==id);if(!g)return;
   const v=!g.is_favorite;
-  toast(v?'Aggiunto ai preferiti: '+g.title:'Rimosso dai preferiti: '+g.title,()=>setFav(g,!v));
+  toast(v?'Aggiunto ai preferiti: '+g.title:'Rimosso dai preferiti: '+g.title);
   setFav(g,v);
 }
 function addPlay(id){
   const g=G.find(x=>x.id==id);if(!g)return;
-  g._pc++;paintPlay(g);
-  const p=(async()=>await sb.from('plays').insert({game_id:g.id}).select('id').single())();
-  p.then(r=>{if(r.error){g._pc--;paintPlay(g);toast('Errore: '+r.error.message)}});
-  toast('Partita registrata: '+g.title,async()=>{
-    const r=await p;if(r.error)return;
-    const d=await sb.from('plays').delete().eq('id',r.data.id);
-    if(d.error){toast('Errore: '+d.error.message);return}
-    g._pc--;paintPlay(g);
-  });
+  g._pc++;paintPlay(g);toast('Partita registrata: '+g.title);
+  (async()=>await sb.from('plays').insert({game_id:g.id}))().then(r=>{if(r.error){g._pc--;paintPlay(g);toast('Errore: '+r.error.message)}});
+}
+async function delPlay(id){
+  const g=G.find(x=>x.id==id);if(!g||g._pc<=0)return;
+  g._pc--;paintPlay(g);toast('Partita rimossa: '+g.title);
+  const fail=m=>{g._pc++;paintPlay(g);toast('Errore: '+m)};
+  const q=await sb.from('plays').select('id').eq('game_id',g.id).order('played_at',{ascending:false}).limit(1);
+  if(q.error||!q.data?.length)return fail(q.error?.message||'nessuna partita trovata');
+  const d=await sb.from('plays').delete().eq('id',q.data[0].id);
+  if(d.error)fail(d.error.message);
 }
 const sorted=l=>[...l].sort((a,b)=>a.sort_order-b.sort_order||a.name.localeCompare(b.name,'it'));
 const opts=(l,s)=>sorted(l).map(x=>`<option value="${x.id}"${x.id===s?' selected':''}>${e(x.name)}</option>`).join('');
