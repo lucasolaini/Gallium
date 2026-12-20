@@ -26,7 +26,7 @@ select{flex:1;min-width:0}
 .meta{color:var(--mu);font-size:13px;padding:8px 14px}.meta:empty{display:none}
 #top{position:fixed;top:0;left:0;right:0;z-index:20}
 #hd{background:var(--plum);color:var(--on);padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
-#hd h1{margin:0;font-size:20px;font-weight:800}
+#hd h1{margin:0;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 #sr{position:fixed;left:14px;right:14px;z-index:15;display:flex;gap:10px;transition:transform .28s ease,opacity .28s ease}
 .sbox{flex:1;min-width:0;height:48px;display:flex;align-items:center;background:var(--card);border-radius:var(--r);box-shadow:0 6px 18px rgba(50,0,75,.2);padding:0 6px 0 18px}
 .sbox input{flex:1;min-width:0;height:100%;border:0;background:none;padding:0;outline:none;font-size:16px;-webkit-appearance:none;appearance:none}
@@ -56,7 +56,7 @@ main{padding-bottom:20px}
 .toast{pointer-events:auto;background:var(--card);color:var(--plum);border:1px solid var(--plum);border-radius:var(--r);padding:12px 16px;display:flex;justify-content:space-between;gap:16px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:opacity .2s,transform .2s;animation:tin .22s ease}
 .toast.out{opacity:0;transform:translateY(-6px)}
 @keyframes tin{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
-.toast button{background:none;border:0;color:var(--plum);font-weight:700;padding:0}
+.toast button{flex:none;background:none;border:0;color:var(--plum);padding:0;display:grid;place-items:center;width:24px;height:24px}
 body.hide #sr{transform:translateY(-72px);opacity:0;pointer-events:none}
 body.hide #tabs{transform:translate(-50%,calc(100% + 30px))}
 body.hide #fab{transform:translateY(calc(var(--tb) + 140px))}
@@ -78,6 +78,7 @@ body.lock{overflow:hidden}
 .seg button.on{background:var(--ac);border-color:var(--ac);color:var(--on)}
 .sel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sel select:invalid,.sel select.ph{color:var(--mu)}
+.fm select{-webkit-appearance:none;appearance:none;padding-right:36px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2332004B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center}
 .sel select{height:44px;border-radius:var(--r);font-size:16px;padding:0 36px 0 12px;-webkit-appearance:none;appearance:none;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2332004B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center}
 .cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .cg button{height:44px;min-width:0;border-radius:var(--r);padding:0 6px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -92,26 +93,39 @@ dialog img{width:100%;max-height:46vh;object-fit:cover;display:block}
 dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
 .tag{display:inline-block;border:1px solid var(--bd);border-radius:var(--r);padding:2px 9px;margin:6px 6px 0 0;font-size:13px;color:var(--mu)}
 #m[open]{display:flex;flex-direction:column;max-height:88vh;max-height:88dvh;overflow:hidden}
-.dh{display:flex;align-items:flex-start;gap:6px;padding:14px 14px 12px 18px}
-.dt{flex:1;min-width:0}.dt h2{margin:0;font-size:22px;font-weight:800;line-height:1.2}.dt div{color:var(--mu);font-size:15px;margin-top:2px}
+.dh{flex:none;display:flex;align-items:flex-start;gap:6px;padding:14px 14px 12px 18px}
+.dt{flex:1;min-width:0;overflow-wrap:anywhere}.dt h2{margin:0;font-size:22px;font-weight:800;line-height:1.2}.dt div{color:var(--mu);font-size:15px;margin-top:2px}
 #m .dh .sx{flex:none}
-#mi{flex:none;height:26vh;height:26dvh;background:var(--bd);display:grid;place-items:center;color:var(--mu);font-weight:700;font-size:56px}
-#mi img{width:100%;height:100%;max-height:none;object-fit:cover}
-#mb{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 18px 22px}
+#mi{flex:none;position:relative;overflow:hidden;height:26vh;height:26dvh;background:var(--bd);display:grid;place-items:center;color:var(--mu);font-weight:700;font-size:56px}
+#mi img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover}
+#mb{outline:none;flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 18px 22px}
 .ib{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
 .ib>div{border:1px solid var(--bd);border-radius:var(--r);padding:10px 12px}
 .ib small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-bottom:2px}
 .ib b{font-size:18px;font-weight:700}
 #mb h3{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
 #mb p{margin:0 0 18px;line-height:1.5;white-space:pre-line}
-.xl{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--bd);border-radius:var(--r);margin-bottom:8px}
+.xl{cursor:pointer;display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--bd);border-radius:var(--r);margin-bottom:8px}
 .xl span:last-child{color:var(--mu);white-space:nowrap}
 body.out #top,body.out #sr,body.out #tabs,body.out main,body.out #fab{display:none}
 #login{display:none;min-height:80vh;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:24px}
 body.out #login{display:flex}
 .pri{background:var(--ac);border-color:var(--ac);color:var(--on)}
 #fab{position:fixed;transition:transform .28s ease;right:14px;bottom:calc(var(--tbb) + var(--tb) + 10px);width:44px;height:44px;border-radius:var(--r);padding:0;display:grid;place-items:center;box-shadow:0 6px 18px rgba(50,0,75,.35);z-index:6}
-form{display:grid;gap:10px;padding:14px 16px 18px}
+#f[open]{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh;overflow:hidden}
+.fm{display:flex;flex-direction:column;min-height:0;padding:0;gap:0}
+.fb{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 18px 20px;display:grid;gap:20px;align-content:start}
+.fld h3{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.fm input:not([type=file]),.fm select,.fm textarea{font:inherit;font-size:16px;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);padding:0 12px;height:44px;width:100%;box-sizing:border-box}
+.fm input:disabled{opacity:.7}
+.fm textarea{height:auto;padding:10px 12px;resize:vertical}
+.fm .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cov{position:relative;height:150px;border-radius:var(--r);overflow:hidden;background:var(--bd);display:grid;place-items:center}
+.cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}.cov img.on{display:block}
+.cbtn{position:relative;display:inline-block;padding:11px 16px;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);font-weight:600;font-size:15px;color:var(--tx);cursor:pointer;box-shadow:0 4px 12px rgba(50,0,75,.2)}
+.cbtn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.dng{height:44px;color:#a3123a;border-color:#a3123a;background:none;font-weight:600}
+.sf.col{flex-direction:column;gap:8px}.sf.col button{flex:none}
 label{display:grid;gap:4px;font-size:13px;color:var(--mu)}
 form input,form select,form textarea,.lst input{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;width:100%}
 label.chk{display:flex;align-items:center;gap:8px}label.chk input{width:auto}
@@ -132,7 +146,7 @@ label.chk{display:flex;align-items:center;gap:8px}label.chk input{width:auto}
 <div id="toasts"></div>
 <div id="login"><h1 style="margin:0;font-weight:800">I miei giochi</h1><p class="meta">Accedi per vedere e gestire la tua collezione.</p><button id="gl" class="pri">Accedi con Google</button></div>
 <button id="fab" class="pri" title="Nuovo gioco"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-<dialog id="m"><div class="dh"><div class="dt" id="mt"></div><button class="sx" id="ed" aria-label="Modifica"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><button class="sx" id="x" aria-label="Chiudi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="mi"></div><div id="mb"></div></dialog>
+<dialog id="m"><div class="dh"><div class="dt" id="mt"></div><button class="sx" id="ax" aria-label="Aggiungi espansione"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button class="sx" id="ed" aria-label="Modifica"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><button class="sx" id="x" aria-label="Chiudi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="mi"></div><div id="mb" tabindex="-1" autofocus></div></dialog>
 <dialog id="f"></dialog>
 <div id="bk"></div>
 <div class="sheet" id="fsh" role="dialog" aria-label="Filtra per"><div class="sh"><h2>Filtra Per</h2><button class="sx" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -146,7 +160,7 @@ const sb=supabase.createClient(SB_URL,SB_KEY);
 const $=s=>document.querySelector(s);
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let DIFF={},DMIN=1,DMAX=1,G=[],X=[],T=[],D=[],C=[],I=[],U=null,FX=[],PH=null;
-const F={q:'',box:new Set(),pmin:'',pmax:'',dmin:'',dmax:'',os:new Set(),pl:new Set(),d:new Set(),ty:new Set(),c:new Set(),sk:'name',sd:1};
+const F={q:'',box:new Set(['g']),pmin:'',pmax:'',dmin:'',dmax:'',os:new Set(),pl:new Set(),d:new Set(),ty:new Set(),c:new Set(),sk:'name',sd:1};
 const img=n=>`${SB_URL}/storage/v1/object/public/covers/${(n||'').split('/').map(encodeURIComponent).join('/')}`;
 const rng=(a,b,u='')=>a===b?a+u:a+'–'+b+u;
 
@@ -200,12 +214,12 @@ function render(){
   const L=I.filter(it=>(!F.box.size||F.box.has(it.kind))&&(!q||it.title.toLowerCase().includes(q))
     &&it._mp>=p0&&it.min_players<=p1&&it.max_duration>=d0&&it.min_duration<=d1
     &&(!F.os.size||F.os.has(it.one_shot?'one':'multi'))&&(!F.pl.size||F.pl.has(it._pc>0?'done':'never'))
-    &&(!F.d.size||F.d.has(it.difficulty))&&(!F.ty.size||F.ty.has(it.type))&&(!F.c.size||[...F.c].every(c=>it._c.includes(c))));
+    &&(!F.d.size||F.d.has(it.difficulty))&&(!F.ty.size||F.ty.has(it.type))&&(!F.c.size||[...F.c].some(c=>it._c.includes(c))));
   const N=(a,b)=>a.title.localeCompare(b.title,'it');
   const K={name:N,dur:(a,b)=>a.min_duration-b.min_duration||a.max_duration-b.max_duration,pl:(a,b)=>a._mp-b._mp||a.min_players-b.min_players,
     diff:(a,b)=>(DIFF[a.difficulty]??0)-(DIFF[b.difficulty]??0),new:(a,b)=>(a.created_at||'').localeCompare(b.created_at||'')};
   L.sort((a,b)=>F.sd*K[F.sk](a,b)||N(a,b));
-  $('#fb').classList.toggle('on',!!(F.box.size||F.pmin!==''||F.pmax!==''||F.dmin!==''||F.dmax!==''||F.os.size||F.pl.size||F.d.size||F.ty.size||F.c.size));
+  $('#fb').classList.toggle('on',!!((F.box.size&&!(F.box.size===1&&F.box.has('g')))||F.pmin!==''||F.pmax!==''||F.dmin!==''||F.dmax!==''||F.os.size||F.pl.size||F.d.size||F.ty.size||F.c.size));
   const th=g=>g.image_name?`<img class="th" loading="lazy" src="${img(g.image_name)}" alt="">`:`<div class="th">${e((g.title||'?')[0].toUpperCase())}</div>`;
   $('#grid').innerHTML=L.map(g=>`<div class="card" data-k="${g.kind}${g.id}">${th(g)}<div class="tx"><b>${e(g.title)}</b>${g.subtitle?`<small>${e(g.subtitle)}</small>`:''}</div>${g.kind==='g'?`<div class="act"><button class="st${g.is_favorite?' on':''}" data-fav="${g.id}" aria-label="Preferito">${IC.star}</button><button class="pl" data-play="${g.id}" aria-label="Segna come giocato">${IC.chk}<i>${g._pc||''}</i></button></div>`:''}</div>`).join('');
 }
@@ -216,7 +230,7 @@ function showDetail(g){
   $('#mi').innerHTML=g.image_name?`<img src="${img(g.image_name)}" alt="">`:e((g.title||'?')[0].toUpperCase());
   $('#mb').innerHTML=`<div class="ib"><div><small>Giocatori</small><b>${rng(g.min_players,g.max_players)}</b></div><div><small>Durata</small><b>${rng(g.min_duration,g.max_duration,' min')}</b></div></div>
     ${g.description?`<h3>Descrizione</h3><p>${e(g.description)}</p>`:''}
-    ${g._x.length?'<h3>Espansioni</h3>'+g._x.map(x=>`<div class="xl"><span>${e(x.name)}</span><span>${x.additional_players?`+${x.additional_players} giocatori`:''}</span></div>`).join(''):''}`;
+    ${g._x.length?'<h3>Espansioni</h3>'+g._x.map(x=>`<div class="xl" data-x="${x.id}"><span>${e(x.name)}</span><span>${x.additional_players?`+${x.additional_players} giocatori`:''}</span></div>`).join(''):''}`;
   $('#mb').scrollTop=0;$('#m').showModal();
 }
 $('#grid').onclick=ev=>{
@@ -227,6 +241,8 @@ $('#grid').onclick=ev=>{
   if(it)showDetail(it.kind==='g'?it:it.base);
 };
 $('#x').onclick=()=>$('#m').close();
+$('#ax').onclick=()=>{if(CUR){$('#m').close();openXForm(null,CUR)}};
+$('#mb').onclick=ev=>{const d=ev.target.closest('[data-x]');if(d&&CUR){const x=CUR._x.find(q=>q.id==d.dataset.x);if(x){$('#m').close();openXForm(x,CUR)}}};
 $('#ed').onclick=()=>{if(CUR){$('#m').close();openForm(G.find(x=>x.id==CUR.id))}};
 $('#m').onclick=ev=>{if(ev.target.id==='m')$('#m').close()};
 $('#q').oninput=ev=>{F.q=ev.target.value;$('#qx').hidden=!F.q;render()};
@@ -271,7 +287,7 @@ $('#fbody').onchange=ev=>{
   const [lo,hi]=k[0]==='p'?['pmin','pmax']:['dmin','dmax'];
   if(FD[lo]!==''&&FD[hi]!==''&&+FD[lo]>+FD[hi]){const o=k===lo?hi:lo;FD[o]=FD[k];$(`[data-r=${o}]`).value=FD[o];$(`[data-r=${o}]`).classList.remove('ph')}
 };
-$('#frs').onclick=()=>{for(const k of ['box','os','pl','d','ty','c'])FD[k].clear();FD.pmin=FD.pmax=FD.dmin=FD.dmax='';buildFilters()};
+$('#frs').onclick=()=>{for(const k of ['box','os','pl','d','ty','c'])FD[k].clear();FD.box.add('g');FD.pmin=FD.pmax=FD.dmin=FD.dmax='';buildFilters()};
 $('#sbody').onclick=ev=>{const b=ev.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;
   if(SD.sk===k)SD.sd*=-1;else{SD.sk=k;SD.sd=k==='new'?-1:1}
   buildSort()};
@@ -290,7 +306,7 @@ const IC={
  down:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'};
 function toast(msg,undo){
   const box=$('#toasts'),t=document.createElement('div');t.className='toast';
-  t.innerHTML=`<span>${e(msg)}</span>${undo?'<button>Annulla</button>':''}`;
+  t.innerHTML=`<span>${e(msg)}</span>${undo?`<button aria-label="Annulla">${XI}</button>`:''}`;
   const kill=()=>{if(!t.isConnected||t.classList.contains('out'))return;t.classList.add('out');setTimeout(()=>t.remove(),220)};
   const h=setTimeout(kill,5000);
   if(undo)t.querySelector('button').onclick=()=>{clearTimeout(h);kill();undo()};
@@ -327,74 +343,89 @@ const sorted=l=>[...l].sort((a,b)=>a.sort_order-b.sort_order||a.name.localeCompa
 const opts=(l,s)=>sorted(l).map(x=>`<option value="${x.id}"${x.id===s?' selected':''}>${e(x.name)}</option>`).join('');
 const ck=r=>{if(r.error)throw r.error.message};
 const shrink=f=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,600/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):ko('Conversione immagine non riuscita'),'image/jpeg',.82)};i.onerror=()=>ko('Immagine non leggibile');i.src=URL.createObjectURL(f)});
-const rx=()=>{$('#fx').innerHTML=FX.map((x,i)=>`<div><span style="flex:1">${e(x.name)} (+${x.additional_players})</span><button type="button" data-i="${i}" aria-label="Rimuovi">−</button></div>`).join('')};
 
+const XI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const fld=(t,h)=>`<div class="fld"><h3>${t}</h3>${h}</div>`;
+const covBox=(g,lab)=>`<div class="cov" id="cov"><img id="pv" alt="" ${g.image_name?`src="${img(g.image_name)}" class="on"`:''}><label class="cbtn">${lab}<input type="file" id="ph" accept="image/*"></label></div>`;
+const fhead=t=>`<div class="dh"><div class="dt"><h2>${t}</h2></div><button type="button" class="sx" id="fcn" aria-label="Chiudi">${XI}</button></div>`;
+const ffoot='<div class="sf col"><div class="meta" id="fm" style="padding:0"></div><button class="pri" id="fs">Salva</button></div>';
+function bindCover(){
+  $('#ph').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{PH=await shrink(f);$('#pv').src=URL.createObjectURL(PH);$('#pv').classList.add('on')}catch(err){$('#fm').textContent='Errore: '+err}};
+  $('#fcn').onclick=()=>$('#f').close();
+}
+async function reopen(id){await load();const it=I.find(x=>x.kind==='g'&&x.id==id);if(it)showDetail(it)}
 function openForm(g){
-  g=g||{};PH=null;FX=(g._x||[]).map(x=>({...x}));
+  g=g||{};PH=null;
   const cs=new Set((g.gc||[]).map(x=>x.category_id)),F2=$('#f');
   F2.onchange=F2.onclick=null;
-  F2.innerHTML=`<form id="gf"><h2 style="margin:0">${g.id?'Modifica gioco':'Nuovo gioco'}</h2>
-  <label>Copertina (scatta o scegli dalla libreria)<img id="pv" alt="" ${g.image_name?`src="${img(g.image_name)}" style="display:block"`:''}><input type="file" id="ph" accept="image/*"></label>
-  <label>Titolo<input name="title" required value="${e(g.title)}"></label>
-  <label>Sottotitolo<input name="subtitle" value="${e(g.subtitle)}"></label>
-  <div class="two"><label>Giocatori min<input name="min_players" type="number" min="1" required value="${g.min_players??''}"></label><label>Giocatori max<input name="max_players" type="number" min="1" required value="${g.max_players??''}"></label></div>
-  <div class="two"><label>Durata min (′)<input name="min_duration" type="number" min="1" required value="${g.min_duration??''}"></label><label>Durata max (′)<input name="max_duration" type="number" min="1" required value="${g.max_duration??''}"></label></div>
-  <div class="two"><label>Tipo<select name="type_id" required>${opts(T,g.type_id)}</select></label><label>Difficoltà<select name="difficulty_id" required>${opts(D,g.difficulty_id)}</select></label></div>
-  <label>Categorie</label><div class="chips" id="fc">${sorted(C).map(c=>`<button type="button" data-c="${c.id}" class="${cs.has(c.id)?'on':''}">${e(c.name)}</button>`).join('')}</div>
-  <label class="chk"><input type="checkbox" name="one_shot" ${g.one_shot?'checked':''}> One shot</label>
-  <label>Descrizione<textarea name="description" rows="4">${e(g.description)}</textarea></label>
-  <div class="lst"><b>Espansioni</b><div id="fx" style="display:block"></div><div><input id="xn" placeholder="Nome espansione"><input id="xp" class="o" type="number" min="0" placeholder="+giocatori" style="max-width:96px"><button type="button" id="xa">+</button></div></div>
-  <div class="row"><button type="button" id="fcn">Annulla</button><button class="pri" id="fs">Salva</button></div><div class="meta" id="fm" style="padding:0"></div></form>`;
-  rx();
+  F2.innerHTML=`<form id="gf" class="fm">${fhead(g.id?'Modifica gioco':'Nuovo gioco')}<div class="fb">
+  ${fld('Copertina',covBox(g,g.image_name?'Cambia copertina':'Scegli copertina'))}
+  ${fld('Titolo',`<input name="title" required value="${e(g.title)}">`)}
+  ${fld('Sottotitolo',`<input name="subtitle" value="${e(g.subtitle)}">`)}
+  ${fld('Giocatori',`<div class="two"><input name="min_players" type="number" inputmode="numeric" min="1" required placeholder="Min" value="${g.min_players??''}"><input name="max_players" type="number" inputmode="numeric" min="1" required placeholder="Max" value="${g.max_players??''}"></div>`)}
+  ${fld('Durata (minuti)',`<div class="two"><input name="min_duration" type="number" inputmode="numeric" min="1" required placeholder="Min" value="${g.min_duration??''}"><input name="max_duration" type="number" inputmode="numeric" min="1" required placeholder="Max" value="${g.max_duration??''}"></div>`)}
+  ${fld('Tipo',`<select name="type_id" required>${opts(T,g.type_id)}</select>`)}
+  ${fld('Difficoltà',`<select name="difficulty_id" required>${opts(D,g.difficulty_id)}</select>`)}
+  ${fld('Categorie',`<div class="cg" id="fc">${sorted(C).map(c=>`<button type="button" data-c="${c.id}" class="${cs.has(c.id)?'on':''}">${e(c.name)}</button>`).join('')}</div>`)}
+  ${fld('One shot',`<div class="seg" style="grid-template-columns:1fr"><button type="button" id="os" class="${g.one_shot?'on':''}">One shot</button></div>`)}
+  ${fld('Descrizione',`<textarea name="description" rows="5">${e(g.description)}</textarea>`)}
+  ${g.id?'<button type="button" id="fdl" class="dng">Elimina gioco</button>':''}
+  </div>${ffoot}</form>`;
   $('#fc').onclick=ev=>{if(ev.target.dataset.c)ev.target.classList.toggle('on')};
-  $('#xa').onclick=()=>{const n=$('#xn').value.trim();if(!n)return;FX.push({name:n,additional_players:+$('#xp').value||0});$('#xn').value=$('#xp').value='';rx()};
-  $('#fx').onclick=ev=>{if(ev.target.dataset.i!=null){FX.splice(+ev.target.dataset.i,1);rx()}};
-  $('#ph').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{PH=await shrink(f);$('#pv').src=URL.createObjectURL(PH);$('#pv').style.display='block'}catch(err){$('#fm').textContent='Errore: '+err}};
-  $('#fcn').onclick=()=>F2.close();
+  $('#os').onclick=ev=>ev.currentTarget.classList.toggle('on');
+  if(g.id)$('#fdl').onclick=()=>{if(confirm('Eliminare questo gioco e le sue espansioni?'))del(g.id)};
+  bindCover();
   $('#gf').onsubmit=ev=>{ev.preventDefault();save(g)};
   F2.showModal();
 }
+async function upCover(){const p=`${U.id}/${crypto.randomUUID()}.jpg`;ck(await sb.storage.from('covers').upload(p,PH,{contentType:'image/jpeg'}));return p}
 async function save(g){
   const f=new FormData($('#gf')),fm=$('#fm'),btn=$('#fs');btn.disabled=true;fm.textContent='Salvataggio…';
   try{
     const row={title:f.get('title').trim(),subtitle:f.get('subtitle').trim()||null,min_players:+f.get('min_players'),max_players:+f.get('max_players'),
       min_duration:+f.get('min_duration'),max_duration:+f.get('max_duration'),type_id:+f.get('type_id'),difficulty_id:+f.get('difficulty_id'),
-      one_shot:f.has('one_shot'),description:f.get('description').trim()||null};
+      one_shot:$('#os').classList.contains('on'),description:f.get('description').trim()||null};
     if(row.min_players>row.max_players||row.min_duration>row.max_duration)throw 'I valori minimi non possono superare i massimi';
-    if(PH){const p=`${U.id}/${crypto.randomUUID()}.jpg`;ck(await sb.storage.from('covers').upload(p,PH,{contentType:'image/jpeg'}));row.image_name=p}
+    if(PH)row.image_name=await upCover();
     let id=g.id;
     if(id)ck(await sb.from('games').update(row).eq('id',id));
     else{const r=await sb.from('games').insert(row).select('id').single();ck(r);id=r.data.id}
     ck(await sb.from('game_categories').delete().eq('game_id',id));
     const cs=[...document.querySelectorAll('#fc .on')].map(b=>({game_id:id,category_id:+b.dataset.c}));
     if(cs.length)ck(await sb.from('game_categories').insert(cs));
-    const keep=new Set(FX.filter(x=>x.id).map(x=>x.id)),rm=(g._x||[]).map(x=>x.id).filter(i=>!keep.has(i));
-    if(rm.length)ck(await sb.from('expansions').delete().in('id',rm));
-    const nx=FX.filter(x=>!x.id).map(x=>({name:x.name,additional_players:x.additional_players,base_game_id:id}));
-    if(nx.length)ck(await sb.from('expansions').insert(nx));
     if(PH&&g.image_name?.includes('/'))sb.storage.from('covers').remove([g.image_name]);
-    $('#f').close();load();
+    $('#f').close();g.id?reopen(id):load();
   }catch(err){fm.textContent='Errore: '+(err.message||err);btn.disabled=false}
+}
+function openXForm(x,b){
+  x=x||{};PH=null;const F2=$('#f');F2.onchange=F2.onclick=null;
+  F2.innerHTML=`<form id="xf" class="fm">${fhead(x.id?'Modifica espansione':'Nuova espansione')}<div class="fb">
+  ${fld('Copertina',covBox(x,x.image_name?'Cambia copertina':'Scegli copertina'))}
+  ${fld('Espansione di',`<input value="${e(b.title)}" disabled>`)}
+  ${fld('Nome',`<input name="name" required value="${e(x.name)}">`)}
+  ${fld('Giocatori aggiuntivi',`<input name="additional_players" type="number" inputmode="numeric" min="0" required value="${x.additional_players??0}">`)}
+  ${x.id?'<button type="button" id="fdl" class="dng">Elimina espansione</button>':''}
+  </div>${ffoot}</form>`;
+  bindCover();
+  if(x.id)$('#fdl').onclick=async()=>{if(!confirm('Eliminare questa espansione?'))return;
+    const r=await sb.from('expansions').delete().eq('id',x.id);if(r.error){$('#fm').textContent='Errore: '+r.error.message;return}
+    if(x.image_name?.includes('/'))sb.storage.from('covers').remove([x.image_name]);$('#f').close();reopen(b.id)};
+  $('#xf').onsubmit=async ev=>{ev.preventDefault();const f=new FormData(ev.target),fm=$('#fm'),btn=$('#fs');btn.disabled=true;fm.textContent='Salvataggio…';
+    try{
+      const row={name:f.get('name').trim(),additional_players:+f.get('additional_players')||0,base_game_id:b.id};
+      if(PH)row.image_name=await upCover();
+      if(x.id)ck(await sb.from('expansions').update(row).eq('id',x.id));else ck(await sb.from('expansions').insert(row));
+      if(PH&&x.image_name?.includes('/'))sb.storage.from('covers').remove([x.image_name]);
+      $('#f').close();reopen(b.id);
+    }catch(err){fm.textContent='Errore: '+(err.message||err);btn.disabled=false}};
+  F2.showModal();
 }
 async function del(id){
   const g=G.find(x=>x.id==id);
   const r=await sb.from('games').delete().eq('id',id);
   if(r.error){alert('Errore: '+r.error.message);return}
   if(g.image_name?.includes('/'))sb.storage.from('covers').remove([g.image_name]);
-  $('#m').close();load();
-}
-function openLists(){
-  const sec=(t,k,l)=>`<h3>${t}</h3><div class="lst" data-k="${k}">${sorted(l).map(x=>`<div data-id="${x.id}"><input class="n" value="${e(x.name)}"><input class="o" type="number" value="${x.sort_order}"><button class="x" aria-label="Elimina">−</button></div>`).join('')}<div><input class="n" placeholder="Nuovo valore"><input class="o" type="number" placeholder="ord."><button class="a">+</button></div></div>`;
-  const L=$('#f');
-  L.innerHTML=`<div style="padding:14px 16px 18px"><h2 style="margin:0">Gestisci valori</h2><p class="meta" style="padding:0">Modifica un nome o l’ordine ed esci dal campo per salvare. Il numero è l’ordine (nelle difficoltà, 1 = più facile).</p>${sec('Tipi','types',T)}${sec('Difficoltà','difficulties',D)}${sec('Categorie','categories',C)}<div class="row"><button id="lx" class="pri">Chiudi</button></div><div class="meta" id="lm" style="padding:0"></div></div>`;
-  const run=async(p,re)=>{const r=await p;if(r.error){$('#lm').textContent='Errore: '+(r.error.code==='23503'?'valore ancora in uso da qualche gioco':r.error.message);return}await load();if(re)openLists()};
-  L.onchange=ev=>{const r=ev.target.closest('[data-id]'),k=ev.target.closest('[data-k]')?.dataset.k;if(!r||!k)return;
-    const n=r.querySelector('.n').value.trim();if(n)run(sb.from(k).update({name:n,sort_order:+r.querySelector('.o').value||0}).eq('id',r.dataset.id))};
-  L.onclick=ev=>{const b=ev.target;if(b.id==='lx'){L.close();return}
-    const r=b.closest('[data-k] > div'),k=b.closest('[data-k]')?.dataset.k;if(!r||!k)return;
-    if(b.classList.contains('x')&&confirm('Eliminare questo valore?'))run(sb.from(k).delete().eq('id',r.dataset.id),1);
-    if(b.classList.contains('a')){const n=r.querySelector('.n').value.trim();if(n)run(sb.from(k).insert({name:n,sort_order:+r.querySelector('.o').value||0}),1)}};
-  if(!L.open)L.showModal();
+  $('#f').close();$('#m').close();load();
 }
 $('#fab').onclick=()=>openForm();
 $('#gl').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
