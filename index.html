@@ -18,10 +18,10 @@ body{background:var(--bg);color:var(--tx);font:15px/1.4 "Open Sans",system-ui,sa
 [hidden]{display:none!important}
 button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-input[type=search],select,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 10px}
+input[type=search],select,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:8px 10px}
 select{flex:1;min-width:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.chips button{padding:5px 11px;border-radius:99px}
+.chips button{padding:5px 11px;border-radius:var(--r)}
 .chips button.on{background:var(--ac);border-color:var(--ac);color:var(--on)}
 .meta{color:var(--mu);font-size:13px;padding:8px 14px}.meta:empty{display:none}
 #top{position:fixed;top:0;left:0;right:0;z-index:20}
@@ -86,12 +86,26 @@ body.lock{overflow:hidden}
 .sf button{flex:1;height:46px;border-radius:var(--r)}
 .so button{width:100%;display:flex;justify-content:space-between;align-items:center;height:54px;border:0;border-bottom:1px solid var(--bd);border-radius:0;background:none;padding:0 2px;font-size:16px}
 .so button.on{font-weight:800}
-dialog{width:min(92vw,520px);max-height:88vh;border:0;border-radius:16px;background:var(--card);color:var(--tx);padding:0}
+dialog{width:min(92vw,520px);max-height:88vh;border:0;border-radius:var(--r);background:var(--card);color:var(--tx);padding:0}
 dialog::backdrop{background:rgba(0,0,0,.55)}
 dialog img{width:100%;max-height:46vh;object-fit:cover;display:block}
 dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
-.tag{display:inline-block;border:1px solid var(--bd);border-radius:99px;padding:2px 9px;margin:6px 6px 0 0;font-size:13px;color:var(--mu)}
-#x{position:absolute;right:10px;top:10px;border-radius:99px;padding:4px 11px}
+.tag{display:inline-block;border:1px solid var(--bd);border-radius:var(--r);padding:2px 9px;margin:6px 6px 0 0;font-size:13px;color:var(--mu)}
+#m[open]{display:flex;flex-direction:column;max-height:88vh;max-height:88dvh;overflow:hidden}
+.dh{display:flex;align-items:flex-start;gap:6px;padding:14px 14px 12px 18px}
+.dt{flex:1;min-width:0}.dt h2{margin:0;font-size:22px;font-weight:800;line-height:1.2}.dt div{color:var(--mu);font-size:15px;margin-top:2px}
+#m .dh .sx{flex:none}
+#mi{flex:none;height:26vh;height:26dvh;background:var(--bd);display:grid;place-items:center;color:var(--mu);font-weight:700;font-size:56px}
+#mi img{width:100%;height:100%;max-height:none;object-fit:cover}
+#mb{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 18px 22px}
+.ib{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.ib>div{border:1px solid var(--bd);border-radius:var(--r);padding:10px 12px}
+.ib small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-bottom:2px}
+.ib b{font-size:18px;font-weight:700}
+#mb h3{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+#mb p{margin:0 0 18px;line-height:1.5;white-space:pre-line}
+.xl{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--bd);border-radius:var(--r);margin-bottom:8px}
+.xl span:last-child{color:var(--mu);white-space:nowrap}
 body.out #top,body.out #sr,body.out #tabs,body.out main,body.out #fab{display:none}
 #login{display:none;min-height:80vh;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:24px}
 body.out #login{display:flex}
@@ -102,7 +116,7 @@ label{display:grid;gap:4px;font-size:13px;color:var(--mu)}
 form input,form select,form textarea,.lst input{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;width:100%}
 label.chk{display:flex;align-items:center;gap:8px}label.chk input{width:auto}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#pv{width:100%;max-height:200px;object-fit:cover;border-radius:10px;display:none}
+#pv{width:100%;max-height:200px;object-fit:cover;border-radius:var(--r);display:none}
 .lst>div{display:flex;gap:6px;margin:6px 0}.lst .o{max-width:64px}
 </style>
 </head>
@@ -118,13 +132,13 @@ label.chk{display:flex;align-items:center;gap:8px}label.chk input{width:auto}
 <div id="toasts"></div>
 <div id="login"><h1 style="margin:0;font-weight:800">I miei giochi</h1><p class="meta">Accedi per vedere e gestire la tua collezione.</p><button id="gl" class="pri">Accedi con Google</button></div>
 <button id="fab" class="pri" title="Nuovo gioco"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-<dialog id="m"><button id="x">✕</button><div id="mb"></div></dialog>
+<dialog id="m"><div class="dh"><div class="dt" id="mt"></div><button class="sx" id="ed" aria-label="Modifica"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><button class="sx" id="x" aria-label="Chiudi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="mi"></div><div id="mb"></div></dialog>
 <dialog id="f"></dialog>
 <div id="bk"></div>
 <div class="sheet" id="fsh" role="dialog" aria-label="Filtra per"><div class="sh"><h2>Filtra Per</h2><button class="sx" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="sbd" id="fbody"></div><div class="sf"><button id="frs">Azzera</button><button class="pri" data-close>Fatto</button></div></div>
+  <div class="sbd" id="fbody"></div><div class="sf"><button id="frs">Azzera</button><button class="pri" id="fap">Applica Filtri</button></div></div>
 <div class="sheet" id="ssh" role="dialog" aria-label="Ordina per"><div class="sh"><h2>Ordina per</h2><button class="sx" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="sbd so" id="sbody"></div><div class="sf"><button class="pri" data-close>Fatto</button></div></div>
+  <div class="sbd so" id="sbody"></div><div class="sf"><button class="pri" id="sap">Applica Ordinamento</button></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const SB_URL='https://ucyhbyyooybzpfbkbjnm.supabase.co', SB_KEY='sb_publishable_Rapby3tBs6q9VHF2wjrypg_nYHYDTcQ';
@@ -156,11 +170,13 @@ function prep(){
   }
 }
 const PLV=Array.from({length:12},(_,i)=>i+1),DUV=Array.from({length:12},(_,i)=>(i+1)*20);
-const sel=(k,vals,lab,ph)=>`<select data-r="${k}" class="${F[k]===''?'ph':''}" aria-label="${ph}"><option value=""${F[k]===''?' selected':''} disabled hidden>${ph}</option>${vals.map(v=>`<option value="${v}"${String(F[k])===String(v)?' selected':''}>${lab(v)}</option>`).join('')}</select>`;
+let FD=null,SD=null;
+const cl=o=>({...o,box:new Set(o.box),os:new Set(o.os),pl:new Set(o.pl),d:new Set(o.d),ty:new Set(o.ty),c:new Set(o.c)});
+const sel=(k,vals,lab,ph)=>`<select data-r="${k}" class="${FD[k]===''?'ph':''}" aria-label="${ph}"><option value=""${FD[k]===''?' selected':''} disabled hidden>${ph}</option>${vals.map(v=>`<option value="${v}"${String(FD[k])===String(v)?' selected':''}>${lab(v)}</option>`).join('')}</select>`;
 function buildFilters(){
   const sec=(t,h)=>`<section class="sec"><h3>${t}</h3>${h}</section>`;
-  const seg=(k,it)=>`<div class="seg">${it.map(([v,l])=>`<button data-s="${k}" data-v="${e(v)}" class="${F[k].has(v)?'on':''}">${e(l)}</button>`).join('')}</div>`;
-  const grid=(k,vals)=>`<div class="cg">${vals.map(v=>`<button data-s="${k}" data-v="${e(v)}" class="${F[k].has(v)?'on':''}">${e(v)}</button>`).join('')}</div>`;
+  const seg=(k,it)=>`<div class="seg">${it.map(([v,l])=>`<button data-s="${k}" data-v="${e(v)}" class="${FD[k].has(v)?'on':''}">${e(l)}</button>`).join('')}</div>`;
+  const grid=(k,vals)=>`<div class="cg">${vals.map(v=>`<button data-s="${k}" data-v="${e(v)}" class="${FD[k].has(v)?'on':''}">${e(v)}</button>`).join('')}</div>`;
   const uq=k=>[...new Set(G.map(g=>g[k]).filter(Boolean))].sort((a,b)=>(DIFF[a]||0)-(DIFF[b]||0)||a.localeCompare(b,'it'));
   const cats=sorted(C).map(c=>c.name),dif=uq('difficulty'),typ=uq('type');
   $('#fbody').innerHTML=sec('Scatole',seg('box',[['g','Giochi'],['x','Espansioni']]))
@@ -174,9 +190,9 @@ function buildFilters(){
 }
 const SORTS=[['name','Nome'],['dur','Durata'],['pl','Giocatori'],['diff','Difficoltà'],['new','Aggiunto di recente']];
 function buildSort(){
-  $('#sbody').innerHTML=SORTS.map(([k,l])=>`<button data-k="${k}" class="${F.sk===k?'on':''}"><span>${l}</span>${F.sk===k?(F.sd>0?IC.up:IC.down):''}</button>`).join('');
+  $('#sbody').innerHTML=SORTS.map(([k,l])=>`<button data-k="${k}" class="${SD.sk===k?'on':''}"><span>${l}</span>${SD.sk===k?(SD.sd>0?IC.up:IC.down):''}</button>`).join('');
 }
-function init(){prep();buildFilters();buildSort();render()}
+function init(){prep();FD=cl(F);SD={sk:F.sk,sd:F.sd};buildFilters();buildSort();render()}
 const dot=g=>{const f=DMAX>DMIN?(DIFF[g.difficulty]-DMIN)/(DMAX-DMIN):0;return `<span class="dot" style="background:hsl(${Math.round(140-140*f)} 60% 50%)"></span>`};
 function render(){
   const q=F.q.trim().toLowerCase(),lo=v=>v===''?0:+v,hi=(v,cap)=>v===''||+v>=cap?Infinity:+v;
@@ -191,14 +207,17 @@ function render(){
   L.sort((a,b)=>F.sd*K[F.sk](a,b)||N(a,b));
   $('#fb').classList.toggle('on',!!(F.box.size||F.pmin!==''||F.pmax!==''||F.dmin!==''||F.dmax!==''||F.os.size||F.pl.size||F.d.size||F.ty.size||F.c.size));
   const th=g=>g.image_name?`<img class="th" loading="lazy" src="${img(g.image_name)}" alt="">`:`<div class="th">${e((g.title||'?')[0].toUpperCase())}</div>`;
-  $('#grid').innerHTML=L.map(g=>`<div class="card" data-k="${g.kind}${g.id}">${th(g)}<div class="tx"><b>${e(g.title)}</b>${g.subtitle?`<small>${e(g.subtitle)}</small>`:''}</div>${g.kind==='g'?`<div class="act"><button class="st${g.is_favorite?' on':''}" data-fav="${g.id}" aria-label="Preferito">${IC.star}</button><button class="pl" data-play="${g.id}" aria-label="Segna come giocato">${IC.chk}<i>${g._pc||''}</i></button></div>`:''}</div>`).join('')||'<p class="meta">Nessun risultato.</p>';
+  $('#grid').innerHTML=L.map(g=>`<div class="card" data-k="${g.kind}${g.id}">${th(g)}<div class="tx"><b>${e(g.title)}</b>${g.subtitle?`<small>${e(g.subtitle)}</small>`:''}</div>${g.kind==='g'?`<div class="act"><button class="st${g.is_favorite?' on':''}" data-fav="${g.id}" aria-label="Preferito">${IC.star}</button><button class="pl" data-play="${g.id}" aria-label="Segna come giocato">${IC.chk}<i>${g._pc||''}</i></button></div>`:''}</div>`).join('');
 }
+let CUR=null;
 function showDetail(g){
-  $('#mb').innerHTML=`${g.image_name?`<img src="${img(g.image_name)}" alt="">`:''}<div class="in"><h2>${e(g.title)}</h2>${g.subtitle?`<div class="meta" style="padding:0">${e(g.subtitle)}</div>`:''}
-    <div>${[g.type,g.difficulty,g.one_shot?'One shot':''].filter(Boolean).concat(g._c).map(x=>`<span class="tag">${e(x)}</span>`).join('')}</div>
-    <p>👥 ${rng(g.min_players,g.max_players)} giocatori · ⏱ ${rng(g.min_duration,g.max_duration,' min')}</p><p>Partite giocate: ${g._pc||0}</p><p>${e(g.description)}</p>
-    ${g._x.length?'<b>Espansioni</b><ul>'+g._x.map(x=>`<li>${e(x.name)}${x.additional_players?` (+${x.additional_players} giocatori)`:''}</li>`).join('')+'</ul>':''}<div class="row"><button data-a="edit" data-id="${g.id}">Modifica</button><button data-a="del" data-id="${g.id}">Elimina</button></div></div>`;
-  $('#m').showModal();
+  CUR=g;
+  $('#mt').innerHTML=`<h2>${e(g.title)}</h2>${g.subtitle?`<div>${e(g.subtitle)}</div>`:''}`;
+  $('#mi').innerHTML=g.image_name?`<img src="${img(g.image_name)}" alt="">`:e((g.title||'?')[0].toUpperCase());
+  $('#mb').innerHTML=`<div class="ib"><div><small>Giocatori</small><b>${rng(g.min_players,g.max_players)}</b></div><div><small>Durata</small><b>${rng(g.min_duration,g.max_duration,' min')}</b></div></div>
+    ${g.description?`<h3>Descrizione</h3><p>${e(g.description)}</p>`:''}
+    ${g._x.length?'<h3>Espansioni</h3>'+g._x.map(x=>`<div class="xl"><span>${e(x.name)}</span><span>${x.additional_players?`+${x.additional_players} giocatori`:''}</span></div>`).join(''):''}`;
+  $('#mb').scrollTop=0;$('#m').showModal();
 }
 $('#grid').onclick=ev=>{
   const fv=ev.target.closest('[data-fav]');if(fv){toggleFav(fv.dataset.fav);return}
@@ -208,11 +227,16 @@ $('#grid').onclick=ev=>{
   if(it)showDetail(it.kind==='g'?it:it.base);
 };
 $('#x').onclick=()=>$('#m').close();
+$('#ed').onclick=()=>{if(CUR){$('#m').close();openForm(G.find(x=>x.id==CUR.id))}};
 $('#m').onclick=ev=>{if(ev.target.id==='m')$('#m').close()};
 $('#q').oninput=ev=>{F.q=ev.target.value;$('#qx').hidden=!F.q;render()};
 $('#qx').onclick=()=>{$('#q').value='';F.q='';$('#qx').hidden=true;render();$('#q').focus()};
 
-const TABS=[{id:'games',t:'I miei giochi',l:'Giochi',i:'🎲',s:1},{id:'wheel',t:'Ruota',l:'Ruota',i:'🎡'},{id:'more',t:'Altro',l:'Altro',i:'⋯'}];
+const TI={
+ games:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>',
+ wheel:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3 12h7M14 12h7M5.6 5.6l5 5M13.4 13.4l5 5M18.4 5.6l-5 5M10.6 13.4l-5 5"/></svg>',
+ more:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>'};
+const TABS=[{id:'games',t:'I miei giochi',l:'Giochi',i:TI.games,s:1},{id:'wheel',t:'Ruota',l:'Ruota',i:TI.wheel},{id:'more',t:'Altro',l:'Altro',i:TI.more}];
 $('#tabs').innerHTML=TABS.map(x=>`<button data-t="${x.id}"><span>${x.i}</span>${e(x.l)}</button>`).join('');
 for(const x of TABS)if(!document.querySelector(`[data-v="${x.id}"]`)){const v=document.createElement('section');v.className='view black';v.dataset.v=x.id;v.hidden=true;$('main').append(v)}
 const layout=()=>{const h=$('#hd').offsetHeight;$('#sr').style.top=(h+12)+'px';$('#toasts').style.top=(h+12+($('#sr').hidden?0:48)+10)+'px';$('main').style.paddingTop=(h+12+($('#sr').hidden?0:48)+16)+'px'};
@@ -226,8 +250,10 @@ function showTab(id){
 $('#tabs').onclick=ev=>{const b=ev.target.closest('button');if(b)showTab(b.dataset.t)};
 function openSheet(id){closeSheets();$(id).classList.add('open');$('#bk').classList.add('open');document.body.classList.add('lock');document.body.classList.remove('hide')}
 function closeSheets(){document.querySelectorAll('.sheet.open').forEach(x=>x.classList.remove('open'));$('#bk').classList.remove('open');document.body.classList.remove('lock')}
-$('#fb').onclick=()=>openSheet('#fsh');
-$('#sb').onclick=()=>openSheet('#ssh');
+$('#fb').onclick=()=>{FD=cl(F);buildFilters();$('#fbody').scrollTop=0;openSheet('#fsh')};
+$('#sb').onclick=()=>{SD={sk:F.sk,sd:F.sd};buildSort();openSheet('#ssh')};
+$('#fap').onclick=()=>{Object.assign(F,cl(FD));closeSheets();render()};
+$('#sap').onclick=()=>{F.sk=SD.sk;F.sd=SD.sd;closeSheets();render()};
 document.addEventListener('click',ev=>{if(ev.target.id==='bk'||ev.target.closest('[data-close]'))closeSheets()});
 (()=>{let sh,y0,dy,on,t0;
 document.addEventListener('touchstart',ev=>{sh=ev.target.closest('.sheet.open');if(!sh)return;const b=ev.target.closest('.sbd');
@@ -239,23 +265,22 @@ const end=()=>{if(!sh)return;const s=sh;sh=null;s.classList.remove('drag');
   if(on&&(dy>110||dy/(Date.now()-t0)>.6)){s.style.transform='';closeSheets()}else s.style.transform=''};
 document.addEventListener('touchend',end);document.addEventListener('touchcancel',end);})();
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeSheets()});
-$('#fbody').onclick=ev=>{const b=ev.target.closest('button[data-s]');if(!b)return;const st=F[b.dataset.s],v=b.dataset.v;st.has(v)?st.delete(v):st.add(v);b.classList.toggle('on');render()};
+$('#fbody').onclick=ev=>{const b=ev.target.closest('button[data-s]');if(!b)return;const st=FD[b.dataset.s],v=b.dataset.v;st.has(v)?st.delete(v):st.add(v);b.classList.toggle('on')};
 $('#fbody').onchange=ev=>{
-  const k=ev.target.dataset.r;if(!k)return;F[k]=ev.target.value;ev.target.classList.remove('ph');
+  const k=ev.target.dataset.r;if(!k)return;FD[k]=ev.target.value;ev.target.classList.remove('ph');
   const [lo,hi]=k[0]==='p'?['pmin','pmax']:['dmin','dmax'];
-  if(F[lo]!==''&&F[hi]!==''&&+F[lo]>+F[hi]){const o=k===lo?hi:lo;F[o]=F[k];$(`[data-r=${o}]`).value=F[o];$(`[data-r=${o}]`).classList.remove('ph')}
-  render();
+  if(FD[lo]!==''&&FD[hi]!==''&&+FD[lo]>+FD[hi]){const o=k===lo?hi:lo;FD[o]=FD[k];$(`[data-r=${o}]`).value=FD[o];$(`[data-r=${o}]`).classList.remove('ph')}
 };
-$('#frs').onclick=()=>{for(const k of ['box','os','pl','d','ty','c'])F[k].clear();F.pmin=F.pmax=F.dmin=F.dmax='';buildFilters();render()};
+$('#frs').onclick=()=>{for(const k of ['box','os','pl','d','ty','c'])FD[k].clear();FD.pmin=FD.pmax=FD.dmin=FD.dmax='';buildFilters()};
 $('#sbody').onclick=ev=>{const b=ev.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;
-  if(F.sk===k)F.sd*=-1;else{F.sk=k;F.sd=k==='new'?-1:1}
-  buildSort();render()};
+  if(SD.sk===k)SD.sd*=-1;else{SD.sk=k;SD.sd=k==='new'?-1:1}
+  buildSort()};
 let lastY=0,idleT;
 addEventListener('scroll',()=>{
   const y=Math.max(0,scrollY),dy=y-lastY;lastY=y;
   if(document.body.classList.contains('lock'))return;
   if(y<24||dy<-4)document.body.classList.remove('hide');else if(dy>4)document.body.classList.add('hide');
-  clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.remove('hide'),300);
+  clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.remove('hide'),800);
 },{passive:true});
 window.addEventListener('resize',layout);
 const IC={
@@ -302,7 +327,7 @@ const sorted=l=>[...l].sort((a,b)=>a.sort_order-b.sort_order||a.name.localeCompa
 const opts=(l,s)=>sorted(l).map(x=>`<option value="${x.id}"${x.id===s?' selected':''}>${e(x.name)}</option>`).join('');
 const ck=r=>{if(r.error)throw r.error.message};
 const shrink=f=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,600/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):ko('Conversione immagine non riuscita'),'image/jpeg',.82)};i.onerror=()=>ko('Immagine non leggibile');i.src=URL.createObjectURL(f)});
-const rx=()=>{$('#fx').innerHTML=FX.map((x,i)=>`<div><span style="flex:1">${e(x.name)} (+${x.additional_players})</span><button type="button" data-i="${i}">✕</button></div>`).join('')};
+const rx=()=>{$('#fx').innerHTML=FX.map((x,i)=>`<div><span style="flex:1">${e(x.name)} (+${x.additional_players})</span><button type="button" data-i="${i}" aria-label="Rimuovi">−</button></div>`).join('')};
 
 function openForm(g){
   g=g||{};PH=null;FX=(g._x||[]).map(x=>({...x}));
@@ -359,7 +384,7 @@ async function del(id){
   $('#m').close();load();
 }
 function openLists(){
-  const sec=(t,k,l)=>`<h3>${t}</h3><div class="lst" data-k="${k}">${sorted(l).map(x=>`<div data-id="${x.id}"><input class="n" value="${e(x.name)}"><input class="o" type="number" value="${x.sort_order}"><button class="x">✕</button></div>`).join('')}<div><input class="n" placeholder="Nuovo valore"><input class="o" type="number" placeholder="ord."><button class="a">+</button></div></div>`;
+  const sec=(t,k,l)=>`<h3>${t}</h3><div class="lst" data-k="${k}">${sorted(l).map(x=>`<div data-id="${x.id}"><input class="n" value="${e(x.name)}"><input class="o" type="number" value="${x.sort_order}"><button class="x" aria-label="Elimina">−</button></div>`).join('')}<div><input class="n" placeholder="Nuovo valore"><input class="o" type="number" placeholder="ord."><button class="a">+</button></div></div>`;
   const L=$('#f');
   L.innerHTML=`<div style="padding:14px 16px 18px"><h2 style="margin:0">Gestisci valori</h2><p class="meta" style="padding:0">Modifica un nome o l’ordine ed esci dal campo per salvare. Il numero è l’ordine (nelle difficoltà, 1 = più facile).</p>${sec('Tipi','types',T)}${sec('Difficoltà','difficulties',D)}${sec('Categorie','categories',C)}<div class="row"><button id="lx" class="pri">Chiudi</button></div><div class="meta" id="lm" style="padding:0"></div></div>`;
   const run=async(p,re)=>{const r=await p;if(r.error){$('#lm').textContent='Errore: '+(r.error.code==='23503'?'valore ancora in uso da qualche gioco':r.error.message);return}await load();if(re)openLists()};
@@ -372,9 +397,6 @@ function openLists(){
   if(!L.open)L.showModal();
 }
 $('#fab').onclick=()=>openForm();
-$('#mb').onclick=ev=>{const a=ev.target.dataset.a,id=ev.target.dataset.id;
-  if(a==='edit'){$('#m').close();openForm(G.find(x=>x.id==id))}
-  if(a==='del'&&confirm('Eliminare questo gioco?'))del(id)};
 $('#gl').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
 
 async function load(){
