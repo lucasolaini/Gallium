@@ -8,41 +8,53 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Giochi">
-<meta name="theme-color" content="#0f1512">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#9b3f98">
 <style>
 :root{--bg:#f6f5f1;--card:#fff;--tx:#1c211e;--mu:#6b736e;--ac:#1f8a5b;--bd:#e2e0d8;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1512;--card:#19201c;--tx:#eceee9;--mu:#9aa39d;--ac:#3fbf8a;--bd:#2a332d;color-scheme:dark}}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,system-ui,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-header{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 12px;border-bottom:1px solid var(--bd)}
+[hidden]{display:none!important}
+:root{--pu:#9b3f98;--tb:58px}
 .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 input[type=search],select,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 10px}
-input[type=search]{width:100%}select{flex:1;min-width:0}
-details{margin-top:8px}summary{cursor:pointer;color:var(--mu)}
+select{flex:1;min-width:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .chips button{padding:5px 11px;border-radius:99px}
-.chips button.on,#vb.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.chips button.on,#fb.on{background:var(--ac);border-color:var(--ac);color:#fff}
 .meta{color:var(--mu);font-size:13px;padding:8px 12px}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:0 12px 24px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;cursor:pointer}
-.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--bd)}
-.card .t{padding:8px 10px 10px}.card b{display:block;font-size:14px;line-height:1.25}
-.card small{color:var(--mu)}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
-.d1{background:#3fbf8a}.d2{background:#e0a526}.d3{background:#d6544a}
-#grid.list{grid-template-columns:1fr;gap:8px}
-#grid.list .card{display:flex}#grid.list img{width:84px;height:84px;flex:none}
+#top{position:fixed;top:0;left:0;right:0;z-index:20}
+#hd{background:var(--pu);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+#hd h1{margin:0;font-size:20px}
+#hd button{background:rgba(255,255,255,.18);border:0;color:#fff;padding:6px 10px;margin-left:6px;font-size:16px}
+#sr{display:flex;gap:8px;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--bd)}
+#sr input{flex:1;min-width:0}#fb{flex:none;font-size:18px;line-height:1}
+#fp{position:absolute;left:0;right:0;top:100%;max-height:60vh;overflow:auto;background:var(--bg);border-bottom:1px solid var(--bd);padding:0 12px 12px;box-shadow:0 12px 20px rgba(0,0,0,.28)}
+main{padding-bottom:calc(var(--tb) + env(safe-area-inset-bottom) + 84px)}
+.view.black{position:fixed;top:0;left:0;right:0;bottom:0;background:#000;z-index:10}
+#grid{display:grid;gap:10px;padding:0 12px}
+.card{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:8px;cursor:pointer}
+.th{width:64px;height:64px;flex:none;border-radius:10px;object-fit:cover;background:var(--bd);display:grid;place-items:center;font-weight:700;font-size:22px;color:var(--mu)}
+.card .tx{flex:1;min-width:0}
+.card b{display:block;font-size:15px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card small{display:block;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st{border:0;background:none;font-size:26px;line-height:1;padding:6px;color:var(--mu)}.st.on{color:#e0a526}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;overflow-x:auto;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
+#tabs button{flex:1 0 76px;height:var(--tb);border:0;border-radius:0;background:none;color:var(--mu);font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#tabs button span{font-size:20px;line-height:1}#tabs button.on{color:var(--ac)}
 dialog{width:min(92vw,520px);max-height:88vh;border:0;border-radius:16px;background:var(--card);color:var(--tx);padding:0}
 dialog::backdrop{background:rgba(0,0,0,.55)}
 dialog img{width:100%;max-height:46vh;object-fit:cover;display:block}
 dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
 .tag{display:inline-block;border:1px solid var(--bd);border-radius:99px;padding:2px 9px;margin:6px 6px 0 0;font-size:13px;color:var(--mu)}
 #x{position:absolute;right:10px;top:10px;border-radius:99px;padding:4px 11px}
-body.out header,body.out .meta,body.out #grid,body.out #fab{display:none}
+body.out #top,body.out #tabs,body.out main,body.out #fab{display:none}
 #login{display:none;min-height:80vh;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:24px}
 body.out #login{display:flex}
 .pri{background:var(--ac);border-color:var(--ac);color:#fff}
-#fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;font-size:28px;line-height:1;padding:0;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:6}
+#fab{position:fixed;right:16px;bottom:calc(var(--tb) + 16px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;font-size:28px;line-height:1;padding:0;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:6}
 form{display:grid;gap:10px;padding:14px 16px 18px}
 label{display:grid;gap:4px;font-size:13px;color:var(--mu)}
 form input,form select,form textarea,.lst input{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;width:100%}
@@ -53,22 +65,21 @@ label.chk{display:flex;align-items:center;gap:8px}label.chk input{width:auto}
 </style>
 </head>
 <body class="out">
-<header>
-  <input type="search" id="q" placeholder="Cerca un gioco…">
-  <div class="row">
-    <select id="p"><option value="">Giocatori</option></select>
-    <select id="t"><option value="">Durata</option></select>
-    <select id="s"><option value="name">Nome</option><option value="dur">Durata</option><option value="diff">Difficoltà</option><option value="pl">Più giocatori</option><option value="new">Ultimi aggiunti</option></select>
-    <button id="vb" title="Vista">▦</button><button id="mg" title="Gestisci valori">⚙</button><button id="lo" title="Esci">⎋</button>
-  </div>
-  <details><summary>Filtri</summary>
+<div id="top">
+  <div id="hd"><h1>I miei giochi</h1><span><button id="mg" title="Gestisci valori">⚙</button><button id="lo" title="Esci">⎋</button></span></div>
+  <div id="sr"><input type="search" id="q" placeholder="Cerca un gioco…"><button id="fb" title="Filtri">☰</button></div>
+  <div id="fp" hidden>
+    <div class="row"><select id="p"><option value="">Giocatori</option></select><select id="t"><option value="">Durata</option></select>
+      <select id="s"><option value="name">Nome</option><option value="dur">Durata</option><option value="diff">Difficoltà</option><option value="pl">Più giocatori</option><option value="new">Ultimi aggiunti</option></select></div>
     <div class="chips" id="cd"></div><div class="chips" id="ct"></div><div class="chips" id="cc"></div>
-    <div class="chips"><button id="co">One shot</button><button id="rs">Azzera</button></div>
-  </details>
-</header>
-<div class="meta"><span id="n"></span> <span id="st"></span></div>
+    <div class="chips"><button id="cf">★ Preferiti</button><button id="co">One shot</button><button id="rs">Azzera</button></div>
+  </div>
+</div>
+<main>
+  <section data-v="games"><div class="meta"><span id="n"></span> <span id="st"></span></div><div id="grid"></div></section>
+</main>
+<nav id="tabs"></nav>
 <div id="login"><h1 style="margin:0">I miei giochi</h1><p class="meta">Accedi per vedere e gestire la tua collezione.</p><button id="gl" class="pri">Accedi con Google</button></div>
-<div id="grid"></div>
 <button id="fab" class="pri" title="Nuovo gioco">+</button>
 <dialog id="m"><button id="x">✕</button><div id="mb"></div></dialog>
 <dialog id="f"></dialog>
@@ -79,7 +90,7 @@ const sb=supabase.createClient(SB_URL,SB_KEY);
 const $=s=>document.querySelector(s);
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let DIFF={},DMIN=1,DMAX=1,G=[],X=[],T=[],D=[],C=[],U=null,FX=[],PH=null;
-const F={q:'',p:'',t:'',d:new Set(),ty:new Set(),c:new Set(),o:false};
+const F={q:'',p:'',t:'',d:new Set(),ty:new Set(),c:new Set(),o:false,f:false};
 const img=n=>`${SB_URL}/storage/v1/object/public/covers/${(n||'').split('/').map(encodeURIComponent).join('/')}`;
 const rng=(a,b,u='')=>a===b?a+u:a+'–'+b+u;
 
@@ -113,20 +124,20 @@ function init(){
 function render(){
   const q=F.q.toLowerCase(),p=+F.p,t=+F.t;
   let L=G.filter(g=>(!q||g.title.toLowerCase().includes(q))&&(!p||(g.min_players<=p&&p<=g._mp))&&(!t||g.min_duration<=t)
-    &&(!F.d.size||F.d.has(g.difficulty))&&(!F.ty.size||F.ty.has(g.type))&&(!F.c.size||[...F.c].every(c=>g._c.includes(c)))&&(!F.o||g.one_shot));
+    &&(!F.d.size||F.d.has(g.difficulty))&&(!F.ty.size||F.ty.has(g.type))&&(!F.c.size||[...F.c].every(c=>g._c.includes(c)))&&(!F.o||g.one_shot)&&(!F.f||g.is_favorite));
   const s=$('#s').value,N=(a,b)=>a.title.localeCompare(b.title,'it');
   const S={name:N,dur:(a,b)=>a.min_duration-b.min_duration||N(a,b),diff:(a,b)=>DIFF[a.difficulty]-DIFF[b.difficulty]||N(a,b),
     pl:(a,b)=>b._mp-a._mp||N(a,b),new:(a,b)=>(b.created_at||'').localeCompare(a.created_at||'')||N(a,b)};
   L.sort(S[s]);
   $('#n').textContent=L.length+' giochi';
-  $('#grid').innerHTML=L.map(g=>`<div class="card" data-id="${g.id}"><img loading="lazy" src="${img(g.image_name)}" alt="">
-    <div class="t"><b>${e(g.title)}</b><small>👥 ${rng(g.min_players,g._mp)} · ⏱ ${rng(g.min_duration,g.max_duration,'′')}</small><br>
-    <small>${dot(g)}${e(g.difficulty)}</small></div></div>`).join('')||'<p class="meta">Nessun gioco trovato.</p>';
+  const th=g=>g.image_name?`<img class="th" loading="lazy" src="${img(g.image_name)}" alt="">`:`<div class="th">${e((g.title||'?')[0].toUpperCase())}</div>`;
+  $('#grid').innerHTML=L.map(g=>`<div class="card" data-id="${g.id}">${th(g)}<div class="tx"><b>${e(g.title)}</b>${g.subtitle?`<small>${e(g.subtitle)}</small>`:''}</div><button class="st${g.is_favorite?' on':''}" data-fav="${g.id}" aria-label="Preferito">${g.is_favorite?'★':'☆'}</button></div>`).join('')||'<p class="meta">Nessun gioco trovato.</p>';
 }
 $('#grid').onclick=ev=>{
+  const fv=ev.target.closest('[data-fav]');if(fv){toggleFav(fv.dataset.fav);return}
   const c=ev.target.closest('.card');if(!c)return;
   const g=G.find(x=>x.id==c.dataset.id);
-  $('#mb').innerHTML=`<img src="${img(g.image_name)}" alt=""><div class="in"><h2>${e(g.title)}</h2>${g.subtitle?`<div class="meta" style="padding:0">${e(g.subtitle)}</div>`:''}
+  $('#mb').innerHTML=`${g.image_name?`<img src="${img(g.image_name)}" alt="">`:''}<div class="in"><h2>${e(g.title)}</h2>${g.subtitle?`<div class="meta" style="padding:0">${e(g.subtitle)}</div>`:''}
     <div>${[g.type,g.difficulty,g.one_shot?'One shot':''].filter(Boolean).concat(g._c).map(x=>`<span class="tag">${e(x)}</span>`).join('')}</div>
     <p>👥 ${rng(g.min_players,g.max_players)} giocatori · ⏱ ${rng(g.min_duration,g.max_duration,' min')}</p><p>${e(g.description)}</p>
     ${g._x.length?'<b>Espansioni</b><ul>'+g._x.map(x=>`<li>${e(x.name)}${x.additional_players?` (+${x.additional_players} giocatori)`:''}</li>`).join('')+'</ul>':''}<div class="row"><button data-a="edit" data-id="${g.id}">Modifica</button><button data-a="del" data-id="${g.id}">Elimina</button></div></div>`;
@@ -139,10 +150,29 @@ $('#p').onchange=ev=>{F.p=ev.target.value;render()};
 $('#t').onchange=ev=>{F.t=ev.target.value;render()};
 $('#s').onchange=render;
 $('#co').onclick=ev=>{F.o=!F.o;ev.target.classList.toggle('on',F.o);render()};
-$('#vb').onclick=ev=>{const l=$('#grid').classList.toggle('list');ev.target.classList.toggle('on',l);ev.target.textContent=l?'☰':'▦';try{localStorage.setItem('bgv',l?'l':'g')}catch{}};
-$('#rs').onclick=()=>{F.q=F.p=F.t='';F.o=false;F.d.clear();F.ty.clear();F.c.clear();$('#q').value=$('#p').value=$('#t').value='';$('#co').classList.remove('on');init()};
-try{if(localStorage.getItem('bgv')==='l')$('#vb').click()}catch{}
+$('#rs').onclick=()=>{F.q=F.p=F.t='';F.o=false;F.d.clear();F.ty.clear();F.c.clear();$('#q').value=$('#p').value=$('#t').value='';$('#co').classList.remove('on');$('#cf').classList.remove('on');F.f=false;init()};
 
+const TABS=[{id:'games',t:'I miei giochi',l:'Giochi',i:'🎲',s:1},{id:'wheel',t:'Ruota',l:'Ruota',i:'🎡'},{id:'more',t:'Altro',l:'Altro',i:'⋯'}];
+$('#tabs').innerHTML=TABS.map(x=>`<button data-t="${x.id}"><span>${x.i}</span>${e(x.l)}</button>`).join('');
+for(const x of TABS)if(!document.querySelector(`[data-v="${x.id}"]`)){const v=document.createElement('section');v.className='view black';v.dataset.v=x.id;v.hidden=true;$('main').append(v)}
+const layout=()=>{$('main').style.paddingTop=($('#hd').offsetHeight+$('#sr').offsetHeight+8)+'px'};
+function showTab(id){
+  const x=TABS.find(t=>t.id===id)||TABS[0];
+  document.querySelectorAll('[data-v]').forEach(v=>v.hidden=v.dataset.v!==x.id);
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===x.id));
+  $('#hd h1').textContent=x.t;$('#sr').hidden=!x.s;$('#fab').style.display=x.s?'':'none';
+  $('#fp').hidden=true;$('#fb').classList.remove('on');layout();
+}
+$('#tabs').onclick=ev=>{const b=ev.target.closest('button');if(b)showTab(b.dataset.t)};
+$('#fb').onclick=()=>{const h=($('#fp').hidden=!$('#fp').hidden);$('#fb').classList.toggle('on',!h)};
+$('#cf').onclick=ev=>{F.f=!F.f;ev.target.classList.toggle('on',F.f);render()};
+window.addEventListener('resize',layout);
+async function toggleFav(id){
+  const g=G.find(x=>x.id==id);if(!g)return;
+  g.is_favorite=!g.is_favorite;render();
+  const r=await sb.from('games').update({is_favorite:g.is_favorite}).eq('id',id);
+  if(r.error){g.is_favorite=!g.is_favorite;render();alert('Errore: '+r.error.message)}
+}
 const sorted=l=>[...l].sort((a,b)=>a.sort_order-b.sort_order||a.name.localeCompare(b.name,'it'));
 const opts=(l,s)=>sorted(l).map(x=>`<option value="${x.id}"${x.id===s?' selected':''}>${e(x.name)}</option>`).join('');
 const ck=r=>{if(r.error)throw r.error.message};
@@ -237,7 +267,7 @@ async function load(){
 sb.auth.onAuthStateChange((ev,ses)=>{
   const u=ses?.user||null;if((u&&U&&u.id===U.id)||(!u&&!U))return;
   U=u;document.body.classList.toggle('out',!U);
-  if(U)setTimeout(load,0);else{G=[];X=[];T=[];D=[];C=[];$('#grid').innerHTML=''}
+  if(U){showTab('games');setTimeout(load,0)}else{G=[];X=[];T=[];D=[];C=[];$('#grid').innerHTML=''}
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
