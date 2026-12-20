@@ -37,12 +37,15 @@ select{flex:1;min-width:0}
 #qx,#fb,#sb,#wf{border:0;display:grid;place-items:center;padding:0;color:var(--tx)}
 #qx{width:36px;height:36px;background:none;border-radius:var(--r);color:var(--mu)}
 #fb,#sb,#wf{flex:none;width:48px;height:48px;border-radius:var(--r);background:var(--card);box-shadow:0 6px 18px rgba(50,0,75,.2)}
-#fb.on{background:var(--ac);color:var(--on)}
+#fb.on,#wf.on{background:var(--ac);color:var(--on)}
 svg{display:block}
 main{padding-bottom:20px}
 .view.black{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);z-index:10}
 #wv:not([hidden]){display:flex;flex-direction:column;align-items:center;box-sizing:border-box;padding:0 14px calc(var(--tb) + var(--tbb) + 18px)}
-.wt{width:100%;display:flex;justify-content:flex-end;align-items:center;height:48px;margin-bottom:6px}
+.wt{position:absolute;right:14px;z-index:2}
+#wf,#wr,#tabs{transition:opacity .25s,transform .28s ease}
+body.spin #tabs{transform:translate(-50%,calc(100% + 30px))}
+body.spin #wf,body.spin #wr{opacity:0;pointer-events:none}
 .ww{flex:none;display:grid;place-items:center}
 #wc{touch-action:none;display:block;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 #wr{flex:1;min-height:0;width:100%;max-width:430px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding-top:12px}
@@ -102,6 +105,10 @@ body.lock{overflow:hidden}
 .so button.on{font-weight:800}
 dialog{width:min(92vw,520px);max-height:88vh;border:0;border-radius:var(--r);background:var(--card);color:var(--tx);padding:0}
 dialog::backdrop{background:rgba(50,0,75,.55)}
+@keyframes pop{from{transform:scale(.82);opacity:0}to{transform:none;opacity:1}}
+@keyframes bkf{from{opacity:0}to{opacity:1}}
+dialog[open]{animation:pop .24s cubic-bezier(.2,.9,.3,1.15)}
+dialog[open]::backdrop{animation:bkf .24s ease-out}
 dialog img{width:100%;max-height:46vh;object-fit:cover;display:block}
 dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
 .tag{display:inline-block;border:1px solid var(--bd);border-radius:var(--r);padding:2px 9px;margin:6px 6px 0 0;font-size:13px;color:var(--mu)}
@@ -235,7 +242,8 @@ function render(){
   const K={name:N,dur:(a,b)=>a.min_duration-b.min_duration||a.max_duration-b.max_duration,pl:(a,b)=>a._mp-b._mp||a.min_players-b.min_players,
     diff:(a,b)=>(DIFF[a.difficulty]??0)-(DIFF[b.difficulty]??0),new:(a,b)=>(a.created_at||'').localeCompare(b.created_at||'')};
   const cmp=(a,b)=>F.sd*K[F.sk](a,b)||N(a,b);L.sort(cmp);W.sort(cmp);
-  $('#fb').classList.toggle('on',!!((F.box.size&&!(F.box.size===1&&F.box.has('g')))||F.pmin!==''||F.pmax!==''||F.dmin!==''||F.dmax!==''||F.os.size||F.pl.size||F.d.size||F.ty.size||F.c.size));
+  const fo=!!(F.pmin!==''||F.pmax!==''||F.dmin!==''||F.dmax!==''||F.os.size||F.pl.size||F.d.size||F.ty.size||F.c.size);
+  $('#fb').classList.toggle('on',fo||!!(F.box.size&&!(F.box.size===1&&F.box.has('g'))));$('#wf').classList.toggle('on',fo);
   const th=g=>g.image_name?`<img class="th" loading="lazy" src="${img(g.image_name)}" alt="">`:`<div class="th">${e((g.title||'?')[0].toUpperCase())}</div>`;
   $('#grid').innerHTML=L.map(g=>`<div class="card" data-k="${g.kind}${g.id}">${th(g)}<div class="tx"><b>${e(g.title)}</b>${g.subtitle?`<small>${e(g.subtitle)}</small>`:''}</div>${g.kind==='g'?`<div class="act"><button class="st${g.is_favorite?' on':''}" data-fav="${g.id}" aria-label="Preferito">${IC.star}</button><button class="pl" data-play="${g.id}" aria-label="Segna come giocato">${IC.chk}<i>${g._pc||''}</i></button></div>`:''}</div>`).join('');
   LN=L.length;wheelSet(W);setCount();
@@ -276,16 +284,16 @@ for(const x of TABS)if(!document.querySelector(`[data-v="${x.id}"]`)){const v=do
 const WP=[['#32004B',0],['#F28C28',1],['#ECD2AB',1],['#6A2C91',0]],WX='#F6EBD9';
 let WL=[],WR=0,WO=0,WST='idle',WIDX=-1,WTK=0,WSP=false,WSZ=0,WLT=0,WRAF=0,WWIN=null,WS=[];
 const WV=document.querySelector('[data-v=wheel]');WV.id='wv';
-WV.innerHTML=`<div class="wt"><button id="wf" aria-label="Filtri"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+WV.innerHTML=`<div class="wt" id="wt"><button id="wf" aria-label="Filtri"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 <div class="ww"><canvas id="wc"></canvas></div>
 <div id="wr"><div id="wl"></div><div id="ws"></div><button id="wo" hidden>Apri scheda</button></div><canvas id="cf"></canvas>`;
 const wc=$('#wc'),wx=wc.getContext('2d');
 const wcol=i=>{if(i===WL.length-1&&WL.length>1&&i%4===0)return [WX,1];return WP[i%4]};
-function wheelSize(){const w=innerWidth-28,h=innerHeight-$('#hd').offsetHeight-12-54-48-6-130-(72+30);return Math.max(220,Math.min(w,430,h))}
+function wheelSize(){const w=innerWidth-28,h=innerHeight-$('#hd').offsetHeight-14-120-(72+30);return Math.max(220,Math.min(w,430,h))}
 function wheelFit(){const s=wheelSize(),d=Math.min(devicePixelRatio||1,3);WSZ=s;wc.style.width=wc.style.height=s+'px';wc.width=wc.height=Math.round(s*d);wx.setTransform(d,0,0,d,0,0)}
 function wIndex(){const n=WL.length;if(!n)return -1;const seg=2*Math.PI/n;const a=((-Math.PI/2-WR)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);return Math.min(n-1,Math.floor(a/seg))}
 function wDraw(){
-  const S=WSZ;if(!S)return;const x=wx,c=S/2,R=S/2-20,n=WL.length;x.clearRect(0,0,S,S);
+  const S=WSZ;if(!S)return;const x=wx,c=S/2,R=S/2-28,n=WL.length;x.clearRect(0,0,S,S);
   // rim
   x.beginPath();x.arc(c,c+2,R+13,0,7);x.fillStyle='#32004B';x.fill();
   x.beginPath();x.arc(c,c+2,R+9.5,0,7);x.lineWidth=1.5;x.strokeStyle='#F28C28';x.stroke();
@@ -326,18 +334,18 @@ function wLoop(t){
   }
   const i=wIndex();if(i!==WIDX){WIDX=i;if(WST!=='idle')WTK=1;if(WST!=='idle')wLabel()}
   WTK*=0.86;if(WTK<0.01)WTK=0;
-  wDraw();
+  wDraw();document.body.classList.toggle('spin',WST!=='idle');
   if(WST!=='idle'||WTK>0)WRAF=requestAnimationFrame(wLoop);else WRAF=0;
 }
 const wKick=()=>{if(!WRAF){WLT=performance.now();WRAF=requestAnimationFrame(wLoop)}};
-function wSettle(){WWIN=wIndex();if(WWIN<0)WWIN=null;wLabel();wDraw();if(WWIN!=null)confetti()}
+function wSettle(){WWIN=wIndex();if(WWIN<0)WWIN=null;wLabel();wDraw();if(WWIN!=null){confetti();const w=WWIN;setTimeout(()=>{if(WST==='idle'&&WWIN===w&&!WV.hidden&&!document.querySelector('dialog[open]')){const it=WL[w];if(it)showDetail(it.kind==='g'?it:it.base)}},800)}}
 function wSpin(){if(WL.length<2&&!WL.length)return;WST='spin';WWIN=null;WO=(0.012+Math.random()*0.011)*(Math.random()<.5?1:1);wLabel();wKick()}
 function wheelSet(L){WL=L.slice();WWIN=null;WST='idle';WO=0;WIDX=-1;wLabel();if(!WV.hidden){wheelFit();wDraw()}}
 function wheelShow(){layout();wheelFit();setCount();wLabel();wDraw()}
 // input
 (()=>{let mode=null,last=0,lt=0,smp=[],sx=0,sy=0,moved=0;
   const pos=ev=>{const r=wc.getBoundingClientRect();return [ev.clientX-r.left-r.width/2,ev.clientY-r.top-r.height/2]};
-  wc.addEventListener('pointerdown',ev=>{const [x,y]=pos(ev),R=WSZ/2-20;wc.setPointerCapture(ev.pointerId);
+  wc.addEventListener('pointerdown',ev=>{const [x,y]=pos(ev),R=WSZ/2-28;wc.setPointerCapture(ev.pointerId);
     sx=x;sy=y;moved=0;smp=[];
     if(Math.hypot(x,y)<R*0.19+5){mode='hub';return}
     mode='drag';WST='drag';WO=0;WWIN=null;last=Math.atan2(y,x);lt=performance.now();wLabel();wKick()});
@@ -356,20 +364,21 @@ addEventListener('resize',()=>{if(!WV.hidden){wheelShow()}});
 // confetti
 function confetti(){
   const cv=$('#cf'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
-  const r=wc.getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height/2,cols=WP.map(p=>p[0]).concat(WX,'#F28C28');
-  const P=Array.from({length:90},()=>{const a=Math.random()*Math.PI*2,v=4+Math.random()*9;return{x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,w:5+Math.random()*6,h:3+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[Math.floor(Math.random()*cols.length)]}});
+  const r=wc.getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height*0.45,cols=WP.map(p=>p[0]).concat(WX,'#F28C28','#F28C28');
+  const P=Array.from({length:64},(_,i)=>{const a=-Math.PI/2+(Math.random()-.5)*2.6,v=5+Math.random()*9,t=i%3;return{t,x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:t===1?3:5+Math.random()*5,h:t===1?14+Math.random()*10:3+Math.random()*4,r:Math.random()*6,vr:(Math.random()-.5)*.35,c:cols[Math.floor(Math.random()*cols.length)],s:5+Math.random()*5}});
+  const star=(s)=>{x.beginPath();for(let k=0;k<10;k++){const a=k*Math.PI/5-Math.PI/2,d=k%2?s*0.45:s;x.lineTo(Math.cos(a)*d,Math.sin(a)*d)}x.closePath();x.fill()};
   const t0=performance.now();
-  (function f(t){const k=t-t0;x.clearRect(0,0,cv.width,cv.height);if(k>2000)return;
-    for(const p of P){p.vy+=.28;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.globalAlpha=Math.max(0,1-k/2000);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()}
+  (function f(t){const k=t-t0;x.clearRect(0,0,cv.width,cv.height);if(k>1800)return;
+    for(const p of P){p.vy+=.3;p.vx*=.99;p.vy*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.globalAlpha=Math.max(0,1-k/1800);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;if(p.t===2)star(p.s);else x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()}
     requestAnimationFrame(f)})(t0);
 }
 
-const layout=()=>{const h=$('#hd').offsetHeight,g=$('#sr').hidden,st=g?0:54,sr=g?0:48;$('#stb').style.top=(h+12)+'px';$('#sr').style.top=(h+12+st)+'px';$('#toasts').style.top=(h+12+st+sr+10)+'px';$('main').style.paddingTop=(h+12+st+sr+16)+'px';$('#wv').style.paddingTop=(h+12+54)+'px'};
+const layout=()=>{const h=$('#hd').offsetHeight,g=$('#sr').hidden,st=g?0:54,sr=g?0:48;$('#stb').style.top=(h+12)+'px';$('#sr').style.top=(h+12+st)+'px';$('#toasts').style.top=(h+12+st+sr+10)+'px';$('main').style.paddingTop=(h+12+st+sr+16)+'px';$('#wv').style.paddingTop=(h+14)+'px';$('#wt').style.top=(h+12)+'px'};
 function showTab(id){
   const x=TABS.find(t=>t.id===id)||TABS[0];
   document.querySelectorAll('[data-v]').forEach(v=>v.hidden=v.dataset.v!==x.id);
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===x.id));
-  document.body.classList.remove('hide');$('#ht').textContent=x.t;LC=x.s?LN:null;setCount();$('#sr').hidden=$('#stb').hidden=!x.s;$('#fab').style.display=x.s?'':'none';
+  document.body.classList.remove('hide','spin');$('#ht').textContent=x.t;LC=x.s?LN:null;setCount();$('#sr').hidden=$('#stb').hidden=!x.s;$('#fab').style.display=x.s?'':'none';
   layout();
   if(x.id==='wheel')wheelShow();
 }
