@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#32004B">
 <style>
 @font-face{font-family:"Open Sans";src:url(OpenSans.woff2) format("woff2");font-weight:300 800;font-display:swap}
-:root{--oat:#ECD2AB;--plum:#32004B;--bg:var(--oat);--card:#f6ebd9;--tx:var(--plum);--mu:#734a6d;--ac:var(--plum);--bd:#dcc3a5;--tb:72px;--on:#fff;--r:8px;color-scheme:light}
+:root{--tbb:calc(max(env(safe-area-inset-bottom) - 14px,0px) + 6px);--oat:#ECD2AB;--plum:#32004B;--bg:var(--oat);--card:#f6ebd9;--tx:var(--plum);--mu:#734a6d;--ac:var(--plum);--bd:#dcc3a5;--tb:72px;--on:#fff;--r:8px;color-scheme:light}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--tx);font:15px/1.4 "Open Sans",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 [hidden]{display:none!important}
@@ -36,7 +36,7 @@ select{flex:1;min-width:0}
 #fb,#sb{flex:none;width:48px;height:48px;border-radius:var(--r);background:var(--card);box-shadow:0 6px 18px rgba(50,0,75,.2)}
 #fb.on{background:var(--ac);color:var(--on)}
 svg{display:block}
-main{padding-bottom:calc(var(--tb) + 12px + env(safe-area-inset-bottom) + 24px)}
+main{padding-bottom:20px}
 .view.black{position:fixed;top:0;left:0;right:0;bottom:0;background:#000;z-index:10}
 #grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:0 14px}
 .card{display:flex;align-items:center;gap:18px;min-width:0;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:10px;cursor:pointer}
@@ -48,7 +48,7 @@ main{padding-bottom:calc(var(--tb) + 12px + env(safe-area-inset-bottom) + 24px)}
 .act button{border:0;background:none;padding:6px;color:var(--mu);display:flex;align-items:center;gap:4px}
 .st svg{fill:none}.st.on{color:var(--plum)}.st.on svg{fill:currentColor}
 .pl i{font-style:normal;font-size:14px;font-weight:600;min-width:8px}.pl i:empty{display:none}
-#tabs{position:fixed;left:50%;transform:translateX(-50%);transition:transform .28s ease;width:calc((100% - 28px) * 0.72);bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;height:var(--tb);display:flex;overflow-x:auto;background:var(--card);border-radius:var(--r);box-shadow:0 8px 24px rgba(50,0,75,.28)}
+#tabs{position:fixed;left:50%;transform:translateX(-50%);transition:transform .28s ease;width:calc((100% - 28px) * 0.72);bottom:var(--tbb);z-index:20;height:var(--tb);display:flex;overflow-x:auto;background:var(--card);border-radius:var(--r);box-shadow:0 8px 24px rgba(50,0,75,.28)}
 #tabs button{position:relative;flex:1 0 70px;height:100%;border:0;border-radius:0;background:none;color:var(--mu);font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 #tabs button+button::before{content:'';position:absolute;left:0;top:26%;bottom:26%;width:1px;background:rgba(50,0,75,.28)}
 #tabs button span{font-size:24px;line-height:1}#tabs button.on{color:var(--plum);font-weight:700}
@@ -59,7 +59,7 @@ main{padding-bottom:calc(var(--tb) + 12px + env(safe-area-inset-bottom) + 24px)}
 .toast button{background:none;border:0;color:var(--plum);font-weight:700;padding:0}
 body.hide #sr{transform:translateY(-72px);opacity:0;pointer-events:none}
 body.hide #tabs{transform:translate(-50%,calc(100% + 30px))}
-body.hide #fab{transform:translateY(calc(100% + 40px))}
+body.hide #fab{transform:translateY(calc(var(--tb) + 140px))}
 body.lock{overflow:hidden}
 #bk{position:fixed;inset:0;background:rgba(50,0,75,.5);opacity:0;pointer-events:none;touch-action:none;transition:opacity .3s;z-index:40}
 #bk.open{opacity:1;pointer-events:auto}
@@ -70,17 +70,18 @@ body.lock{overflow:hidden}
 .sh h2{margin:0;font-size:20px;font-weight:800}
 .sx{width:36px;height:36px;display:grid;place-items:center;padding:0;border-radius:var(--r)}
 .sbd{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 18px}
-.sec{padding:16px 0 18px;border-top:1px solid var(--bd)}
+.sec{padding:16px 0 18px;border-top:1px solid var(--bd)}.sec:first-child{border-top:0;padding-top:6px}#ssh .sf{border-top:0}
+.sheet{touch-action:pan-y}.sheet.drag{transition:none!important}
 .sec h3{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .seg button{height:44px;border-radius:var(--r);padding:0 8px}
 .seg button.on{background:var(--ac);border-color:var(--ac);color:var(--on)}
 .sel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sel select:invalid,.sel select.ph{color:var(--mu)}
 .sel select{height:44px;border-radius:var(--r);font-size:16px;padding:0 36px 0 12px;-webkit-appearance:none;appearance:none;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2332004B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center}
-.cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden}
-.cg>*{height:48px;min-width:0;background:var(--card)}
-.cg button{border:0;border-radius:0;padding:0 6px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cg button.on{background:var(--ac);color:var(--on)}
+.cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cg button{height:44px;min-width:0;border-radius:var(--r);padding:0 6px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cg button.on{background:var(--ac);border-color:var(--ac);color:var(--on)}
 .sf{display:flex;gap:10px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--bd)}
 .sf button{flex:1;height:46px;border-radius:var(--r)}
 .so button{width:100%;display:flex;justify-content:space-between;align-items:center;height:54px;border:0;border-bottom:1px solid var(--bd);border-radius:0;background:none;padding:0 2px;font-size:16px}
@@ -95,7 +96,7 @@ body.out #top,body.out #sr,body.out #tabs,body.out main,body.out #fab{display:no
 #login{display:none;min-height:80vh;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:24px}
 body.out #login{display:flex}
 .pri{background:var(--ac);border-color:var(--ac);color:var(--on)}
-#fab{position:fixed;transition:transform .28s ease;right:12px;bottom:calc(12px + env(safe-area-inset-bottom) + (var(--tb) - 44px) / 2);width:44px;height:44px;border-radius:var(--r);padding:0;display:grid;place-items:center;box-shadow:0 6px 18px rgba(50,0,75,.35);z-index:6}
+#fab{position:fixed;transition:transform .28s ease;right:14px;bottom:calc(var(--tbb) + var(--tb) + 10px);width:44px;height:44px;border-radius:var(--r);padding:0;display:grid;place-items:center;box-shadow:0 6px 18px rgba(50,0,75,.35);z-index:6}
 form{display:grid;gap:10px;padding:14px 16px 18px}
 label{display:grid;gap:4px;font-size:13px;color:var(--mu)}
 form input,form select,form textarea,.lst input{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;width:100%}
@@ -120,7 +121,7 @@ label.chk{display:flex;align-items:center;gap:8px}label.chk input{width:auto}
 <dialog id="m"><button id="x">✕</button><div id="mb"></div></dialog>
 <dialog id="f"></dialog>
 <div id="bk"></div>
-<div class="sheet" id="fsh" role="dialog" aria-label="Filtri"><div class="sh"><h2>Filtri</h2><button class="sx" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="sheet" id="fsh" role="dialog" aria-label="Filtra per"><div class="sh"><h2>Filtra Per</h2><button class="sx" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="sbd" id="fbody"></div><div class="sf"><button id="frs">Azzera</button><button class="pri" data-close>Fatto</button></div></div>
 <div class="sheet" id="ssh" role="dialog" aria-label="Ordina per"><div class="sh"><h2>Ordina per</h2><button class="sx" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="sbd so" id="sbody"></div><div class="sf"><button class="pri" data-close>Fatto</button></div></div>
@@ -155,11 +156,11 @@ function prep(){
   }
 }
 const PLV=Array.from({length:12},(_,i)=>i+1),DUV=Array.from({length:12},(_,i)=>(i+1)*20);
-const sel=(k,vals,lab,ph)=>`<select data-r="${k}" aria-label="${ph}"><option value="">${ph}</option>${vals.map(v=>`<option value="${v}"${String(F[k])===String(v)?' selected':''}>${lab(v)}</option>`).join('')}</select>`;
+const sel=(k,vals,lab,ph)=>`<select data-r="${k}" class="${F[k]===''?'ph':''}" aria-label="${ph}"><option value=""${F[k]===''?' selected':''} disabled hidden>${ph}</option>${vals.map(v=>`<option value="${v}"${String(F[k])===String(v)?' selected':''}>${lab(v)}</option>`).join('')}</select>`;
 function buildFilters(){
   const sec=(t,h)=>`<section class="sec"><h3>${t}</h3>${h}</section>`;
   const seg=(k,it)=>`<div class="seg">${it.map(([v,l])=>`<button data-s="${k}" data-v="${e(v)}" class="${F[k].has(v)?'on':''}">${e(l)}</button>`).join('')}</div>`;
-  const grid=(k,vals)=>`<div class="cg">${vals.map(v=>`<button data-s="${k}" data-v="${e(v)}" class="${F[k].has(v)?'on':''}">${e(v)}</button>`).join('')}${'<div></div>'.repeat((3-vals.length%3)%3)}</div>`;
+  const grid=(k,vals)=>`<div class="cg">${vals.map(v=>`<button data-s="${k}" data-v="${e(v)}" class="${F[k].has(v)?'on':''}">${e(v)}</button>`).join('')}</div>`;
   const uq=k=>[...new Set(G.map(g=>g[k]).filter(Boolean))].sort((a,b)=>(DIFF[a]||0)-(DIFF[b]||0)||a.localeCompare(b,'it'));
   const cats=sorted(C).map(c=>c.name),dif=uq('difficulty'),typ=uq('type');
   $('#fbody').innerHTML=sec('Scatole',seg('box',[['g','Giochi'],['x','Espansioni']]))
@@ -228,12 +229,21 @@ function closeSheets(){document.querySelectorAll('.sheet.open').forEach(x=>x.cla
 $('#fb').onclick=()=>openSheet('#fsh');
 $('#sb').onclick=()=>openSheet('#ssh');
 document.addEventListener('click',ev=>{if(ev.target.id==='bk'||ev.target.closest('[data-close]'))closeSheets()});
+(()=>{let sh,y0,dy,on,t0;
+document.addEventListener('touchstart',ev=>{sh=ev.target.closest('.sheet.open');if(!sh)return;const b=ev.target.closest('.sbd');
+  if(b&&b.scrollTop>0){sh=null;return}y0=ev.touches[0].clientY;dy=0;on=false;t0=Date.now()},{passive:true});
+document.addEventListener('touchmove',ev=>{if(!sh)return;dy=ev.touches[0].clientY-y0;
+  if(!on){if(dy>8){on=true;sh.classList.add('drag')}else if(dy<-8){sh=null;return}}
+  if(on){ev.preventDefault();sh.style.transform=`translateY(${Math.max(0,dy)}px)`}},{passive:false});
+const end=()=>{if(!sh)return;const s=sh;sh=null;s.classList.remove('drag');
+  if(on&&(dy>110||dy/(Date.now()-t0)>.6)){s.style.transform='';closeSheets()}else s.style.transform=''};
+document.addEventListener('touchend',end);document.addEventListener('touchcancel',end);})();
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeSheets()});
 $('#fbody').onclick=ev=>{const b=ev.target.closest('button[data-s]');if(!b)return;const st=F[b.dataset.s],v=b.dataset.v;st.has(v)?st.delete(v):st.add(v);b.classList.toggle('on');render()};
 $('#fbody').onchange=ev=>{
-  const k=ev.target.dataset.r;if(!k)return;F[k]=ev.target.value;
+  const k=ev.target.dataset.r;if(!k)return;F[k]=ev.target.value;ev.target.classList.remove('ph');
   const [lo,hi]=k[0]==='p'?['pmin','pmax']:['dmin','dmax'];
-  if(F[lo]!==''&&F[hi]!==''&&+F[lo]>+F[hi]){const o=k===lo?hi:lo;F[o]=F[k];$(`[data-r=${o}]`).value=F[o]}
+  if(F[lo]!==''&&F[hi]!==''&&+F[lo]>+F[hi]){const o=k===lo?hi:lo;F[o]=F[k];$(`[data-r=${o}]`).value=F[o];$(`[data-r=${o}]`).classList.remove('ph')}
   render();
 };
 $('#frs').onclick=()=>{for(const k of ['box','os','pl','d','ty','c'])F[k].clear();F.pmin=F.pmax=F.dmin=F.dmax='';buildFilters();render()};
