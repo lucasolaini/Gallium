@@ -217,7 +217,7 @@ function buildFilters(){
   const uq=k=>[...new Set(G.map(g=>g[k]).filter(Boolean))].sort((a,b)=>(DIFF[a]||0)-(DIFF[b]||0)||a.localeCompare(b,'it'));
   const cats=sorted(C).map(c=>c.name),dif=uq('difficulty'),typ=uq('type');
   $('#fbody').innerHTML=($('#wv').hidden?sec('Scatole',seg('box',[['g','Giochi'],['x','Espansioni']])):'')
-    +sec('Durata (minuti)',`<div class="sel">${sel('dmin',DUV,v=>v>=240?'240+':v,'Min')}${sel('dmax',DUV,v=>v>=240?'240+':v,'Max')}</div>`)
+    +sec('Durata (minuti)',`<div class="sel">${sel('dmin',[0,...DUV],v=>v>=240?'240+':v,'Min')}${sel('dmax',DUV,v=>v>=240?'240+':v,'Max')}</div>`)
     +sec('Giocatori',`<div class="sel">${sel('pmin',PLV,v=>v>=12?'12+':v,'Min')}${sel('pmax',PLV,v=>v>=12?'12+':v,'Max')}</div>`)
     +sec('One shot',seg('os',[['one','One shot'],['multi','Rigiocabili']]))
     +sec('Partite giocate',seg('pl',[['never','Mai giocato'],['done','Già giocato']]))
@@ -235,7 +235,7 @@ function render(){
   const q=F.q.trim().toLowerCase(),lo=v=>v===''?0:+v,hi=(v,cap)=>v===''||+v>=cap?Infinity:+v;
   const p0=lo(F.pmin),p1=hi(F.pmax,12),d0=lo(F.dmin),d1=hi(F.dmax,240);
   const B=it=>(!q||it.title.toLowerCase().includes(q))
-    &&it._mp>=p0&&it.min_players<=p1&&it.max_duration>=d0&&it.min_duration<=d1
+    &&it._mp>=p0&&it.min_players<=p1&&it.min_duration>=d0&&it.max_duration<=d1
     &&(!F.os.size||F.os.has(it.one_shot?'one':'multi'))&&(!F.pl.size||F.pl.has(it._pc>0?'done':'never'))
     &&(!F.d.size||F.d.has(it.difficulty))&&(!F.ty.size||F.ty.has(it.type))&&(!F.c.size||[...F.c].some(c=>it._c.includes(c)));
   const L=I.filter(it=>B(it)&&(!F.box.size||F.box.has(it.kind))&&(!FAV||it.is_favorite)),W=I.filter(it=>it.kind==='g'&&B(it)&&(!WFAV||it.is_favorite));
