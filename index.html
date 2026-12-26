@@ -291,7 +291,7 @@ WV.innerHTML=`<div class="wt" id="wt"><button id="wfv" aria-label="Solo preferit
 <div id="wr"><div id="wl"></div><div id="ws"></div><button id="wo" hidden>Apri scheda</button></div><canvas id="cf"></canvas>`;
 const wc=$('#wc'),wx=wc.getContext('2d');
 const wcol=i=>{if(i===WL.length-1&&WL.length>1&&i%4===0)return [WX,1];return WP[i%4]};
-function wheelSize(){const w=innerWidth-60,h=innerHeight-$('#hd').offsetHeight-76-120-(72+30);return Math.max(220,Math.min(w,430,h))}
+function wheelSize(){const w=innerWidth-60,h=innerHeight-$('#hd').offsetHeight-76-120-(72+30);return Math.max(220,Math.min(w,430,h,innerHeight*1.08-444))}
 function wheelFit(){const s=wheelSize(),d=Math.min(devicePixelRatio||1,3);WSZ=s;wc.style.width=wc.style.height=s+'px';wc.width=wc.height=Math.round(s*d);wx.setTransform(d,0,0,d,0,0)}
 function wIndex(){const n=WL.length;if(!n)return -1;const seg=2*Math.PI/n;const a=((-Math.PI/2-WR)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);return Math.min(n-1,Math.floor(a/seg))}
 function wDraw(){
@@ -376,7 +376,7 @@ function confetti(){
     requestAnimationFrame(f)})(t0);
 }
 
-const layout=()=>{const h=$('#hd').offsetHeight,g=$('#sr').hidden,st=g?0:58,sr=g?0:48;$('#stb').style.top=(h+12)+'px';$('#sr').style.top=(h+12+st)+'px';$('#toasts').style.top=(h+12+st+sr+10)+'px';$('main').style.paddingTop=(h+12+st+sr+16)+'px';$('#wv').style.paddingTop=(h+76)+'px';$('#wt').style.top=(h+12)+'px'};
+const layout=()=>{const h=$('#hd').offsetHeight,g=$('#sr').hidden,st=g?0:58,sr=g?0:48;$('#stb').style.top=(h+12)+'px';$('#sr').style.top=(h+12+st)+'px';$('#toasts').style.top=(h+12+st+sr+10)+'px';$('main').style.paddingTop=(h+12+st+sr+16)+'px';$('#wv').style.paddingTop=Math.max(h+76,innerHeight*0.46-wheelSize()/2)+'px';$('#wt').style.top=(h+12)+'px'};
 function showTab(id){
   const x=TABS.find(t=>t.id===id)||TABS[0];
   document.querySelectorAll('[data-v]').forEach(v=>v.hidden=v.dataset.v!==x.id);
