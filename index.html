@@ -129,6 +129,19 @@ dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
 #mb p{margin:0 0 18px;line-height:1.5;white-space:pre-line}
 .xl{cursor:pointer;display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--bd);border-radius:var(--r);margin-bottom:8px}
 .xl span:last-child{color:var(--mu);white-space:nowrap}
+#pfv{overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:calc(var(--hh,60px) + 28px) 14px calc(var(--tb) + var(--tbb) + 28px)}
+#pfv .pc{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:12px}
+#pfv h3{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+#pfv p{margin:0 0 10px}#pfv .mu{color:var(--mu);font-size:13px}
+#pfv button{font:inherit;font-weight:600;height:44px;border-radius:var(--r);border:1px solid var(--plum);background:none;color:var(--plum);padding:0 14px}
+#pfv button.pri{background:var(--plum);color:#fff}#pfv button.dg{color:#b3261e;border-color:#b3261e}
+#pfv .row{display:flex;gap:8px;flex-wrap:wrap}#pfv .row>button{flex:1}
+#pfv .qr{display:block;width:210px;height:210px;margin:4px auto 12px;border-radius:var(--r)}
+#pfv .cd{font:700 20px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-align:center;margin:0 0 12px;user-select:all}
+#pfv input{font:inherit;font-size:16px;text-transform:uppercase;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);padding:0 12px;height:44px;width:100%;box-sizing:border-box;margin-bottom:8px}
+#pfv .mr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--bd)}#pfv .mr:first-of-type{border-top:0}
+#pfv .mr div{flex:1;min-width:0}#pfv .mr b,#pfv .mr small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pfv .mr button{height:36px;flex:none}
 body.out #top,body.out #stb,body.out #sr,body.out #tabs,body.out main,body.out #fab{display:none}
 #login{display:none;min-height:80vh;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:24px}
 body.out #login{display:flex}
@@ -176,6 +189,7 @@ label.chk{display:flex;align-items:center;gap:8px}label.chk input{width:auto}
 <div class="sheet" id="ssh" role="dialog" aria-label="Ordina per"><div class="sh"><h2>Ordina per</h2><button class="sx" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="sbd so" id="sbody"></div><div class="sf"><button class="pri" id="sap">Applica Ordinamento</button></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="qrcode.js"></script>
 <script>
 const SB_URL='https://ucyhbyyooybzpfbkbjnm.supabase.co', SB_KEY='sb_publishable_Rapby3tBs6q9VHF2wjrypg_nYHYDTcQ';
 const sb=supabase.createClient(SB_URL,SB_KEY);
@@ -278,10 +292,64 @@ $('#qx').onclick=()=>{$('#q').value='';F.q='';$('#qx').hidden=true;render();$('#
 const TI={
  games:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>',
  wheel:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3 12h7M14 12h7M5.6 5.6l5 5M13.4 13.4l5 5M18.4 5.6l-5 5M10.6 13.4l-5 5"/></svg>',
+ profile:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>',
  more:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>'};
-const TABS=[{id:'games',t:'I miei giochi',l:'Giochi',i:TI.games,s:1},{id:'wheel',t:'Ruota',l:'Ruota',i:TI.wheel}];
+const TABS=[{id:'games',t:'I miei giochi',l:'Giochi',i:TI.games,s:1},{id:'wheel',t:'Ruota',l:'Ruota',i:TI.wheel},{id:'profile',t:'Profilo',l:'Profilo',i:TI.profile}];
 $('#tabs').innerHTML=TABS.map(x=>`<button data-t="${x.id}"><span>${x.i}</span>${e(x.l)}</button>`).join('');
 for(const x of TABS)if(!document.querySelector(`[data-v="${x.id}"]`)){const v=document.createElement('section');v.className='view black';v.dataset.v=x.id;v.hidden=true;$('main').append(v)}
+/* ---------- PROFILO ---------- */
+const PV=document.querySelector('[data-v=profile]');PV.id='pfv';
+const qrSvg=t=>{const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleCount(),m=2;let d='';
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+m} ${r+m}h1v1h-1z`;
+  return `<svg class="qr" viewBox="0 0 ${n+2*m} ${n+2*m}" shape-rendering="crispEdges" role="img" aria-label="QR code"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#32004B"/></svg>`};
+async function resetData(){try{localStorage.removeItem('bg3'+U.id)}catch{}G=[];X=[];T=[];D=[];C=[];$('#grid').innerHTML='';showTab('games');await load()}
+const rpc=async(f,a)=>{const r=await sb.rpc(f,a);if(r.error)throw new Error(r.error.message);return r.data};
+async function joinWith(code){
+  if(!confirm('Entrando nel nucleo vedrai e gestirai solo la libreria condivisa. La tua libreria resta intatta e tornerai a vederla uscendo dal nucleo. Continuare?'))return false;
+  try{const r=await rpc('join_library',{p_code:code});toast('Sei entrato nel nucleo di '+r.owner_name);await resetData();return true}
+  catch(er){toast(er.message);return false}
+}
+async function checkPending(){
+  const c=localStorage.getItem('pendingJoin');if(!c)return;localStorage.removeItem('pendingJoin');await joinWith(c);
+}
+let PSEQ=0;
+async function profileShow(){
+  const my=++PSEQ,name=U.user_metadata?.full_name||U.user_metadata?.name||U.email;
+  document.documentElement.style.setProperty('--hh',$('#hd').offsetHeight+'px');
+  const acc=`<div class="pc"><h3>Account</h3><p><b>${e(name)}</b><br><span class="mu">${e(U.email)}</span></p><button id="lo" class="dg" style="width:100%">Esci dall'account</button></div>`;
+  PV.innerHTML=acc+'<div class="pc mu">Caricamento...</div>';
+  $('#lo').onclick=()=>{if(confirm('Uscire dall\'account?'))sb.auth.signOut()};
+  let info,code,mem=[];
+  try{
+    info=await rpc('library_info');
+    if(!info.is_member)[code,mem]=await Promise.all([rpc('my_library_code'),rpc('list_library_members')]);
+  }catch(er){if(my===PSEQ){PV.innerHTML=acc+`<div class="pc mu">Errore: ${e(er.message)}</div>`;$('#lo').onclick=()=>{if(confirm('Uscire dall\'account?'))sb.auth.signOut()}}return}
+  if(my!==PSEQ)return;
+  let h=acc;
+  if(info.is_member){
+    h+=`<div class="pc"><h3>Nucleo</h3><p>Stai usando la libreria di <b>${e(info.owner_name)}</b>. Puoi aggiungere, modificare ed eliminare giochi. I preferiti restano personali, le partite sono condivise.</p><button id="lv" class="dg" style="width:100%">Esci dal nucleo</button></div>`;
+  }else{
+    const url=location.origin+location.pathname+'?join='+code;
+    h+=`<div class="pc"><h3>Condividi la tua libreria</h3>${qrSvg(url)}<p class="cd">${e(code)}</p><div class="row"><button id="cc" class="pri">Copia codice</button>${navigator.share?'<button id="sh">Condividi link</button>':''}</div><p class="mu" style="margin:12px 0 8px">Chi inquadra il QR o inserisce il codice entra nel tuo nucleo con tutte le funzioni. Il codice è permanente finché non lo rigeneri.</p><button id="rg" style="width:100%">Rigenera codice</button></div>`;
+    h+=`<div class="pc"><h3>Membri del nucleo</h3>${mem.length?mem.map(m=>`<div class="mr"><div><b>${e(m.name)}</b><small class="mu">${e(m.email)}</small></div><button class="dg" data-rm="${m.member_id}" data-n="${e(m.name)}">Rimuovi</button></div>`).join(''):'<p class="mu" style="margin:0">Nessuno per ora.</p>'}</div>`;
+    h+=`<div class="pc"><h3>Unisciti a un nucleo</h3><input id="jc" placeholder="XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="jb" class="pri" style="width:100%">Unisciti</button></div>`;
+  }
+  PV.innerHTML=h;
+  $('#lo').onclick=()=>{if(confirm('Uscire dall\'account?'))sb.auth.signOut()};
+  const g=id=>document.getElementById(id);
+  if(g('lv'))g('lv').onclick=async()=>{if(!confirm('Uscire dal nucleo? Tornerai alla tua libreria.'))return;
+    const r=await sb.from('library_members').delete().eq('member_id',U.id);if(r.error)return toast('Errore: '+r.error.message);toast('Sei uscito dal nucleo');resetData()};
+  if(g('cc'))g('cc').onclick=async()=>{try{await navigator.clipboard.writeText(code);toast('Codice copiato')}catch{toast('Copia non riuscita: seleziona il codice a mano')}};
+  if(g('sh'))g('sh').onclick=()=>navigator.share({title:'I miei giochi',text:'Unisciti alla mia libreria di giochi',url:location.origin+location.pathname+'?join='+code}).catch(()=>{});
+  if(g('rg'))g('rg').onclick=async()=>{if(!confirm('Generare un nuovo codice? Il vecchio QR e il vecchio codice smetteranno di funzionare. I membri attuali restano nel nucleo.'))return;
+    try{await rpc('regenerate_library_code');toast('Nuovo codice generato');profileShow()}catch(er){toast(er.message)}};
+  if(g('jb'))g('jb').onclick=()=>{const v=g('jc').value.trim();if(!v)return toast('Inserisci un codice');joinWith(v)};
+  PV.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{if(!confirm('Rimuovere '+b.dataset.n+' dal nucleo?'))return;
+    const r=await sb.from('library_members').delete().eq('member_id',b.dataset.rm);if(r.error)return toast('Errore: '+r.error.message);toast('Membro rimosso');profileShow()});
+}
+{const j=new URLSearchParams(location.search).get('join');if(j){try{localStorage.setItem('pendingJoin',j)}catch{}history.replaceState(null,'',location.pathname)}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!U||Date.now()-LT<30000)return;
+  if(document.querySelector('dialog[open],.sheet.open')||document.body.classList.contains('spin')||WST!=='idle'||PV.hidden===false)return;load()});
 /* ---------- RUOTA ---------- */
 const WP=[['#32004B',0],['#F28C28',1],['#ECD2AB',1],['#6A2C91',0]],WX='#F6EBD9';
 let WL=[],WR=0,WO=0,WST='idle',WIDX=-1,WTK=0,WSP=false,WSZ=0,WLT=0,WRAF=0,WWIN=null,WS=[];
@@ -384,6 +452,7 @@ function showTab(id){
   document.body.classList.remove('hide','spin');$('#ht').textContent=x.t;LC=x.s?LN:null;setCount();$('#sr').hidden=$('#stb').hidden=!x.s;$('#fab').style.display=x.s?'':'none';
   layout();
   if(x.id==='wheel')wheelShow();
+  if(x.id==='profile')profileShow();
 }
 $('#tabs').onclick=ev=>{const b=ev.target.closest('button');if(b)showTab(b.dataset.t)};
 function openSheet(id){closeSheets();$(id).classList.add('open');$('#bk').classList.add('open');document.body.classList.add('lock');document.body.classList.remove('hide')}
@@ -440,7 +509,7 @@ const paintFav=g=>document.querySelectorAll(`[data-fav="${g.id}"]`).forEach(b=>b
 const paintPlay=g=>{document.querySelectorAll(`[data-play="${g.id}"] i`).forEach(i=>i.textContent=g._pc||'');if(CUR&&CUR.kind==='g'&&CUR.id==g.id&&$('#pc'))$('#pc').textContent=g._pc};
 async function setFav(g,v){
   g.is_favorite=v;paintFav(g);
-  const r=await sb.from('games').update({is_favorite:v}).eq('id',g.id);
+  const r=await (v?sb.from('favorites').upsert({user_id:U.id,game_id:g.id}):sb.from('favorites').delete().eq('game_id',g.id).eq('user_id',U.id));
   if(r.error){g.is_favorite=!v;paintFav(g);toast('Errore: '+r.error.message);return false}
   return true;
 }
@@ -554,12 +623,14 @@ async function del(id){
 $('#fab').onclick=()=>openForm();
 $('#gl').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
 
+let LT=0;
 async function load(){
   try{const c=JSON.parse(localStorage.getItem('bg3'+U.id));if(c&&!G.length){G=c.g;X=c.x;T=c.t;D=c.d;C=c.c;init()}}catch{}
   try{
     const q=(t,x)=>sb.from(t).select(x).then(r=>{if(r.error)throw r.error.message;return r.data});
     [G,X,T,D,C]=await Promise.all([q('games','*,t:types(name),d:difficulties(name,sort_order),gc:game_categories(category_id,c:categories(name)),pl:plays(count)'),
       q('expansions','*'),q('types','*'),q('difficulties','*'),q('categories','*')]);
+    const FS=new Set((await q('favorites','game_id')).map(r=>r.game_id));G.forEach(g=>g.is_favorite=FS.has(g.id));LT=Date.now();
     init();$('#st').textContent='';
     try{localStorage.setItem('bg3'+U.id,JSON.stringify({g:G,x:X,t:T,d:D,c:C}))}catch{}
   }catch(err){$('#st').textContent=G.length?'· offline, dati salvati':'· errore ('+err+')'}
@@ -567,7 +638,7 @@ async function load(){
 sb.auth.onAuthStateChange((ev,ses)=>{
   const u=ses?.user||null;if((u&&U&&u.id===U.id)||(!u&&!U))return;
   U=u;document.body.classList.toggle('out',!U);
-  if(U){showTab('games');setTimeout(load,0)}else{G=[];X=[];T=[];D=[];C=[];$('#grid').innerHTML=''}
+  if(U){showTab('games');setTimeout(()=>load().then(checkPending),0)}else{G=[];X=[];T=[];D=[];C=[];$('#grid').innerHTML=''}
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
