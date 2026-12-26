@@ -39,7 +39,7 @@ select{flex:1;min-width:0}
 #fb,#sb,#wf,#wfv{flex:none;width:48px;height:48px;border-radius:var(--r);background:var(--card);box-shadow:0 6px 18px rgba(50,0,75,.2)}
 #fb.on,#wf.on,#wfv.on{background:var(--ac);color:var(--on)}
 svg{display:block}
-main{padding-bottom:20px}
+main{padding-bottom:calc(var(--tb) + var(--tbb) + 12px)}
 .view.black{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);z-index:10}
 #wv:not([hidden]){display:flex;flex-direction:column;align-items:center;box-sizing:border-box;padding:0 14px calc(var(--tb) + var(--tbb) + 18px)}
 .wt{position:absolute;right:14px;z-index:2;display:flex;gap:10px}
@@ -129,19 +129,20 @@ dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
 #mb p{margin:0 0 18px;line-height:1.5;white-space:pre-line}
 .xl{cursor:pointer;display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--bd);border-radius:var(--r);margin-bottom:8px}
 .xl span:last-child{color:var(--mu);white-space:nowrap}
-#pfv{overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:calc(var(--hh,60px) + 28px) 14px calc(var(--tb) + var(--tbb) + 28px)}
+#pfv{overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:calc(var(--hh,60px) + 12px) 14px calc(var(--tb) + var(--tbb) + 12px)}
 #pfv .pc{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:12px}
 #pfv h3{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
 #pfv p{margin:0 0 10px}#pfv .mu{color:var(--mu);font-size:13px}
 #pfv button{font:inherit;font-weight:600;height:44px;border-radius:var(--r);border:1px solid var(--plum);background:none;color:var(--plum);padding:0 14px}
 #pfv button.pri{background:var(--plum);color:#fff}#pfv button.dg{color:#b3261e;border-color:#b3261e}
 #pfv .row{display:flex;gap:8px;flex-wrap:wrap}#pfv .row>button{flex:1}
-#pfv .qr{display:block;width:210px;height:210px;margin:4px auto 12px;border-radius:var(--r)}
+#pfv .qr{display:block;width:210px;height:210px;margin:0 auto 12px;border-radius:var(--r)}
 #pfv .cd{font:700 20px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-align:center;margin:0 0 12px;user-select:all}
 #pfv input{font:inherit;font-size:16px;text-transform:uppercase;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);padding:0 12px;height:44px;width:100%;box-sizing:border-box;margin-bottom:8px}
 #pfv .mr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--bd)}#pfv .mr:first-of-type{border-top:0}
 #pfv .mr div{flex:1;min-width:0}#pfv .mr b,#pfv .mr small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #pfv .mr button{height:36px;flex:none}
+body.kb #tabs{transform:translate(-50%,calc(100% + 30px));pointer-events:none}
 body.out #top,body.out #stb,body.out #sr,body.out #tabs,body.out main,body.out #fab{display:none}
 #login{display:none;min-height:80vh;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:24px}
 body.out #login{display:flex}
@@ -299,6 +300,8 @@ $('#tabs').innerHTML=TABS.map(x=>`<button data-t="${x.id}"><span>${x.i}</span>${
 for(const x of TABS)if(!document.querySelector(`[data-v="${x.id}"]`)){const v=document.createElement('section');v.className='view black';v.dataset.v=x.id;v.hidden=true;$('main').append(v)}
 /* ---------- PROFILO ---------- */
 const PV=document.querySelector('[data-v=profile]');PV.id='pfv';
+addEventListener('focusin',ev=>{if(ev.target.closest('#pfv')&&ev.target.matches('input,textarea'))document.body.classList.add('kb')});
+addEventListener('focusout',()=>document.body.classList.remove('kb'));
 const qrSvg=t=>{const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleCount(),m=2;let d='';
   for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+m} ${r+m}h1v1h-1z`;
   return `<svg class="qr" viewBox="0 0 ${n+2*m} ${n+2*m}" shape-rendering="crispEdges" role="img" aria-label="QR code"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#32004B"/></svg>`};
@@ -330,7 +333,7 @@ async function profileShow(){
     h+=`<div class="pc"><h3>Nucleo</h3><p>Stai usando la libreria di <b>${e(info.owner_name)}</b>. Puoi aggiungere, modificare ed eliminare giochi. I preferiti restano personali, le partite sono condivise.</p><button id="lv" class="dg" style="width:100%">Esci dal nucleo</button></div>`;
   }else{
     const url=location.origin+location.pathname+'?join='+code;
-    h+=`<div class="pc"><h3>Condividi la tua libreria</h3>${qrSvg(url)}<p class="cd">${e(code)}</p><div class="row"><button id="cc" class="pri">Copia codice</button>${navigator.share?'<button id="sh">Condividi link</button>':''}</div><p class="mu" style="margin:12px 0 8px">Chi inquadra il QR o inserisce il codice entra nel tuo nucleo con tutte le funzioni. Il codice è permanente finché non lo rigeneri.</p><button id="rg" style="width:100%">Rigenera codice</button></div>`;
+    h+=`<div class="pc"><h3>Condividi la tua libreria</h3>${qrSvg(url)}<p class="cd">${e(code)}</p><div class="row"><button id="cc">Copia codice</button>${navigator.share?'<button id="sh">Condividi link</button>':''}</div></div>`;
     h+=`<div class="pc"><h3>Membri del nucleo</h3>${mem.length?mem.map(m=>`<div class="mr"><div><b>${e(m.name)}</b><small class="mu">${e(m.email)}</small></div><button class="dg" data-rm="${m.member_id}" data-n="${e(m.name)}">Rimuovi</button></div>`).join(''):'<p class="mu" style="margin:0">Nessuno per ora.</p>'}</div>`;
     h+=`<div class="pc"><h3>Unisciti a un nucleo</h3><input id="jc" placeholder="XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="jb" class="pri" style="width:100%">Unisciti</button></div>`;
   }
@@ -341,8 +344,6 @@ async function profileShow(){
     const r=await sb.from('library_members').delete().eq('member_id',U.id);if(r.error)return toast('Errore: '+r.error.message);toast('Sei uscito dal nucleo');resetData()};
   if(g('cc'))g('cc').onclick=async()=>{try{await navigator.clipboard.writeText(code);toast('Codice copiato')}catch{toast('Copia non riuscita: seleziona il codice a mano')}};
   if(g('sh'))g('sh').onclick=()=>navigator.share({title:'I miei giochi',text:'Unisciti alla mia libreria di giochi',url:location.origin+location.pathname+'?join='+code}).catch(()=>{});
-  if(g('rg'))g('rg').onclick=async()=>{if(!confirm('Generare un nuovo codice? Il vecchio QR e il vecchio codice smetteranno di funzionare. I membri attuali restano nel nucleo.'))return;
-    try{await rpc('regenerate_library_code');toast('Nuovo codice generato');profileShow()}catch(er){toast(er.message)}};
   if(g('jb'))g('jb').onclick=()=>{const v=g('jc').value.trim();if(!v)return toast('Inserisci un codice');joinWith(v)};
   PV.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{if(!confirm('Rimuovere '+b.dataset.n+' dal nucleo?'))return;
     const r=await sb.from('library_members').delete().eq('member_id',b.dataset.rm);if(r.error)return toast('Errore: '+r.error.message);toast('Membro rimosso');profileShow()});
@@ -488,6 +489,7 @@ let lastY=0,idleT;
 addEventListener('scroll',()=>{
   const y=Math.max(0,scrollY),dy=y-lastY;lastY=y;
   if(document.body.classList.contains('lock'))return;
+  if(document.querySelector('[data-v=games]').hidden){document.body.classList.remove('hide');return}
   if(y<24||dy<-4)document.body.classList.remove('hide');else if(dy>4)document.body.classList.add('hide');
   clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.remove('hide'),800);
 },{passive:true});
