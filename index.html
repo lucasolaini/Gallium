@@ -12,8 +12,9 @@
 <meta name="theme-color" content="#32004B">
 <style>
 @font-face{font-family:"Open Sans";src:url(OpenSans.woff2) format("woff2");font-weight:300 800;font-display:swap}
-:root{--tbb:calc(max(env(safe-area-inset-bottom) - 14px,0px) + 6px);--oat:#ECD2AB;--plum:#32004B;--bg:var(--oat);--card:#f6ebd9;--tx:var(--plum);--mu:#734a6d;--ac:var(--plum);--bd:#dcc3a5;--tb:72px;--on:#fff;--r:8px;color-scheme:light}
+:root{--tbb:6px;--oat:#ECD2AB;--plum:#32004B;--bg:var(--oat);--card:#f6ebd9;--tx:var(--plum);--mu:#734a6d;--ac:var(--plum);--bd:#dcc3a5;--tb:72px;--on:#fff;--r:8px;color-scheme:light}
 *{box-sizing:border-box}html,body{margin:0}
+@media (display-mode:standalone){:root{--tbb:calc(max(env(safe-area-inset-bottom) - 14px,0px) + 6px)}}
 body{background:var(--bg);color:var(--tx);font:15px/1.4 "Open Sans",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 [hidden]{display:none!important}
 button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -46,7 +47,7 @@ main{padding-bottom:calc(var(--tb) + var(--tbb) + 12px)}
 .wt{position:absolute;right:14px;z-index:2;display:flex;gap:10px}
 #wfv.on svg{fill:currentColor}
 #wf,#wfv,#wr,#tabs{transition:opacity .25s,transform .28s ease}
-body.spin #tabs{transform:translate(-50%,calc(100% + 30px))}
+body.spin #tabs{transform:translate(-50%,calc(100% + 160px))}
 body.spin #wf,body.spin #wfv{opacity:0;pointer-events:none}
 .ww{flex:none;display:grid;place-items:center}
 #wc{touch-action:none;display:block;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -66,7 +67,7 @@ html:has(dialog[open]),body:has(dialog[open]){overflow:hidden}
 .act button{border:0;background:none;padding:6px;color:var(--mu);display:flex;align-items:center;gap:4px}
 .st svg{fill:none}.st.on{color:var(--plum)}.st.on svg{fill:currentColor}
 .pl i{font-style:normal;font-size:14px;font-weight:600;min-width:8px}.pl i:empty{display:none}
-#tabs{position:fixed;left:50%;transform:translateX(-50%);transition:transform .28s ease;width:calc((100% - 28px) * 0.72);bottom:var(--tbb);z-index:20;height:var(--tb);display:flex;overflow-x:auto;padding:4px;box-sizing:border-box;background:var(--card);border-radius:var(--r);box-shadow:0 8px 24px rgba(50,0,75,.28)}
+#tabs{position:fixed;left:50%;transform:translateX(-50%);transition:transform .28s ease;width:calc((100% - 28px) * 0.72);top:calc(100svh - var(--tb) - var(--tbb));z-index:20;height:var(--tb);display:flex;overflow-x:auto;padding:4px;box-sizing:border-box;background:var(--card);border-radius:var(--r);box-shadow:0 8px 24px rgba(50,0,75,.28)}
 #tabs button{position:relative;flex:1 0 70px;height:100%;border:0;border-radius:0;background:none;color:var(--mu);font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 #tabs button+button::before{content:'';position:absolute;left:0;top:26%;bottom:26%;width:1px;background:rgba(50,0,75,.28)}
 #tabs button span{font-size:24px;line-height:1}#tabs button{z-index:1;transition:color .4s}#tabs button.on{color:var(--on);font-weight:700}#tabs button::before{transition:opacity .4s}#tabs button.on::before,#tabs button.on+button::before{opacity:0}
@@ -77,8 +78,8 @@ html:has(dialog[open]),body:has(dialog[open]){overflow:hidden}
 @keyframes tin{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 .toast button{flex:none;background:none;border:0;color:var(--plum);padding:0;display:grid;place-items:center;width:24px;height:24px}
 body.hide #sr,body.hide #stb{transform:translateY(-130px);opacity:0;pointer-events:none}
-body.hide #tabs{transform:translate(-50%,calc(100% + 30px))}
-body.hide #fab{transform:translateY(calc(var(--tb) + 140px))}
+body.hide #tabs{transform:translate(-50%,calc(100% + 160px))}
+body.hide #fab{transform:translateY(calc(var(--tb) + 260px))}
 body.lock{overflow:hidden}
 #bk{position:fixed;inset:0;background:rgba(50,0,75,.5);opacity:0;pointer-events:none;touch-action:none;transition:opacity .3s;z-index:40}
 #bk.open{opacity:1;pointer-events:auto}
@@ -136,21 +137,22 @@ dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
 #pfv .pc{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:12px}#pfv .pc:last-child{margin-bottom:0}
 #pfv h3{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
 #pfv p{margin:0 0 10px}#pfv .mu{color:var(--mu);font-size:13px}
-#pfv button{font:inherit;font-weight:600;height:44px;border-radius:var(--r);border:1px solid var(--plum);background:none;color:var(--plum);padding:0 14px}
-#pfv button.on,#pfv button:active{background:var(--plum);color:#fff}#pfv button.dg{color:#b3261e;border-color:#b3261e}
-#pfv .row{display:flex;gap:8px;flex-wrap:wrap}#pfv .row>button{flex:1}
-#pfv .qr{display:block;width:210px;height:210px;margin:0 auto 12px;border-radius:var(--r)}
-#pfv .cd{font:700 20px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-align:center;margin:0 0 12px;user-select:all}
+#qd button:not(.sx),#pfv button{font:inherit;font-weight:600;height:44px;border-radius:var(--r);border:1px solid var(--plum);background:none;color:var(--plum);padding:0 14px}
+#qd button.on,#qd button:not(.sx):active,#pfv button.on,#pfv button:active{background:var(--plum);color:#fff}#pfv button.dg{color:#b3261e;border-color:#b3261e}
+#qd .row,#pfv .row{display:flex;gap:8px;flex-wrap:wrap}#qd .row>button,#pfv .row>button{flex:1}
+#pfv .ah{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}#pfv .ib{width:44px;padding:0;display:grid;place-items:center;flex:none}
+.qr{display:block;width:210px;height:210px;margin:0 auto 12px;border-radius:var(--r)}
+#qd .cd,#pfv .cd{font:700 20px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-align:center;margin:0 0 12px;user-select:all}
 #pfv input{font:inherit;font-size:16px;text-transform:uppercase;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);padding:0 12px;height:44px;width:100%;box-sizing:border-box;margin-bottom:8px}
 #pfv .mr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--bd)}#pfv .mr:first-of-type{border-top:0}
 #pfv .mr div{flex:1;min-width:0}#pfv .mr b,#pfv .mr small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #pfv .mr button{height:36px;flex:none}
-body.kb #tabs{transform:translate(-50%,calc(100% + 30px));pointer-events:none}
+body.kb #tabs{transform:translate(-50%,calc(100% + 160px));pointer-events:none}
 body.out #top,body.out #stb,body.out #sr,body.out #tabs,body.out main,body.out #fab{display:none}
 #login{display:none;min-height:80vh;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:24px}
 body.out #login{display:flex}
 .pri{background:var(--ac);border-color:var(--ac);color:var(--on)}
-#fab{position:fixed;transition:transform .28s ease;right:14px;bottom:calc(var(--tbb) + var(--tb) + 10px);width:44px;height:44px;border-radius:var(--r);padding:0;display:grid;place-items:center;box-shadow:0 6px 18px rgba(50,0,75,.35);z-index:6}
+#fab{position:fixed;transition:transform .28s ease;right:14px;top:calc(100svh - var(--tbb) - var(--tb) - 54px);width:44px;height:44px;border-radius:var(--r);padding:0;display:grid;place-items:center;box-shadow:0 6px 18px rgba(50,0,75,.35);z-index:6}
 #f[open]{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh;overflow:hidden}
 .fm{display:flex;flex-direction:column;min-height:0;padding:0;gap:0}
 .fb{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 18px 20px;display:grid;gap:20px;align-content:start}
@@ -309,7 +311,7 @@ addEventListener('focusout',()=>document.body.classList.remove('kb'));
 const qrSvg=t=>{const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleCount(),m=2;let d='';
   for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+m} ${r+m}h1v1h-1z`;
   return `<svg class="qr" viewBox="0 0 ${n+2*m} ${n+2*m}" shape-rendering="crispEdges" role="img" aria-label="QR code"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#32004B"/></svg>`};
-async function resetData(){try{localStorage.removeItem('bg3'+U.id)}catch{}G=[];X=[];T=[];D=[];C=[];$('#grid').innerHTML='';showTab('games');await load()}
+async function resetData(){try{localStorage.removeItem('bg3'+U.id);localStorage.removeItem('pf'+U.id)}catch{}PJ='';G=[];X=[];T=[];D=[];C=[];$('#grid').innerHTML='';showTab('games');await load()}
 const rpc=async(f,a)=>{const r=await sb.rpc(f,a);if(r.error)throw new Error(r.error.message);return r.data};
 async function joinWith(code){
   if(!confirm('Entrando nel nucleo vedrai e gestirai solo la libreria condivisa. La tua libreria resta intatta e tornerai a vederla uscendo dal nucleo. Continuare?'))return false;
@@ -319,38 +321,53 @@ async function joinWith(code){
 async function checkPending(){
   const c=localStorage.getItem('pendingJoin');if(!c)return;localStorage.removeItem('pendingJoin');await joinWith(c);
 }
-let PSEQ=0;
-async function profileShow(){
-  const my=++PSEQ,name=U.user_metadata?.full_name||U.user_metadata?.name||U.email;
-    const acc=`<div class="pc"><h3>Account</h3><p><b>${e(name)}</b><br><span class="mu">${e(U.email)}</span></p><button id="lo" class="dg" style="width:100%">Esci dall'account</button></div>`;
-  PV.innerHTML=acc+'<div class="pc mu">Caricamento...</div>';
-  $('#lo').onclick=()=>{if(confirm('Uscire dall\'account?'))sb.auth.signOut()};
-  let info,code,mem=[];
-  try{
-    info=await rpc('library_info');
-    if(!info.is_member)[code,mem]=await Promise.all([rpc('my_library_code'),rpc('list_library_members')]);
-  }catch(er){if(my===PSEQ){PV.innerHTML=acc+`<div class="pc mu">Errore: ${e(er.message)}</div>`;$('#lo').onclick=()=>{if(confirm('Uscire dall\'account?'))sb.auth.signOut()}}return}
-  if(my!==PSEQ)return;
-  let h=acc;
+let PSEQ=0,PJ='';
+const QRI='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg>';
+const XQ='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const QD=document.createElement('dialog');QD.id='qd';document.body.append(QD);
+QD.onclick=ev=>{if(ev.target===QD)QD.close()};
+const logout=()=>{if(confirm('Uscire dall\'account?'))sb.auth.signOut()};
+function openQr(code){
+  const url=location.origin+location.pathname+'?join='+code;
+  QD.innerHTML=`<div class="dh"><div class="dt"><h2>Condividi la tua libreria</h2></div><button class="sx" id="qc" aria-label="Chiudi">${XQ}</button></div><div style="padding:0 18px 18px">${qrSvg(url)}<p class="cd">${e(code)}</p><div class="row"><button id="cc">Copia codice</button>${navigator.share?'<button id="sh">Condividi link</button>':''}</div></div>`;
+  $('#qc').onclick=()=>QD.close();
+  const pulse=b=>b.classList.add('on');
+  $('#cc').onclick=async()=>{pulse($('#cc'));try{await navigator.clipboard.writeText(code);toast('Codice copiato')}catch{toast('Copia non riuscita: seleziona il codice a mano')}};
+  if($('#sh'))$('#sh').onclick=()=>{pulse($('#sh'));navigator.share({title:'I miei giochi',text:'Unisciti alla mia libreria di giochi',url}).catch(()=>{})};
+  QD.showModal();
+}
+function paintProfile(d){
+  const name=U.user_metadata?.full_name||U.user_metadata?.name||U.email,info=d.info;
+  let h=`<div class="pc"><div class="ah"><div><h3>Account</h3><p style="margin:0"><b>${e(name)}</b><br><span class="mu">${e(U.email)}</span></p></div>${info.is_member?'':`<button id="qb" class="ib" aria-label="Mostra QR code">${QRI}</button>`}</div><button id="lo" class="dg" style="width:100%;margin-top:12px">Esci dall'account</button></div>`;
   if(info.is_member){
     h+=`<div class="pc"><h3>Nucleo</h3><p>Stai usando la libreria di <b>${e(info.owner_name)}</b>. Puoi aggiungere, modificare ed eliminare giochi. I preferiti restano personali, le partite sono condivise.</p><button id="lv" class="dg" style="width:100%">Esci dal nucleo</button></div>`;
   }else{
-    const url=location.origin+location.pathname+'?join='+code;
-    h+=`<div class="pc"><h3>Condividi la tua libreria</h3>${qrSvg(url)}<p class="cd">${e(code)}</p><div class="row"><button id="cc">Copia codice</button>${navigator.share?'<button id="sh">Condividi link</button>':''}</div></div>`;
-    h+=`<div class="pc"><h3>Membri del nucleo</h3>${mem.length?mem.map(m=>`<div class="mr"><div><b>${e(m.name)}</b><small class="mu">${e(m.email)}</small></div><button class="dg" data-rm="${m.member_id}" data-n="${e(m.name)}">Rimuovi</button></div>`).join(''):'<p class="mu" style="margin:0">Nessuno per ora.</p>'}</div>`;
+    h+=`<div class="pc"><h3>Membri del nucleo</h3>${d.mem.length?d.mem.map(m=>`<div class="mr"><div><b>${e(m.name)}</b><small class="mu">${e(m.email)}</small></div><button class="dg" data-rm="${m.member_id}" data-n="${e(m.name)}">Rimuovi</button></div>`).join(''):'<p class="mu" style="margin:0">Nessuno per ora.</p>'}</div>`;
     h+=`<div class="pc"><h3>Unisciti a un nucleo</h3><input id="jc" placeholder="XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="jb" style="width:100%">Unisciti</button></div>`;
   }
-  PV.innerHTML=h;
-  $('#lo').onclick=()=>{if(confirm('Uscire dall\'account?'))sb.auth.signOut()};
+  PV.innerHTML=h;PJ=JSON.stringify(d);
   const g=id=>document.getElementById(id);
+  g('lo').onclick=logout;
+  if(g('qb'))g('qb').onclick=()=>openQr(d.code);
   if(g('lv'))g('lv').onclick=async()=>{if(!confirm('Uscire dal nucleo? Tornerai alla tua libreria.'))return;
     const r=await sb.from('library_members').delete().eq('member_id',U.id);if(r.error)return toast('Errore: '+r.error.message);toast('Sei uscito dal nucleo');resetData()};
-  const pulse=b=>b.classList.add('on');
-  if(g('cc'))g('cc').onclick=async()=>{pulse(g('cc'));try{await navigator.clipboard.writeText(code);toast('Codice copiato')}catch{toast('Copia non riuscita: seleziona il codice a mano')}};
-  if(g('sh'))g('sh').onclick=()=>{pulse(g('sh'));navigator.share({title:'I miei giochi',text:'Unisciti alla mia libreria di giochi',url:location.origin+location.pathname+'?join='+code}).catch(()=>{})};
   if(g('jb'))g('jb').onclick=()=>{const v=g('jc').value.trim();if(!v)return toast('Inserisci un codice');g('jb').classList.add('on');joinWith(v).then(ok=>{if(!ok)g('jb')?.classList.remove('on')})};
   PV.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{if(!confirm('Rimuovere '+b.dataset.n+' dal nucleo?'))return;
-    const r=await sb.from('library_members').delete().eq('member_id',b.dataset.rm);if(r.error)return toast('Errore: '+r.error.message);toast('Membro rimosso');profileShow()});
+    const r=await sb.from('library_members').delete().eq('member_id',b.dataset.rm);if(r.error)return toast('Errore: '+r.error.message);toast('Membro rimosso');
+    d.mem=d.mem.filter(m=>m.member_id!==b.dataset.rm);try{localStorage.setItem('pf'+U.id,JSON.stringify(d))}catch{}paintProfile(d);profileShow()});
+}
+async function profileShow(){
+  const my=++PSEQ;let c=null;
+  try{c=JSON.parse(localStorage.getItem('pf'+U.id))}catch{}
+  if(c&&PJ!==JSON.stringify(c))paintProfile(c);
+  else if(!c&&!PV.innerHTML)PV.innerHTML='<div class="pc mu">Caricamento...</div>';
+  try{
+    const info=await rpc('library_info'),d={info,code:null,mem:[]};
+    if(!info.is_member)[d.code,d.mem]=await Promise.all([rpc('my_library_code'),rpc('list_library_members')]);
+    if(my!==PSEQ)return;
+    try{localStorage.setItem('pf'+U.id,JSON.stringify(d))}catch{}
+    if(JSON.stringify(d)!==PJ)paintProfile(d);
+  }catch(er){if(my===PSEQ&&!c)PV.innerHTML=`<div class="pc mu">Errore: ${e(er.message)}</div>`}
 }
 {const j=new URLSearchParams(location.search).get('join');if(j){try{localStorage.setItem('pendingJoin',j)}catch{}history.replaceState(null,'',location.pathname)}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden||!U||Date.now()-LT<30000)return;
