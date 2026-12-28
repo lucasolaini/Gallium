@@ -111,10 +111,16 @@ body.lock{overflow:hidden}
 .so button.on{background:var(--ac);color:var(--on);border-radius:var(--r);border-bottom-color:transparent;padding:0 14px;font-weight:700}
 dialog{width:min(92vw,520px);max-height:88vh;border:0;border-radius:var(--r);background:var(--card);color:var(--tx);padding:0}
 dialog::backdrop{background:rgba(50,0,75,.55)}
-@keyframes pop{from{transform:scale(.82);opacity:0}to{transform:none;opacity:1}}
+@keyframes pop{from{transform:translateY(28px) scale(.94);opacity:0}to{transform:none;opacity:1}}
 @keyframes bkf{from{opacity:0}to{opacity:1}}
-dialog[open]{animation:pop .5s cubic-bezier(.2,.9,.3,1.05)}
-dialog[open]::backdrop{animation:bkf .5s ease-out}
+dialog[open]{animation:pop .38s cubic-bezier(.3,.7,.2,1)}
+dialog[open]::backdrop{animation:bkf .38s ease-out}
+dialog[open].swap::backdrop{animation:none}
+dialog[open].out{animation:popx .32s cubic-bezier(.45,.05,.3,1) forwards;pointer-events:none}
+dialog[open].out::backdrop{animation:bkx .32s ease forwards}
+dialog[open].keep::backdrop{animation:none}dialog[open].nobk::backdrop{animation:none;background:transparent}
+@keyframes popx{from{transform:none;opacity:1}to{transform:translateY(28px) scale(.94);opacity:0}}
+@keyframes bkx{from{opacity:1}to{opacity:0}}
 dialog img{width:100%;max-height:46vh;object-fit:cover;display:block}
 dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
 .tag{display:inline-block;border:1px solid var(--bd);border-radius:var(--r);padding:2px 9px;margin:6px 6px 0 0;font-size:13px;color:var(--mu)}
@@ -124,6 +130,8 @@ dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
 #m .dh .sx,#sd .dh .sx{flex:none}
 .card{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.card.ser{min-height:100px;z-index:2;box-shadow:4px 4px 0 #F28C28}#grid{overflow-anchor:none}
 .card.ch{margin-left:12px}
+.chv{flex:none;display:grid;place-items:center;width:36px;height:36px;color:var(--mu);transition:transform .6s cubic-bezier(.3,.7,.2,1)}.card.ser.open .chv{transform:rotate(180deg)}
+.cur{overflow:hidden;min-width:0;padding:12px 16px 18px 12px;margin:-12px -16px -18px -12px}.cin{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 .fb.sl{gap:10px;align-content:start}.fb.sl .mu{color:var(--mu)}
 .srow{display:flex;align-items:center;gap:14px;border:1px solid var(--bd);border-radius:var(--r);padding:8px;cursor:pointer;background:var(--card)}
 .srow img,.sth{width:56px;height:56px;max-height:none;flex:none;border-radius:var(--r);object-fit:cover;background:var(--bd);display:grid;place-items:center;font-weight:700;font-size:22px;color:var(--mu)}
@@ -299,7 +307,7 @@ function render(){
   const gcard=g=>`<div class="card${g._ch?' ch':''}" data-k="${g.kind}${g.id}">${th(g)}<div class="tx"><b>${e(sw(g)?g.subtitle:g.title)}</b>${!sw(g)&&g.subtitle?`<small>${e(g.subtitle)}</small>`:''}</div>${g.kind==='g'?`<div class="act"><button class="st${g.is_favorite?' on':''}" data-fav="${g.id}" aria-label="Preferito">${IC.star}</button><button class="pl" data-play="${g.id}" aria-label="Segna come giocato">${IC.chk}<i>${g._pc||''}</i></button></div>`:''}</div>`;
   const kid=(c,n)=>gcard(Object.assign(Object.create(c),{_ch:n}));
   KIDS=id=>{const it=LL.find(x=>x.kind==='s'&&x.id===id);return it?it._k.map(c=>kid(c,it.title)).join(''):''};
-  $('#grid').innerHTML=LL.map(g=>g.kind==='s'?`<div class="card ser${OPEN.has(g.id)?' open':''}" data-k="s${g.id}">${th(Object.assign(Object.create(g._f||{}),{image_name:g._s.image_name||null,title:g.title}))}<div class="tx"><b>${e(g.title)}</b><small>${e(g.subtitle)}</small></div></div>${OPEN.has(g.id)?KIDS(g.id):''}`:gcard(g)).join('');
+  $('#grid').innerHTML=LL.map(g=>g.kind==='s'?`<div class="card ser${OPEN.has(g.id)?' open':''}" data-k="s${g.id}">${th(Object.assign(Object.create(g._f||{}),{image_name:g._s.image_name||null,title:g.title}))}<div class="tx"><b>${e(g.title)}</b><small>${e(g.subtitle)}</small></div><span class="chv" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>${OPEN.has(g.id)?KIDS(g.id):''}`:gcard(g)).join('');
   for(const g of LL)if(g._k)for(const c of g._k)if(c.image_name&&!PRE.has(c.image_name)){PRE.add(c.image_name);new Image().src=img(c.image_name)}
   LN=L.length;wheelSet(W);setCount();
 }
@@ -353,7 +361,7 @@ for(const x of TABS)if(!document.querySelector(`[data-v="${x.id}"]`)){const v=do
 /* ---------- COLLANE ---------- */
 const OPEN=new Set(),PRE=new Set();let KIDS;
 let SEND=null;
-/* Apertura/chiusura: il layout cambia una volta sola, poi si muovono solo i transform (GPU) */
+/* Tenda: le carte restano ferme e vengono scoperte dall'alto. Il contenitore e il contenuto si muovono in senso opposto (solo transform, GPU) */
 function toggleSer(id){
   if(SEND)SEND();
   const card=$('#grid').querySelector(`.card.ser[data-k="s${id}"]`);if(!card)return;
@@ -361,20 +369,21 @@ function toggleSer(id){
   const T={duration:open?620:560,easing:open?'cubic-bezier(.3,.7,.2,1)':'cubic-bezier(.45,.05,.3,1)',fill:'both'};
   const top=x=>x.getBoundingClientRect().top;
   const mv=(x,a,b)=>an.push(x.animate([{transform:`translate3d(0,${a}px,0)`},{transform:`translate3d(0,${b}px,0)`}],T));
-  /* dietro la collana la carta è allineata e un po' più piccola: copertina e ombra restano coperte del tutto */
-  const mk=(x,d,o)=>{const B={transform:`translate3d(-12px,${d}px,0) scale(.93)`,opacity:0},A={transform:'translate3d(0,0,0) scale(1)',opacity:1};an.push(x.animate(o?[B,{opacity:1,offset:.04},A]:[A,{opacity:1,offset:.95},B],T))};
   if(open)card.insertAdjacentHTML('afterend',KIDS(id));
   for(let n=card.nextElementSibling;n;n=n.nextElementSibling)(rest.length||!n.classList.contains('ch')?rest:kids).push(n);
   open?OPEN.add(id):OPEN.delete(id);card.classList.toggle('open',open);
-  const t0=top(card),kt=kids.map(top),rt=rest.map(top),h=kids.length*((kt[0]??t0)-t0);
+  if(!kids.length)return;
+  const cur=document.createElement('div'),cin=document.createElement('div');cur.className='cur';cin.className='cin';
+  card.after(cur);cur.append(cin);cin.append(...kids);
+  const h=cin.offsetHeight+(parseFloat(getComputedStyle($('#grid')).rowGap)||0),rt=rest.map(top);
   /* chiudendo vicino al fondo la pagina si accorcia: lo spostamento c entra nell'animazione invece di scattare alla fine */
   const y=scrollY,ny=document.documentElement.scrollHeight-h-vh,c=open?0:Math.max(0,y-Math.max(0,ny));
   if(c){mv(card,0,c);for(let n=card.previousElementSibling;n;n=n.previousElementSibling){const b=top(n);if(b+c<-200)break;mv(n,0,c)}}
-  kids.forEach((k,i)=>{const d=t0-kt[i];mk(k,open?d:d+c,open)});
+  open?(mv(cur,-h,0),mv(cin,h,0)):(mv(cur,0,c-h),mv(cin,0,h));
   rest.forEach((r,i)=>{if(rt[i]-h<vh+60&&rt[i]>-200)open?mv(r,-h,0):mv(r,0,c-h)});
   let done=false;
-  SEND=()=>{if(done)return;done=true;SEND=null;if(!open)kids.forEach(k=>k.remove());an.forEach(a=>a.cancel());if(c)scrollTo(0,y-c)};
-  const f=SEND;if(an.length)an[0].finished.then(f,()=>{});else f();
+  SEND=()=>{if(done)return;done=true;SEND=null;open?cur.replaceWith(...kids):cur.remove();an.forEach(a=>a.cancel());if(c)scrollTo(0,y-c)};
+  const f=SEND;an[0].finished.then(f,()=>{});
 }
 function pickGames(s,cur,ok){
   const sel=new Set(cur),D2=$('#sd');
@@ -689,6 +698,15 @@ function bindCover(){
   $('#fcn').onclick=()=>$('#f').close();
 }
 let BACK=null;
+/* chiusura morbida per tutte le finestre; passando da una all'altra lo sfondo scuro resta fermo */
+let KEPT=0;
+for(const d of document.querySelectorAll('dialog')){
+  const P=HTMLDialogElement.prototype;let t=0;
+  const end=()=>{if(!t)return;clearTimeout(t);t=0;if(d.classList.contains('keep'))KEPT=Date.now();d.classList.remove('out','keep','nobk','swap');P.close.call(d)};
+  d.close=()=>{if(!d.open||t)return;if(d.id==='f'&&BACK!=null)d.classList.add('keep');d.classList.add('out');t=setTimeout(end,320)};
+  d.showModal=()=>{end();if(d.open)return;const o=document.querySelectorAll('dialog.out');o.forEach(x=>x.classList.add('nobk'));d.classList.toggle('swap',o.length>0||Date.now()-KEPT<250);KEPT=0;P.showModal.call(d)};
+  d.addEventListener('cancel',ev=>{ev.preventDefault();d.close()});
+}
 $('#f').addEventListener('close',()=>{const id=BACK;BACK=null;if(id==null)return;const it=I.find(x=>x.kind==='g'&&x.id==id);if(it)showDetail(it)});
 async function reopen(id){await load();const it=I.find(x=>x.kind==='g'&&x.id==id);if(it)showDetail(it)}
 function openForm(g){
