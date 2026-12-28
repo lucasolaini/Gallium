@@ -122,8 +122,8 @@ dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
 .dh{flex:none;display:flex;align-items:flex-start;gap:6px;padding:14px 14px 12px 18px}
 .dt{flex:1;min-width:0;overflow-wrap:anywhere}.dt h2{margin:0;font-size:22px;font-weight:800;line-height:1.2}.dt div{color:var(--mu);font-size:15px;margin-top:2px}
 #m .dh .sx,#sd .dh .sx{flex:none}
-.card.ser{padding:14px 18px;min-height:0;box-shadow:4px 4px 0 #7a4a99,9px 9px 0 #bda4d2;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:background .3s,color .3s,box-shadow .3s}
-.card.ser.open{background:var(--ac);color:var(--on);border-color:var(--ac);box-shadow:4px 4px 0 #7a4a99}.card.ser.open small{color:#e6d8f0}
+.card{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.card.ser{min-height:100px;box-shadow:4px 4px 0 #7a4a99,9px 9px 0 #bda4d2;transition:background .3s,color .3s,box-shadow .3s}
+.card.ser.open{background:var(--ac);color:var(--on);border-color:var(--ac);box-shadow:4px 4px 0 #7a4a99}.card.ser.open small{color:#e6d8f0}.card.ser.open .th{background:#7a4a99;color:#e6d8f0}
 .card.ch{margin-left:12px}
 .fb.sl{gap:10px;align-content:start}.fb.sl .mu{color:var(--mu)}
 .srow{display:flex;align-items:center;gap:14px;border:1px solid var(--bd);border-radius:var(--r);padding:8px;cursor:pointer;background:var(--card)}
@@ -291,11 +291,11 @@ function render(){
   let LL=L;
   if(!q){const seen=new Set();LL=[];for(const it of L){const sr=it.kind==='g'&&it.series_id?S.find(x=>x.id===it.series_id):null;
     if(sr){if(seen.has(sr.id))continue;seen.add(sr.id);const gs=L.filter(x=>x.kind==='g'&&x.series_id===sr.id);
-      LL.push({kind:'s',id:sr.id,title:sr.name,subtitle:gs.length+(gs.length===1?' gioco':' giochi'),_s:sr});
+      LL.push({kind:'s',id:sr.id,title:sr.name,_f:gs[0],subtitle:gs.length+(gs.length===1?' gioco':' giochi'),_s:sr});
       if(OPEN.has(sr.id))for(const c of gs)LL.push(Object.assign(Object.create(c),{_ch:sr.name}));continue}
     LL.push(it)}}
   const sw=g=>g._ch&&g.subtitle&&g.title.trim().toLowerCase()===g._ch.trim().toLowerCase();
-  $('#grid').innerHTML=LL.map(g=>g.kind==='s'?`<div class="card ser${OPEN.has(g.id)?' open':''}" data-k="s${g.id}"><div class="tx"><b>${e(g.title)}</b><small>${e(g.subtitle)}</small></div></div>`:`<div class="card${g._ch?' ch':''}" data-k="${g.kind}${g.id}">${th(g)}<div class="tx"><b>${e(sw(g)?g.subtitle:g.title)}</b>${!sw(g)&&g.subtitle?`<small>${e(g.subtitle)}</small>`:''}</div>${g.kind==='g'?`<div class="act"><button class="st${g.is_favorite?' on':''}" data-fav="${g.id}" aria-label="Preferito">${IC.star}</button><button class="pl" data-play="${g.id}" aria-label="Segna come giocato">${IC.chk}<i>${g._pc||''}</i></button></div>`:''}</div>`).join('');
+  $('#grid').innerHTML=LL.map(g=>g.kind==='s'?`<div class="card ser${OPEN.has(g.id)?' open':''}" data-k="s${g.id}">${th(g._f?Object.assign(Object.create(g._f),{image_name:null,title:g.title}):{title:g.title})}<div class="tx"><b>${e(g.title)}</b><small>${e(g.subtitle)}</small></div></div>`:`<div class="card${g._ch?' ch':''}" data-k="${g.kind}${g.id}">${th(g)}<div class="tx"><b>${e(sw(g)?g.subtitle:g.title)}</b>${!sw(g)&&g.subtitle?`<small>${e(g.subtitle)}</small>`:''}</div>${g.kind==='g'?`<div class="act"><button class="st${g.is_favorite?' on':''}" data-fav="${g.id}" aria-label="Preferito">${IC.star}</button><button class="pl" data-play="${g.id}" aria-label="Segna come giocato">${IC.chk}<i>${g._pc||''}</i></button></div>`:''}</div>`).join('');
   LN=L.length;wheelSet(W);setCount();
 }
 let CUR=null;
@@ -308,16 +308,22 @@ function showDetail(g){
     ${g._x.length?'<h3>Espansioni</h3>'+g._x.map(x=>`<div class="xl" data-x="${x.id}"><span>${e(x.name)}</span><span>${x.additional_players?`+${x.additional_players} giocatori`:''}</span></div>`).join(''):''}`;
   $('#mb').scrollTop=0;$('#m').showModal();
 }
-let SLP=false,SLT=0;
-$('#grid').addEventListener('pointerdown',ev=>{SLP=false;const c=ev.target.closest('.card.ser');if(!c)return;const x0=ev.clientX,y0=ev.clientY;clearTimeout(SLT);
-  SLT=setTimeout(()=>{SLP=true;const sr=S.find(q=>q.id==c.dataset.k.slice(1));if(sr)openSForm(sr)},650);
-  const stop=m=>{if(m.type==='pointermove'&&Math.hypot(m.clientX-x0,m.clientY-y0)<8)return;clearTimeout(SLT);removeEventListener('pointermove',stop);removeEventListener('pointerup',stop);removeEventListener('pointercancel',stop)};
+let SLP=0,SLT=0;
+function lpEdit(c){const k=c.dataset.k,id=+k.slice(1);
+  if(k[0]==='s'){const sr=S.find(q=>q.id===id);if(sr)openSForm(sr)}
+  else if(k[0]==='g'){const g=G.find(q=>q.id==id);if(g){openForm(g);BACK=null}}
+  else{const it=I.find(q=>q.kind===k[0]&&q.id==id);const x=it&&it.base&&it.base._x.find(q=>q.id==id);if(x){openXForm(x,it.base);BACK=null}}}
+$('#grid').addEventListener('contextmenu',ev=>{if(ev.target.closest('.card'))ev.preventDefault()});
+$('#grid').addEventListener('pointerdown',ev=>{clearTimeout(SLT);if(ev.button>0||ev.target.closest('[data-fav],[data-play]'))return;const c=ev.target.closest('.card');if(!c)return;const x0=ev.clientX,y0=ev.clientY;
+  SLT=setTimeout(()=>{SLP=Date.now();lpEdit(c)},600);
+  const stop=m=>{if(m.type==='pointermove'&&Math.hypot(m.clientX-x0,m.clientY-y0)<10)return;clearTimeout(SLT);removeEventListener('pointermove',stop);removeEventListener('pointerup',stop);removeEventListener('pointercancel',stop)};
   addEventListener('pointermove',stop);addEventListener('pointerup',stop);addEventListener('pointercancel',stop)});
 $('#grid').onclick=ev=>{
+  if(Date.now()-SLP<700){SLP=0;return}
   const fv=ev.target.closest('[data-fav]');if(fv){toggleFav(fv.dataset.fav);return}
   const pv=ev.target.closest('[data-play]');if(pv){addPlay(pv.dataset.play);return}
   const c=ev.target.closest('.card');if(!c)return;
-  if(c.dataset.k[0]==='s'){if(SLP){SLP=false;return}const id=+c.dataset.k.slice(1);OPEN.has(id)?OPEN.delete(id):OPEN.add(id);render();return}
+  if(c.dataset.k[0]==='s'){const id=+c.dataset.k.slice(1);OPEN.has(id)?OPEN.delete(id):OPEN.add(id);render();return}
   const it=I.find(x=>x.kind===c.dataset.k[0]&&x.id==c.dataset.k.slice(1));
   if(it)showDetail(it.kind==='g'?it:it.base);
 };
