@@ -56,7 +56,7 @@ body.spin #wf,body.spin #wfv{opacity:0;pointer-events:none}
 #ws{color:var(--mu);font-size:14px;min-height:1px}
 #wo{margin-top:10px;background:var(--ac);border:0;color:var(--on);font-weight:700;height:44px;padding:0 22px}
 #cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
-html:has(dialog[open]),body:has(dialog[open]){overflow:hidden}
+html:has(dialog[open]),body:has(dialog[open]),html.fv,html.fv body{overflow:hidden;overscroll-behavior:none}
 #grid{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding:0 14px}
 .card{display:flex;align-items:center;gap:18px;min-width:0;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:10px;cursor:pointer}
 .th{width:86px;height:86px;flex:none;border-radius:14px;object-fit:cover;background:var(--bd);display:grid;place-items:center;font-weight:700;font-size:30px;color:var(--mu)}
@@ -70,8 +70,8 @@ html:has(dialog[open]),body:has(dialog[open]){overflow:hidden}
 #tabs{position:fixed;left:50%;transform:translateX(-50%);transition:transform .28s ease;width:calc((100% - 28px) * 0.72);top:calc(100svh - var(--tb) - var(--tbb));z-index:20;height:var(--tb);display:flex;overflow-x:auto;padding:4px;box-sizing:border-box;background:var(--card);border-radius:var(--r);box-shadow:0 8px 24px rgba(50,0,75,.28)}
 #tabs button{position:relative;flex:1 0 70px;height:100%;border:0;border-radius:0;background:none;color:var(--mu);font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 #tabs button+button::before{content:'';position:absolute;left:0;top:26%;bottom:26%;width:1px;background:rgba(50,0,75,.28)}
-#tabs button span{font-size:24px;line-height:1}#tabs button{z-index:1;transition:color .4s}#tabs button.on{color:var(--on);font-weight:700}#tabs button::before{transition:opacity .4s}#tabs button.on::before,#tabs button.on+button::before{opacity:0}
-#tind{position:absolute;left:4px;top:4px;bottom:4px;width:0;border-radius:6px;background:var(--plum);transition:transform .4s cubic-bezier(.3,.8,.3,1),width .4s cubic-bezier(.3,.8,.3,1);pointer-events:none}#tind.nt{transition:none}
+#tabs button span{font-size:24px;line-height:1}#tabs button{z-index:1;transition:color .4s}#tabs button.on{color:var(--on);font-weight:700}#tabs button::before{transition:opacity .4s}
+#tind{position:absolute;left:4px;top:7px;bottom:7px;width:0;border-radius:6px;background:var(--plum);transition:transform .4s cubic-bezier(.3,.8,.3,1),width .4s cubic-bezier(.3,.8,.3,1);pointer-events:none}#tind.nt{transition:none}
 #toasts{position:fixed;left:14px;right:14px;top:120px;z-index:60;display:flex;flex-direction:column;gap:8px;pointer-events:none}
 .toast{pointer-events:auto;background:var(--card);color:var(--plum);border:1px solid var(--plum);border-radius:var(--r);padding:12px 16px;display:flex;justify-content:space-between;gap:16px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:opacity .2s,transform .2s;animation:tin .22s ease}
 .toast.out{opacity:0;transform:translateY(-6px)}
@@ -303,7 +303,7 @@ const TI={
  more:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>'};
 const TABS=[{id:'games',t:'I miei giochi',l:'Giochi',i:TI.games,s:1},{id:'wheel',t:'Ruota',l:'Ruota',i:TI.wheel},{id:'profile',t:'Profilo',l:'Profilo',i:TI.profile}];
 $('#tabs').innerHTML='<i id="tind" class="nt"></i>'+TABS.map(x=>`<button data-t="${x.id}"><span>${x.i}</span>${e(x.l)}</button>`).join('');
-const moveInd=()=>{const b=document.querySelector('#tabs button.on'),i=$('#tind');if(!b||!b.offsetWidth)return;i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft-4}px)`;if(i.classList.contains('nt'))requestAnimationFrame(()=>requestAnimationFrame(()=>i.classList.remove('nt')))};
+const moveInd=()=>{const b=document.querySelector('#tabs button.on'),i=$('#tind');if(!b||!b.offsetWidth)return;i.style.width=(b.offsetWidth-14)+'px';i.style.transform=`translateX(${b.offsetLeft-4+7}px)`;if(i.classList.contains('nt'))requestAnimationFrame(()=>requestAnimationFrame(()=>i.classList.remove('nt')))};
 for(const x of TABS)if(!document.querySelector(`[data-v="${x.id}"]`)){const v=document.createElement('section');v.className='view black';v.dataset.v=x.id;v.hidden=true;$('main').append(v)}
 /* ---------- PROFILO ---------- */
 const PV=document.querySelector('[data-v=profile]');PV.id='pfv';
@@ -468,14 +468,19 @@ function confetti(){
 }
 
 const layout=()=>{const h=$('#hd').offsetHeight;document.documentElement.style.setProperty('--hh',h+'px');const g=$('#sr').hidden,st=g?0:58,sr=g?0:48;$('#stb').style.top=(h+12)+'px';$('#sr').style.top=(h+12+st)+'px';$('#toasts').style.top=(h+12+st+sr+10)+'px';$('main').style.paddingTop=(h+12+st+sr+(g?0:16))+'px';$('#wv').style.paddingTop=Math.max(h+76,innerHeight*0.46-wheelSize()/2)+'px';$('#wt').style.top=(h+12)+'px'};
+let CURT='games',GY=0;
 function showTab(id){
   const x=TABS.find(t=>t.id===id)||TABS[0];
+  if(CURT==='games'&&x.id!=='games')GY=scrollY;
   document.querySelectorAll('[data-v]').forEach(v=>v.hidden=v.dataset.v!==x.id);
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===x.id));moveInd();
   document.body.classList.remove('hide','spin');$('#ht').textContent=x.t;LC=x.s?LN:null;setCount();$('#sr').hidden=$('#stb').hidden=!x.s;$('#fab').style.display=x.s?'':'none';
   layout();
   if(x.id==='wheel')wheelShow();
   if(x.id==='profile')profileShow();
+  document.documentElement.classList.toggle('fv',x.id!=='games');
+  if(x.id!=='games')scrollTo(0,0);else requestAnimationFrame(()=>scrollTo(0,GY));
+  CURT=x.id;
 }
 $('#tabs').onclick=ev=>{const b=ev.target.closest('button');if(b)showTab(b.dataset.t)};
 function openSheet(id){closeSheets();$(id).classList.add('open');$('#bk').classList.add('open');document.body.classList.add('lock');document.body.classList.remove('hide')}
@@ -495,7 +500,8 @@ document.addEventListener('touchmove',ev=>{if(!sh)return;dy=ev.touches[0].client
 const end=()=>{if(!sh)return;const s=sh;sh=null;s.classList.remove('drag');
   if(on&&(dy>110||dy/(Date.now()-t0)>.6)){s.style.transform='';closeSheets()}else s.style.transform=''};
 document.addEventListener('touchend',end);document.addEventListener('touchcancel',end);})();
-document.addEventListener('touchmove',ev=>{if(document.querySelector('dialog[open]')&&!ev.target.closest('#mb,.fb'))ev.preventDefault()},{passive:false});
+document.addEventListener('touchmove',ev=>{if(document.querySelector('dialog[open]')&&!ev.target.closest('#mb,.fb'))ev.preventDefault();
+  else if(document.documentElement.classList.contains('fv')&&!ev.target.closest('.sheet,.sbd,.mb'))ev.preventDefault()},{passive:false});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeSheets()});
 $('#fbody').onclick=ev=>{const b=ev.target.closest('button[data-s]');if(!b)return;const st=FD[b.dataset.s],v=b.dataset.v;st.has(v)?st.delete(v):st.add(v);b.classList.toggle('on')};
 $('#fbody').onchange=ev=>{
