@@ -130,7 +130,7 @@ dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
 .dt{flex:1;min-width:0;overflow-wrap:anywhere}.dt h2{margin:0;font-size:22px;font-weight:800;line-height:1.2}.dt div{color:var(--mu);font-size:15px;margin-top:2px}
 #m .dh .sx,#sd .dh .sx{flex:none}
 .card{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.card.ser{min-height:100px;z-index:2;box-shadow:4px 4px 0 #F28C28}#grid{overflow-anchor:none}
-.card.ch{margin-left:12px}.card.ch::before{content:"";position:absolute;left:-13px;top:-45px;bottom:-1px;width:5px;border-radius:3px;background:#F28C28;pointer-events:none}
+.card.ch{margin-left:12px}
 .chv{flex:none;display:grid;place-items:center;width:36px;height:36px;color:var(--mu);transition:transform .6s cubic-bezier(.3,.7,.2,1)}.card.ser.open .chv{transform:rotate(180deg)}
 .cur{overflow:hidden;min-width:0;padding:40px 16px 18px 12px;margin:-40px -16px -18px -12px;pointer-events:none}.cin{pointer-events:auto}.cin{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 .fb.sl{gap:10px;align-content:start}.fb.sl .mu{color:var(--mu)}
@@ -298,7 +298,7 @@ function render(){
   const FG=(x,y,k,on)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="${on?'#32004B':'#f6ebd9'}" stroke-width="${((k<1?1.25:1.7)/k).toFixed(2)}"><circle cx="0" cy="4.6" r="3.9"/><path d="M-5.8 19.2C-5.8 12.8-3 10.2 0 10.2S5.8 12.8 5.8 19.2z"/></g>`;
   const TI2={Collaborativo:[[8,0,1],[22,0,1]].map(([x,y,k])=>[x,0,k]),Competitivo:[[8,1,1],[22,0,1]],Squadre:[[2.5,1,.5],[9.5,1,.5],[19.5,0,.5],[26.5,0,.5]],'Tutti contro uno':[[2.5,0,.5],[9.5,0,.5],[16.5,0,.5],[26.5,1,.5]]};
   const badge=g=>{const f=TI2[g.type];if(!f)return'';return `<span class="tb" title="${e(g.type)}"><svg viewBox="-1.5 -1 32 22" width="28" height="19" stroke="#32004B" stroke-linejoin="round">${f.map(([x,on,k])=>FG(x,k<1?5:0,k,on)).join('')}</svg></span>`};
-  const th=g=>`<div class="tw">${g.image_name?`<img class="th" ${g._ch?'decoding="sync"':'loading="lazy"'} src="${img(g.image_name)}" alt="">`:`<div class="th">${e((g.title||'?')[0].toUpperCase())}</div>`}${badge(g)}</div>`;
+  const th=g=>`<div class="tw">${g.image_name?`<img class="th" ${g._ch?'decoding="sync"':'loading="lazy"'} src="${img(g.image_name)}" alt="">`:`<div class="th">${e((g.title||'?')[0].toUpperCase())}</div>`}${g._ch?'':badge(g)}</div>`;
   let LL=L;
   const fresh=q!==LQ;if(fresh){LQ=q;SOPEN.clear()}const O=opened();
   {const seen=new Set();LL=[];for(const it of L){const sr=it.kind==='g'&&it.series_id?S.find(x=>x.id===it.series_id):null;
