@@ -150,7 +150,14 @@ dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
 #pfv .mr button{height:36px;flex:none}
 body.kb #tabs{transform:translate(-50%,calc(100% + 160px));pointer-events:none}
 body.out #top,body.out #stb,body.out #sr,body.out #tabs,body.out main,body.out #fab{display:none}
-#login{display:none;min-height:80vh;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:24px}
+#login{display:none;position:fixed;inset:0;z-index:50;background:var(--bg);flex-direction:column}
+#login .lbar{background:var(--plum);color:var(--on);padding:calc(12px + env(safe-area-inset-top)) 16px 12px;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+#login .lc{flex:1;display:flex;align-items:center;padding:0 14px 12vh}
+#login .lcard{width:100%;max-width:420px;margin:0 auto;box-sizing:border-box;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:16px}
+#login h3{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+#login p{margin:0 0 14px;line-height:1.4}
+#login button{width:100%;height:44px;font:inherit;font-weight:600;border-radius:var(--r);border:1px solid var(--plum);background:none;color:var(--plum);padding:0 14px}
+#login button:active{background:var(--plum);color:#fff}
 body.out #login{display:flex}
 .pri{background:var(--ac);border-color:var(--ac);color:var(--on)}
 #fab{position:fixed;transition:transform .28s ease;right:14px;top:calc(100svh - var(--tbb) - var(--tb) - 54px);width:44px;height:44px;border-radius:var(--r);padding:0;display:grid;place-items:center;box-shadow:0 6px 18px rgba(50,0,75,.35);z-index:6}
@@ -186,7 +193,7 @@ label.chk{display:flex;align-items:center;gap:8px}label.chk input{width:auto}
 </main>
 <nav id="tabs"></nav>
 <div id="toasts"></div>
-<div id="login"><h1 style="margin:0;font-weight:800">I miei giochi</h1><p class="meta">Accedi per vedere e gestire la tua collezione.</p><button id="gl" class="pri">Accedi con Google</button></div>
+<div id="login"><div class="lbar">I miei giochi</div><div class="lc"><div class="lcard"><h3>Accesso</h3><p>Accedi con il tuo account Google per consultare e gestire la collezione.</p><button id="gl">Accedi con Google</button></div></div></div>
 <button id="fab" class="pri" title="Nuovo gioco"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 <dialog id="m"><div class="dh"><div class="dt" id="mt"></div><button class="sx" id="ax" aria-label="Aggiungi espansione"><svg viewBox="0 0 1024 1024" width="22" height="22" fill="currentColor"><path d="M881.088 634.144a31.968 31.968 0 0 0-30.816-1.824 80 80 0 1 1 0-144.64A32 32 0 0 0 896 458.752V288a64 64 0 0 0-64-64h-144.896a144.48 144.48 0 0 0-44.576-120.96A144 144 0 0 0 400.96 224h-144.96a64 64 0 0 0-64 64v128.864a144.48 144.48 0 0 0-151.68 94.496 144.32 144.32 0 0 0 125.184 192.48c8.864 0.64 17.728 0.448 26.528-0.576V832a64 64 0 0 0 64 64h576a64 64 0 0 0 64-64v-170.752a31.968 31.968 0 0 0-14.912-27.104zM832 832H256v-170.752a32 32 0 0 0-45.728-28.928 80 80 0 1 1 0-144.64A32 32 0 0 0 256 458.752V288h186.752a32 32 0 0 0 28.928-45.728 80 80 0 1 1 144.64 0A32 32 0 0 0 645.248 288H832v128.928a144 144 0 1 0 0 286.208V832z"/></svg></button><button class="sx" id="ed" aria-label="Modifica"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><button class="sx" id="x" aria-label="Chiudi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="mi"></div><div id="mb" tabindex="-1" autofocus></div></dialog>
 <dialog id="f"></dialog>
@@ -303,7 +310,7 @@ const TI={
  more:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>'};
 const TABS=[{id:'games',t:'I miei giochi',l:'Giochi',i:TI.games,s:1},{id:'wheel',t:'Ruota',l:'Ruota',i:TI.wheel},{id:'profile',t:'Profilo',l:'Profilo',i:TI.profile}];
 $('#tabs').innerHTML='<i id="tind" class="nt"></i>'+TABS.map(x=>`<button data-t="${x.id}"><span>${x.i}</span>${e(x.l)}</button>`).join('');
-const moveInd=()=>{const b=document.querySelector('#tabs button.on'),i=$('#tind');if(!b||!b.offsetWidth)return;i.style.width=(b.offsetWidth-14)+'px';i.style.transform=`translateX(${b.offsetLeft-4+7}px)`;if(i.classList.contains('nt'))requestAnimationFrame(()=>requestAnimationFrame(()=>i.classList.remove('nt')))};
+const moveInd=()=>{const b=document.querySelector('#tabs button.on'),i=$('#tind');if(!b||!b.offsetWidth)return;const br=b.getBoundingClientRect(),tr=$('#tabs').getBoundingClientRect();i.style.width=(br.width-14)+'px';i.style.transform=`translateX(${br.left-tr.left-4+7+$('#tabs').scrollLeft}px)`;if(i.classList.contains('nt'))requestAnimationFrame(()=>requestAnimationFrame(()=>i.classList.remove('nt')))};
 for(const x of TABS)if(!document.querySelector(`[data-v="${x.id}"]`)){const v=document.createElement('section');v.className='view black';v.dataset.v=x.id;v.hidden=true;$('main').append(v)}
 /* ---------- PROFILO ---------- */
 const PV=document.querySelector('[data-v=profile]');PV.id='pfv';
