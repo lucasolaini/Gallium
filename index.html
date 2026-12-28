@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#32004B">
 <style>
 @font-face{font-family:"Open Sans";src:url(OpenSans.woff2) format("woff2");font-weight:300 800;font-display:swap}
-:root{--out:calc(var(--tb) + var(--tbb) + 100px + 100lvh - 100svh + env(safe-area-inset-bottom));--tbb:6px;--oat:#ECD2AB;--plum:#32004B;--bg:var(--oat);--card:#f6ebd9;--tx:var(--plum);--mu:#734a6d;--ac:var(--plum);--bd:#dcc3a5;--tb:72px;--on:#fff;--r:8px;color-scheme:light}
+:root{--tbb:6px;--oat:#ECD2AB;--plum:#32004B;--bg:var(--oat);--card:#f6ebd9;--tx:var(--plum);--mu:#734a6d;--ac:var(--plum);--bd:#dcc3a5;--tb:72px;--on:#fff;--r:8px;color-scheme:light}
 *{box-sizing:border-box}html,body{margin:0}
 @media (display-mode:standalone){:root{--tbb:calc(max(env(safe-area-inset-bottom) - 14px,0px) + 6px)}}
 body{background:var(--bg);color:var(--tx);font:15px/1.4 "Open Sans",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -80,8 +80,8 @@ html:has(dialog[open]),body:has(dialog[open]),html.fv,html.fv body{overflow:hidd
 .toast button{flex:none;background:none;border:0;color:var(--plum);padding:0;display:grid;place-items:center;width:24px;height:24px}
 /* scroll: in alto scorrono insieme sotto l'intestazione, in basso escono insieme dal fondo dello schermo */
 body.hide #sr,body.hide #stb{transform:translate3d(0,-150px,0);pointer-events:none}
-body.hide #tabs{transform:translate3d(-50%,var(--out),0)}
-body.hide #fab{transform:translate3d(0,var(--out),0)}
+body.hide #tabs{transform:translate3d(-50%,var(--outT,100px),0)}
+body.hide #fab{transform:translate3d(0,var(--outF,170px),0)}
 body.lock{overflow:hidden}
 #bk{position:fixed;inset:0;background:rgba(50,0,75,.5);opacity:0;pointer-events:none;touch-action:none;transition:opacity .3s;z-index:40}
 #bk.open{opacity:1;pointer-events:auto}
@@ -182,7 +182,7 @@ body.out #top,body.out #stb,body.out #sr,body.out #tabs,body.out main,body.out #
 body.out #login{display:flex}
 .pri{background:var(--ac);border-color:var(--ac);color:var(--on)}
 #fab{position:fixed;transition:transform .28s ease;right:14px;top:calc(100svh - var(--tbb) - var(--tb) - 68px);width:58px;height:58px;border-radius:var(--r);padding:0;display:grid;place-items:center;box-shadow:0 6px 18px rgba(50,0,75,.35);z-index:6}
-#sr,#stb,#tabs,#fab{transition:transform .46s cubic-bezier(.35,.7,.2,1);will-change:transform}
+#sr,#stb,#tabs,#fab{transition:transform 1s cubic-bezier(.4,0,.2,1);will-change:transform}
 
 .fm{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;padding:0;gap:0}
 .fb{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 18px 20px;display:grid;gap:20px;align-content:start}
@@ -646,7 +646,7 @@ addEventListener('scroll',()=>{
   if(!document.querySelector('[data-v=wheel]').hidden||!document.querySelector('#pfv').hidden){document.body.classList.remove('hide');return}
   if(document.body.classList.contains('short')){document.body.classList.remove('hide');return}
   if(dy<0&&y>=document.documentElement.scrollHeight-innerHeight-2)return;
-  if(y<24||dy<-4)document.body.classList.remove('hide');else if(dy>4)document.body.classList.add('hide');
+  if(y<24||dy<-4)document.body.classList.remove('hide');else if(dy>4){setOut();document.body.classList.add('hide')}
 },{passive:true});
 /* lista corta (poco o niente da scorrere): le barre restano fisse e in fondo c'e spazio per non coprire l'ultima carta */
 function fitBars(){const g=$('#grid');if(!g.offsetParent)return;
@@ -654,7 +654,10 @@ function fitBars(){const g=$('#grid');if(!g.offsetParent)return;
   document.body.classList.toggle('short',short);g.style.marginBottom=short?'calc(var(--tb) + var(--tbb) + 68px)':'';
   if(short)document.body.classList.remove('hide')}
 new ResizeObserver(fitBars).observe($('#grid'));
-window.addEventListener('resize',()=>{fitBars();layout();$('#tind').classList.add('nt');moveInd()});
+/* ogni elemento in basso percorre esattamente la sua distanza dal bordo dello schermo, cosi lo si vede scorrere per tutta la durata */
+function setOut(){const d=document.documentElement,h=Math.max(innerHeight,d.clientHeight);
+  for(const [v,q] of [['--outT','#tabs'],['--outF','#fab']])d.style.setProperty(v,(h-$(q).offsetTop+28)+'px')}
+window.addEventListener('resize',()=>{setOut();fitBars();layout();$('#tind').classList.add('nt');moveInd()});
 const IC={
  star:'<svg viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.6l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>',
  chk:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.6 2.6L16 9.6"/></svg>',
