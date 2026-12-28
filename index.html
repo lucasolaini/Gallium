@@ -67,7 +67,7 @@ html:has(dialog[open]),body:has(dialog[open]),html.fv,html.fv body{overflow:hidd
 .act{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .act button{border:0;background:none;padding:6px;color:var(--mu);display:flex;align-items:center;gap:4px}
 .st svg{fill:none}.st.on{color:var(--plum)}.st.on svg{fill:currentColor}
-.pl i{font-style:normal;font-size:14px;font-weight:600;min-width:8px}.pl i:empty{display:none}
+.pl i{font-style:normal;font-size:14px;font-weight:600;min-width:8px}.pl i:empty{display:none}.pl.on{color:var(--plum)}.pl.on circle{fill:currentColor;stroke:currentColor}.pl.on path{stroke:var(--card);stroke-width:2.4}
 #tabs{position:fixed;left:50%;transform:translateX(-50%);transition:transform .28s ease;width:calc((100% - 28px) * 0.72);top:calc(100svh - var(--tb) - var(--tbb));z-index:20;height:var(--tb);display:flex;overflow-x:auto;padding:4px;box-sizing:border-box;background:var(--card);border-radius:var(--r);box-shadow:0 8px 24px rgba(50,0,75,.28)}
 #tabs button{position:relative;flex:1 0 70px;height:100%;border:0;border-radius:0;background:none;color:var(--mu);font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 #tabs button+button::before{content:'';position:absolute;left:0;top:26%;bottom:26%;width:1px;background:rgba(50,0,75,.28)}
@@ -131,7 +131,7 @@ dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
 .dt{flex:1;min-width:0;overflow-wrap:anywhere}.dt h2{margin:0;font-size:22px;font-weight:800;line-height:1.2}.dt div{color:var(--mu);font-size:15px;margin-top:2px}
 #m .dh .sx,#sd .dh .sx{flex:none}
 .card{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.card.ser{min-height:100px;z-index:2;box-shadow:4px 4px 0 #F28C28}#grid{overflow-anchor:none}
-.card.ch{margin-left:12px}.card.ch .th{border-left:4px solid #F28C28}
+.card.ch{margin-left:12px}.card.ch .th{border:3px solid #F28C28}
 .chv{flex:none;display:grid;place-items:center;width:36px;height:36px;color:var(--mu);transition:transform .6s cubic-bezier(.3,.7,.2,1)}.card.ser.open .chv{transform:rotate(180deg)}
 .cur{overflow:hidden;min-width:0;padding:40px 16px 18px 12px;margin:-40px -16px -18px -12px;pointer-events:none}.cin{pointer-events:auto}.cin{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 .fb.sl{gap:10px;align-content:start}.fb.sl .mu{color:var(--mu)}
@@ -311,7 +311,7 @@ function render(){
       continue}
     LL.push(it)}}
   const sw=g=>g._ch&&g.subtitle&&g.title.trim().toLowerCase()===g._ch.trim().toLowerCase();
-  const gcard=g=>`<div class="card${g._ch?' ch':''}" data-k="${g.kind}${g.id}">${th(g)}<div class="tx"><b>${e(sw(g)?g.subtitle:g.title)}</b>${!sw(g)&&g.subtitle?`<small>${e(g.subtitle)}</small>`:''}</div>${g.kind==='g'?`<div class="act"><button class="st${g.is_favorite?' on':''}" data-fav="${g.id}" aria-label="Preferito">${IC.star}</button><button class="pl" data-play="${g.id}" aria-label="Segna come giocato">${IC.chk}<i>${g._pc||''}</i></button></div>`:''}</div>`;
+  const gcard=g=>`<div class="card${g._ch?' ch':''}" data-k="${g.kind}${g.id}">${th(g)}<div class="tx"><b>${e(sw(g)?g.subtitle:g.title)}</b>${!sw(g)&&g.subtitle?`<small>${e(g.subtitle)}</small>`:''}</div>${g.kind==='g'?`<div class="act"><button class="st${g.is_favorite?' on':''}" data-fav="${g.id}" aria-label="Preferito">${IC.star}</button><button class="pl${g._pc?' on':''}" data-play="${g.id}" aria-label="Segna come giocato">${IC.chk}<i>${g._pc||''}</i></button></div>`:''}</div>`;
   const kid=(c,n)=>gcard(Object.assign(Object.create(c),{_ch:n}));
   KIDS=id=>{const it=LL.find(x=>x.kind==='s'&&x.id===id);return it?it._k.map(c=>kid(c,it.title)).join(''):''};
   $('#grid').innerHTML=LL.map(g=>g.kind==='s'?`<div class="card ser${O.has(g.id)?' open':''}" data-k="s${g.id}">${th(Object.assign(Object.create(g._f||{}),{image_name:g._s.image_name||null,title:g.title}))}<div class="tx"><b>${e(g.title)}</b><small>${e(g.subtitle)}</small></div><span class="chv" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>${O.has(g.id)?KIDS(g.id):''}`:gcard(g)).join('');
@@ -673,7 +673,7 @@ function toast(msg){
   while(box.children.length>8)box.firstChild.remove();
 }
 const paintFav=g=>document.querySelectorAll(`[data-fav="${g.id}"]`).forEach(b=>b.classList.toggle('on',!!g.is_favorite));
-const paintPlay=g=>{document.querySelectorAll(`[data-play="${g.id}"] i`).forEach(i=>i.textContent=g._pc||'');if(CUR&&CUR.kind==='g'&&CUR.id==g.id&&$('#pc'))$('#pc').textContent=g._pc};
+const paintPlay=g=>{document.querySelectorAll(`[data-play="${g.id}"]`).forEach(b=>{b.classList.toggle('on',g._pc>0);b.querySelector('i').textContent=g._pc||''});if(CUR&&CUR.kind==='g'&&CUR.id==g.id&&$('#pc'))$('#pc').textContent=g._pc};
 async function setFav(g,v){
   g.is_favorite=v;paintFav(g);
   const r=await (v?sb.from('favorites').upsert({user_id:U.id,game_id:g.id}):sb.from('favorites').delete().eq('game_id',g.id).eq('user_id',U.id));
@@ -681,15 +681,27 @@ async function setFav(g,v){
   return true;
 }
 /* piccoli effetti al posto delle notifiche: stelline per i preferiti, tanti + per le partite */
-const BFX={star:'<path fill="currentColor" d="M12 2.5l2.8 6 6.5.8-4.8 4.5 1.3 6.5-5.8-3.3-5.8 3.3 1.3-6.5-4.8-4.5 6.5-.8z"/>',plus:'<path fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" d="M12 4v16M4 12h16"/>'};
-function burst(el,kind){
-  if(!el)return;const r=el.getBoundingClientRect(),cx=r.left+(kind==='plus'&&el.dataset.play?18:r.width/2),cy=r.top+r.height/2,host=el.closest('dialog')||document.body,n=kind==='star'?11:14;
-  for(let i=0;i<n;i++){const p=document.createElement('span'),a=Math.PI*2*i/n+Math.random()*.5,d=30+Math.random()*34,z=9+Math.random()*9,x=Math.cos(a)*d,y=Math.sin(a)*d-(kind==='plus'?16:0),rot=kind==='star'?Math.random()*240-120:Math.random()*60-30;
+const BFX={dot:'<circle cx="12" cy="12" r="8" fill="currentColor"/>',minus:'<path fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" d="M4 12h16"/>',star:'<path fill="currentColor" d="M12 2.5l2.8 6 6.5.8-4.8 4.5 1.3 6.5-5.8-3.3-5.8 3.3 1.3-6.5-4.8-4.5 6.5-.8z"/>',plus:'<path fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" d="M12 4v16M4 12h16"/>'};
+function burst(el,kind,o={}){
+  if(!el)return;const r=el.getBoundingClientRect(),cx=r.left+(kind==='plus'&&el.dataset.play?18:r.width/2),cy=r.top+r.height/2,host=el.closest('dialog')||document.body,n=o.n||(kind==='star'?11:14),k=o.k||1;
+  for(let i=0;i<n;i++){const p=document.createElement('span'),a=Math.PI*2*i/n+Math.random()*.5,d=(30+Math.random()*34)*k,z=(9+Math.random()*9)*(o.z||1),x=Math.cos(a)*d,y=Math.sin(a)*d-(kind==='plus'?16:0),rot=kind==='star'?Math.random()*240-120:Math.random()*60-30;
     p.setAttribute('aria-hidden','true');p.className='fx';p.style.cssText=`left:${cx-z/2}px;top:${cy-z/2}px;width:${z}px;height:${z}px;color:${i%3?'#F28C28':'#32004B'}`;
     p.innerHTML=`<svg viewBox="0 0 24 24" width="100%" height="100%">${BFX[kind]}</svg>`;host.append(p);
     p.animate([{transform:'translate(0,0) scale(.3) rotate(0deg)',opacity:1},{transform:`translate(${x*.85}px,${y*.85}px) scale(1.15) rotate(${rot*.7}deg)`,opacity:1,offset:.6},{transform:`translate(${x}px,${y+10}px) scale(.4) rotate(${rot}deg)`,opacity:0}],{duration:650+Math.random()*250,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>p.remove()}
-  el.querySelector('svg')?.animate([{transform:'scale(1)'},{transform:'scale(1.4)'},{transform:'scale(1)'}],{duration:360,easing:'ease-out'});
+  if(!o.n)el.querySelector('svg')?.animate([{transform:'scale(1)'},{transform:'scale(1.4)'},{transform:'scale(1)'}],{duration:360,easing:'ease-out'});
 }
+/* ogni tocco risponde: un piccolo rimbalzo e, dove ha senso, qualche scintilla */
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest('button,.cbtn,.card,.srow,.xl[data-x]');if(!el||el.disabled)return;
+  const w=el.offsetWidth>150,m=el.classList.contains('card')?[1,.965,1.015,1]:w?[1,.95,1.025,1]:[1,.82,1.16,1];
+  el.animate(m.map(v=>({scale:String(v)})),{duration:380,easing:'ease-out'});
+  if(el.matches('.card,.srow,.xl,.cbtn,.rd,.dg,[data-fav],[data-play],[data-pm="1"],#x,#fcn,#sdx,#qc,[data-close],#frs'))return;
+  if(el.matches('[data-pm="-1"]'))burst(el,'minus',{n:8,k:.7});
+  else if(el.matches('#fab,#spa,#ax'))burst(el,'plus',{n:12,k:.9});
+  else if(el.matches('.pri'))burst(el,'star',{n:16,k:1.5});
+  else if(el.matches('#os,[data-s],[data-k],#stb button')){if(!el.classList.contains('on'))burst(el,'star',{n:7,k:.8,z:.8})}
+  else burst(el,'dot',{n:8,k:.75,z:.6});
+},true);
 /* one shot gia giocato: il pulsante dice di no */
 function shake(el){el?.animate([0,-6,6,-4,4,0].map(x=>({transform:`translateX(${x}px)`})),{duration:360})}
 function toggleFav(id){
