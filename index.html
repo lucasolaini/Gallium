@@ -182,6 +182,7 @@ body.out #top,body.out #stb,body.out #sr,body.out #tabs,body.out main,body.out #
 body.out #login{display:flex}
 .pri{background:var(--ac);border-color:var(--ac);color:var(--on)}
 #fab{position:fixed;transition:transform .28s ease;right:14px;top:calc(100svh - var(--tbb) - var(--tb) - 68px);width:58px;height:58px;border-radius:var(--r);padding:0;display:grid;place-items:center;box-shadow:0 6px 18px rgba(50,0,75,.35);z-index:6}
+.fx{position:fixed;z-index:80;pointer-events:none;display:block}.fx svg{display:block;width:100%;height:100%}
 #sr,#stb,#tabs,#fab{transition:transform .8s cubic-bezier(.4,0,.2,1);will-change:transform}
 
 .fm{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;padding:0;gap:0}
@@ -339,8 +340,8 @@ $('#grid').addEventListener('pointerdown',ev=>{clearTimeout(SLT);if(ev.button>0|
   addEventListener('pointermove',stop);addEventListener('pointerup',stop);addEventListener('pointercancel',stop)});
 $('#grid').onclick=ev=>{
   if(Date.now()-SLP<700){SLP=0;return}
-  const fv=ev.target.closest('[data-fav]');if(fv){toggleFav(fv.dataset.fav);return}
-  const pv=ev.target.closest('[data-play]');if(pv){addPlay(pv.dataset.play);return}
+  const fv=ev.target.closest('[data-fav]');if(fv){if(!fv.classList.contains('on'))burst(fv,'star');toggleFav(fv.dataset.fav);return}
+  const pv=ev.target.closest('[data-play]');if(pv){addPlay(pv.dataset.play,pv);return}
   const c=ev.target.closest('.card');if(!c)return;
   if(c.dataset.k[0]==='s'){const id=+c.dataset.k.slice(1);toggleSer(id);return}
   const it=I.find(x=>x.kind===c.dataset.k[0]&&x.id==c.dataset.k.slice(1));
@@ -348,7 +349,7 @@ $('#grid').onclick=ev=>{
 };
 $('#x').onclick=()=>$('#m').close();
 $('#ax').onclick=()=>{if(CUR){$('#m').close();openXForm(null,CUR)}};
-$('#mb').onclick=ev=>{const pm=ev.target.closest('[data-pm]');if(pm&&CUR){+pm.dataset.pm>0?addPlay(CUR.id):delPlay(CUR.id);return}
+$('#mb').onclick=ev=>{const pm=ev.target.closest('[data-pm]');if(pm&&CUR){+pm.dataset.pm>0?addPlay(CUR.id,pm):delPlay(CUR.id);return}
   const d=ev.target.closest('[data-x]');if(d&&CUR){const x=CUR._x.find(q=>q.id==d.dataset.x);if(x){$('#m').close();openXForm(x,CUR)}}};
 $('#ed').onclick=()=>{if(CUR){$('#m').close();openForm(G.find(x=>x.id==CUR.id))}};
 $('#m').onclick=ev=>{if(ev.target.id==='m')$('#m').close()};
@@ -442,7 +443,7 @@ async function resetData(){try{localStorage.removeItem('bg3'+U.id);localStorage.
 const rpc=async(f,a)=>{const r=await sb.rpc(f,a);if(r.error)throw new Error(r.error.message);return r.data};
 async function joinWith(code){
   if(!confirm('Entrando nel nucleo vedrai e gestirai solo la libreria condivisa. La tua libreria resta intatta e tornerai a vederla uscendo dal nucleo. Continuare?'))return false;
-  try{const r=await rpc('join_library',{p_code:code});toast('Sei entrato nel nucleo di '+r.owner_name);await resetData();return true}
+  try{const r=await rpc('join_library',{p_code:code});await resetData();return true}
   catch(er){toast(er.message);return false}
 }
 async function checkPending(){
@@ -477,10 +478,10 @@ function paintProfile(d){
   g('lo').onclick=logout;
   if(g('qb'))g('qb').onclick=()=>openQr(d.code);
   if(g('lv'))g('lv').onclick=async()=>{if(!confirm('Uscire dal nucleo? Tornerai alla tua libreria.'))return;
-    const r=await sb.from('library_members').delete().eq('member_id',U.id);if(r.error)return toast('Errore: '+r.error.message);toast('Sei uscito dal nucleo');resetData()};
+    const r=await sb.from('library_members').delete().eq('member_id',U.id);if(r.error)return toast('Errore: '+r.error.message);resetData()};
   if(g('jb'))g('jb').onclick=()=>{const v=g('jc').value.trim();if(!v)return toast('Inserisci un codice');g('jb').classList.add('on');joinWith(v).then(ok=>{if(!ok)g('jb')?.classList.remove('on')})};
   PV.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{if(!confirm('Rimuovere '+b.dataset.n+' dal nucleo?'))return;
-    const r=await sb.from('library_members').delete().eq('member_id',b.dataset.rm);if(r.error)return toast('Errore: '+r.error.message);toast('Membro rimosso');
+    const r=await sb.from('library_members').delete().eq('member_id',b.dataset.rm);if(r.error)return toast('Errore: '+r.error.message);
     d.mem=d.mem.filter(m=>m.member_id!==b.dataset.rm);try{localStorage.setItem('pf'+U.id,JSON.stringify(d))}catch{}paintProfile(d);profileShow()});
 }
 async function profileShow(){
@@ -679,21 +680,33 @@ async function setFav(g,v){
   if(r.error){g.is_favorite=!v;paintFav(g);toast('Errore: '+r.error.message);return false}
   return true;
 }
+/* piccoli effetti al posto delle notifiche: stelline per i preferiti, tanti + per le partite */
+const BFX={star:'<path fill="currentColor" d="M12 2.5l2.8 6 6.5.8-4.8 4.5 1.3 6.5-5.8-3.3-5.8 3.3 1.3-6.5-4.8-4.5 6.5-.8z"/>',plus:'<path fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" d="M12 4v16M4 12h16"/>'};
+function burst(el,kind){
+  if(!el)return;const r=el.getBoundingClientRect(),cx=r.left+(kind==='plus'&&el.dataset.play?18:r.width/2),cy=r.top+r.height/2,host=el.closest('dialog')||document.body,n=kind==='star'?11:14;
+  for(let i=0;i<n;i++){const p=document.createElement('span'),a=Math.PI*2*i/n+Math.random()*.5,d=30+Math.random()*34,z=9+Math.random()*9,x=Math.cos(a)*d,y=Math.sin(a)*d-(kind==='plus'?16:0),rot=kind==='star'?Math.random()*240-120:Math.random()*60-30;
+    p.setAttribute('aria-hidden','true');p.className='fx';p.style.cssText=`left:${cx-z/2}px;top:${cy-z/2}px;width:${z}px;height:${z}px;color:${i%3?'#F28C28':'#32004B'}`;
+    p.innerHTML=`<svg viewBox="0 0 24 24" width="100%" height="100%">${BFX[kind]}</svg>`;host.append(p);
+    p.animate([{transform:'translate(0,0) scale(.3) rotate(0deg)',opacity:1},{transform:`translate(${x*.85}px,${y*.85}px) scale(1.15) rotate(${rot*.7}deg)`,opacity:1,offset:.6},{transform:`translate(${x}px,${y+10}px) scale(.4) rotate(${rot}deg)`,opacity:0}],{duration:650+Math.random()*250,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>p.remove()}
+  el.querySelector('svg')?.animate([{transform:'scale(1)'},{transform:'scale(1.4)'},{transform:'scale(1)'}],{duration:360,easing:'ease-out'});
+}
+/* one shot gia giocato: il pulsante dice di no */
+function shake(el){el?.animate([0,-6,6,-4,4,0].map(x=>({transform:`translateX(${x}px)`})),{duration:360})}
 function toggleFav(id){
   const g=G.find(x=>x.id==id);if(!g)return;
   const v=!g.is_favorite;
-  toast(v?'Aggiunto ai preferiti: '+g.title:'Rimosso dai preferiti: '+g.title);
   setFav(g,v);
 }
-function addPlay(id){
+function addPlay(id,el){
   const g=G.find(x=>x.id==id);if(!g)return;
-  if(g.one_shot&&g._pc>=1){toast('One shot: massimo 1 partita');return}
-  g._pc++;paintPlay(g);toast('Partita registrata: '+g.title);
+  if(g.one_shot&&g._pc>=1){shake(el);return}
+  burst(el,'plus');
+  g._pc++;paintPlay(g);
   (async()=>await sb.from('plays').insert({game_id:g.id}))().then(r=>{if(r.error){g._pc--;paintPlay(g);toast('Errore: '+r.error.message)}});
 }
 async function delPlay(id){
   const g=G.find(x=>x.id==id);if(!g||g._pc<=0)return;
-  g._pc--;paintPlay(g);toast('Partita rimossa: '+g.title);
+  g._pc--;paintPlay(g);
   const fail=m=>{g._pc++;paintPlay(g);toast('Errore: '+m)};
   const q=await sb.from('plays').select('id').eq('game_id',g.id).order('played_at',{ascending:false}).limit(1);
   if(q.error||!q.data?.length)return fail(q.error?.message||'nessuna partita trovata');
