@@ -142,7 +142,7 @@ dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
 #mb h3{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
 #mb p{margin:0 0 18px;line-height:1.5;white-space:pre-line}
 .xl{cursor:pointer;display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--bd);border-radius:var(--r);margin-bottom:8px}
-.xl.st{cursor:default}.xl.st span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.xl.st span:first-child{flex:none;max-width:100%;color:var(--tx)}#sd::backdrop{background:transparent}#sdl{display:grid;gap:8px}.srow{-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+.xl.st{cursor:default}.xl.st span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.xl.st span:first-child{flex:none;max-width:100%;color:var(--tx)}#sd::backdrop{background:transparent}#sdb{grid-template-columns:minmax(0,1fr)}#sdl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}.srow{min-width:0;height:74px;box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.srow .tx small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .xl span:last-child{color:var(--mu);white-space:nowrap}
 #pfv.view.black{bottom:auto;height:100vh;height:100svh;box-sizing:border-box;overflow:hidden;padding:calc(var(--hh,60px) + 12px) 14px calc(var(--tb) + var(--tbb) + 12px)}
 #pfv.view.black:not([hidden]){display:flex;flex-direction:column}#pfv>.pc{flex:none}#pfv>.pc.mb{flex:0 1 auto;min-height:0;overflow-y:auto}
@@ -358,9 +358,11 @@ function toggleSer(id){
   if(SEND)SEND();
   const card=$('#grid').querySelector(`.card.ser[data-k="s${id}"]`);if(!card)return;
   const open=!OPEN.has(id),vh=innerHeight,kids=[],rest=[],an=[];
-  const T={duration:420,easing:'cubic-bezier(.3,.75,.2,1)',fill:'both'};
+  const T={duration:open?620:560,easing:open?'cubic-bezier(.3,.7,.2,1)':'cubic-bezier(.45,.05,.3,1)',fill:'both'};
   const top=x=>x.getBoundingClientRect().top;
   const mv=(x,a,b)=>an.push(x.animate([{transform:`translate3d(0,${a}px,0)`},{transform:`translate3d(0,${b}px,0)`}],T));
+  /* dietro la collana la carta è allineata e un po' più piccola: copertina e ombra restano coperte del tutto */
+  const mk=(x,d,o)=>{const B={transform:`translate3d(-12px,${d}px,0) scale(.93)`,opacity:0},A={transform:'translate3d(0,0,0) scale(1)',opacity:1};an.push(x.animate(o?[B,{opacity:1,offset:.04},A]:[A,{opacity:1,offset:.95},B],T))};
   if(open)card.insertAdjacentHTML('afterend',KIDS(id));
   for(let n=card.nextElementSibling;n;n=n.nextElementSibling)(rest.length||!n.classList.contains('ch')?rest:kids).push(n);
   open?OPEN.add(id):OPEN.delete(id);card.classList.toggle('open',open);
@@ -368,7 +370,7 @@ function toggleSer(id){
   /* chiudendo vicino al fondo la pagina si accorcia: lo spostamento c entra nell'animazione invece di scattare alla fine */
   const y=scrollY,ny=document.documentElement.scrollHeight-h-vh,c=open?0:Math.max(0,y-Math.max(0,ny));
   if(c){mv(card,0,c);for(let n=card.previousElementSibling;n;n=n.previousElementSibling){const b=top(n);if(b+c<-200)break;mv(n,0,c)}}
-  kids.forEach((k,i)=>{const d=t0-kt[i];open?mv(k,d,0):mv(k,0,d+c)});
+  kids.forEach((k,i)=>{const d=t0-kt[i];mk(k,open?d:d+c,open)});
   rest.forEach((r,i)=>{if(rt[i]-h<vh+60&&rt[i]>-200)open?mv(r,-h,0):mv(r,0,c-h)});
   let done=false;
   SEND=()=>{if(done)return;done=true;SEND=null;if(!open)kids.forEach(k=>k.remove());an.forEach(a=>a.cancel());if(c)scrollTo(0,y-c)};
