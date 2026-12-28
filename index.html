@@ -41,7 +41,7 @@ select{flex:1;min-width:0}
 #fb,#sb,#wf,#wfv{flex:none;width:48px;height:48px;border-radius:var(--r);background:var(--card);box-shadow:0 6px 18px rgba(50,0,75,.2)}
 #fb.on,#sb.on,#wf.on,#wfv.on{background:var(--ac);color:var(--on)}
 svg{display:block}
-main{padding-bottom:calc(var(--tb) + var(--tbb) + 12px)}
+main{padding-bottom:16px}
 .view.black{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);z-index:10}
 #wv:not([hidden]){display:flex;flex-direction:column;align-items:center;box-sizing:border-box;padding:0 14px calc(var(--tb) + var(--tbb) + 18px)}
 .wt{position:absolute;right:14px;z-index:2;display:flex;gap:10px}
@@ -117,7 +117,7 @@ dialog[open]::backdrop{animation:bkf .5s ease-out}
 dialog img{width:100%;max-height:46vh;object-fit:cover;display:block}
 dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
 .tag{display:inline-block;border:1px solid var(--bd);border-radius:var(--r);padding:2px 9px;margin:6px 6px 0 0;font-size:13px;color:var(--mu)}
-#m[open],#f[open]{display:flex;flex-direction:column;height:min(86vh,780px);height:min(86dvh,780px);max-height:none;overflow:hidden}
+#m[open],#f[open]{display:flex;flex-direction:column;height:min(80vh,720px);height:min(80dvh,720px);max-height:none;overflow:hidden}
 .dh{flex:none;display:flex;align-items:flex-start;gap:6px;padding:14px 14px 12px 18px}
 .dt{flex:1;min-width:0;overflow-wrap:anywhere}.dt h2{margin:0;font-size:22px;font-weight:800;line-height:1.2}.dt div{color:var(--mu);font-size:15px;margin-top:2px}
 #m .dh .sx{flex:none}
@@ -133,7 +133,8 @@ dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
 #mb p{margin:0 0 18px;line-height:1.5;white-space:pre-line}
 .xl{cursor:pointer;display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--bd);border-radius:var(--r);margin-bottom:8px}
 .xl span:last-child{color:var(--mu);white-space:nowrap}
-#pfv.view.black{position:static;background:none;z-index:auto;padding:0 14px}
+#pfv.view.black{bottom:auto;height:100vh;height:100svh;box-sizing:border-box;overflow:hidden;padding:calc(var(--hh,60px) + 12px) 14px calc(var(--tb) + var(--tbb) + 12px)}
+#pfv.view.black:not([hidden]){display:flex;flex-direction:column}#pfv>.pc{flex:none}#pfv>.pc.mb{flex:0 1 auto;min-height:0;overflow-y:auto}
 #pfv .pc{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:12px}#pfv .pc:last-child{margin-bottom:0}
 #pfv h3{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
 #pfv p{margin:0 0 10px}#pfv .mu{color:var(--mu);font-size:13px}
@@ -342,7 +343,7 @@ function paintProfile(d){
   if(info.is_member){
     h+=`<div class="pc"><h3>Nucleo</h3><p>Stai usando la libreria di <b>${e(info.owner_name)}</b>. Puoi aggiungere, modificare ed eliminare giochi. I preferiti restano personali, le partite sono condivise.</p><button id="lv" class="dg" style="width:100%">Esci dal nucleo</button></div>`;
   }else{
-    h+=`<div class="pc"><h3>Membri del nucleo</h3>${d.mem.length?d.mem.map(m=>`<div class="mr"><div><b>${e(m.name)}</b><small class="mu">${e(m.email)}</small></div><button class="dg" data-rm="${m.member_id}" data-n="${e(m.name)}">Rimuovi</button></div>`).join(''):'<p class="mu" style="margin:0">Nessuno per ora.</p>'}</div>`;
+    h+=`<div class="pc mb"><h3>Membri del nucleo</h3>${d.mem.length?d.mem.map(m=>`<div class="mr"><div><b>${e(m.name)}</b><small class="mu">${e(m.email)}</small></div><button class="dg" data-rm="${m.member_id}" data-n="${e(m.name)}">Rimuovi</button></div>`).join(''):'<p class="mu" style="margin:0">Nessuno per ora.</p>'}</div>`;
     h+=`<div class="pc"><h3>Unisciti a un nucleo</h3><input id="jc" placeholder="XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="jb" style="width:100%">Unisciti</button></div>`;
   }
   PV.innerHTML=h;PJ=JSON.stringify(d);
@@ -466,7 +467,7 @@ function confetti(){
     requestAnimationFrame(f)})(t0);
 }
 
-const layout=()=>{const h=$('#hd').offsetHeight,g=$('#sr').hidden,st=g?0:58,sr=g?0:48;$('#stb').style.top=(h+12)+'px';$('#sr').style.top=(h+12+st)+'px';$('#toasts').style.top=(h+12+st+sr+10)+'px';$('main').style.paddingTop=(h+12+st+sr+(g?0:16))+'px';$('#wv').style.paddingTop=Math.max(h+76,innerHeight*0.46-wheelSize()/2)+'px';$('#wt').style.top=(h+12)+'px'};
+const layout=()=>{const h=$('#hd').offsetHeight;document.documentElement.style.setProperty('--hh',h+'px');const g=$('#sr').hidden,st=g?0:58,sr=g?0:48;$('#stb').style.top=(h+12)+'px';$('#sr').style.top=(h+12+st)+'px';$('#toasts').style.top=(h+12+st+sr+10)+'px';$('main').style.paddingTop=(h+12+st+sr+(g?0:16))+'px';$('#wv').style.paddingTop=Math.max(h+76,innerHeight*0.46-wheelSize()/2)+'px';$('#wt').style.top=(h+12)+'px'};
 function showTab(id){
   const x=TABS.find(t=>t.id===id)||TABS[0];
   document.querySelectorAll('[data-v]').forEach(v=>v.hidden=v.dataset.v!==x.id);
@@ -510,7 +511,7 @@ let lastY=0,idleT;
 addEventListener('scroll',()=>{
   const y=Math.max(0,scrollY),dy=y-lastY;lastY=y;
   if(document.body.classList.contains('lock'))return;
-  if(!document.querySelector('[data-v=wheel]').hidden){document.body.classList.remove('hide');return}
+  if(!document.querySelector('[data-v=wheel]').hidden||!document.querySelector('#pfv').hidden){document.body.classList.remove('hide');return}
   if(dy<0&&y>=document.documentElement.scrollHeight-innerHeight-2)return;
   if(y<24||dy<-4)document.body.classList.remove('hide');else if(dy>4)document.body.classList.add('hide');
 },{passive:true});
