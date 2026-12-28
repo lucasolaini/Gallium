@@ -642,10 +642,17 @@ addEventListener('scroll',()=>{
   const y=Math.max(0,scrollY),dy=y-lastY;lastY=y;
   if(document.body.classList.contains('lock'))return;
   if(!document.querySelector('[data-v=wheel]').hidden||!document.querySelector('#pfv').hidden){document.body.classList.remove('hide');return}
+  if(document.body.classList.contains('short')){document.body.classList.remove('hide');return}
   if(dy<0&&y>=document.documentElement.scrollHeight-innerHeight-2)return;
   if(y<24||dy<-4)document.body.classList.remove('hide');else if(dy>4)document.body.classList.add('hide');
 },{passive:true});
-window.addEventListener('resize',()=>{layout();$('#tind').classList.add('nt');moveInd()});
+/* lista corta (poco o niente da scorrere): le barre restano fisse e in fondo c'e spazio per non coprire l'ultima carta */
+function fitBars(){const g=$('#grid');if(!g.offsetParent)return;
+  const short=g.getBoundingClientRect().bottom+scrollY+16-innerHeight<240;
+  document.body.classList.toggle('short',short);g.style.marginBottom=short?'calc(var(--tb) + var(--tbb))':'';
+  if(short)document.body.classList.remove('hide')}
+new ResizeObserver(fitBars).observe($('#grid'));
+window.addEventListener('resize',()=>{fitBars();layout();$('#tind').classList.add('nt');moveInd()});
 const IC={
  star:'<svg viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.6l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>',
  chk:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.6 2.6L16 9.6"/></svg>',
