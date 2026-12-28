@@ -122,15 +122,14 @@ dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
 .dh{flex:none;display:flex;align-items:flex-start;gap:6px;padding:14px 14px 12px 18px}
 .dt{flex:1;min-width:0;overflow-wrap:anywhere}.dt h2{margin:0;font-size:22px;font-weight:800;line-height:1.2}.dt div{color:var(--mu);font-size:15px;margin-top:2px}
 #m .dh .sx,#sd .dh .sx{flex:none}
-.card{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.card.ser{min-height:100px;box-shadow:4px 4px 0 #7a4a99,9px 9px 0 #bda4d2;transition:background .3s,color .3s,box-shadow .3s}
-.card.ser.open{box-shadow:4px 4px 0 #7a4a99}.kids{display:grid;grid-template-rows:0fr;margin:-14px 0;transition:grid-template-rows .45s ease,margin .45s ease}.kids.o{grid-template-rows:1fr;margin:0}.ki{overflow:hidden;min-height:0;display:grid;gap:28px;padding:10px 12px 14px 8px;margin:-10px -12px -14px -8px}
+.card{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.card.ser{min-height:100px;z-index:2;box-shadow:4px 4px 0 #F28C28}#grid{overflow-anchor:none}
 .card.ch{margin-left:12px}
 .fb.sl{gap:10px;align-content:start}.fb.sl .mu{color:var(--mu)}
 .srow{display:flex;align-items:center;gap:14px;border:1px solid var(--bd);border-radius:var(--r);padding:8px;cursor:pointer;background:var(--card)}
 .srow img,.sth{width:56px;height:56px;max-height:none;flex:none;border-radius:var(--r);object-fit:cover;background:var(--bd);display:grid;place-items:center;font-weight:700;font-size:22px;color:var(--mu)}
 .srow .tx{flex:1;min-width:0}.srow b{display:block;font-size:17px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.srow small{display:block;font-size:14px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .srow.on{background:var(--ac);border-color:var(--ac);color:var(--on)}.srow.on small{color:#e6d8f0}
-#sd button:focus{outline:none}
+#sd button:focus,#f .dh button:focus{outline:none}
 #spq{font:inherit;font-size:16px;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);padding:0 12px;height:44px;width:100%;box-sizing:border-box}
 #mi{flex:none;position:relative;overflow:hidden;height:26vh;height:26dvh;background:var(--bd);display:grid;place-items:center;color:var(--mu);font-weight:700;font-size:56px}
 #mi img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover}
@@ -143,6 +142,7 @@ dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
 #mb h3{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
 #mb p{margin:0 0 18px;line-height:1.5;white-space:pre-line}
 .xl{cursor:pointer;display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--bd);border-radius:var(--r);margin-bottom:8px}
+.xl.st{cursor:default}.xl.st span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.xl.st span:first-child{flex:none;max-width:100%;color:var(--tx)}#sd::backdrop{background:transparent}#sdl{display:grid;gap:8px}.srow{-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
 .xl span:last-child{color:var(--mu);white-space:nowrap}
 #pfv.view.black{bottom:auto;height:100vh;height:100svh;box-sizing:border-box;overflow:hidden;padding:calc(var(--hh,60px) + 12px) 14px calc(var(--tb) + var(--tbb) + 12px)}
 #pfv.view.black:not([hidden]){display:flex;flex-direction:column}#pfv>.pc{flex:none}#pfv>.pc.mb{flex:0 1 auto;min-height:0;overflow-y:auto}
@@ -206,6 +206,7 @@ label.chk{display:flex;align-items:center;gap:8px}label.chk input{width:auto}
 <div id="toasts"></div>
 <div id="login"><div class="lbar">I miei giochi</div><div class="lc"><div class="lcard"><h3>Accesso</h3><p>Accedi con il tuo account Google per consultare e gestire la collezione.</p><button id="gl">Accedi con Google</button></div></div></div>
 <button id="fab" class="pri" title="Nuovo gioco"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+<dialog id="sd"></dialog>
 <dialog id="m"><div class="dh"><div class="dt" id="mt"></div><button class="sx" id="ax" aria-label="Aggiungi espansione"><svg viewBox="0 0 1024 1024" width="22" height="22" fill="currentColor"><path d="M881.088 634.144a31.968 31.968 0 0 0-30.816-1.824 80 80 0 1 1 0-144.64A32 32 0 0 0 896 458.752V288a64 64 0 0 0-64-64h-144.896a144.48 144.48 0 0 0-44.576-120.96A144 144 0 0 0 400.96 224h-144.96a64 64 0 0 0-64 64v128.864a144.48 144.48 0 0 0-151.68 94.496 144.32 144.32 0 0 0 125.184 192.48c8.864 0.64 17.728 0.448 26.528-0.576V832a64 64 0 0 0 64 64h576a64 64 0 0 0 64-64v-170.752a31.968 31.968 0 0 0-14.912-27.104zM832 832H256v-170.752a32 32 0 0 0-45.728-28.928 80 80 0 1 1 0-144.64A32 32 0 0 0 256 458.752V288h186.752a32 32 0 0 0 28.928-45.728 80 80 0 1 1 144.64 0A32 32 0 0 0 645.248 288H832v128.928a144 144 0 1 0 0 286.208V832z"/></svg></button><button class="sx" id="ed" aria-label="Modifica"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><button class="sx" id="x" aria-label="Chiudi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="mi"></div><div id="mb" tabindex="-1" autofocus></div></dialog>
 <dialog id="f"></dialog>
 <div id="bk"></div>
@@ -287,7 +288,7 @@ function render(){
   const FG=(x,y,k,on)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="${on?'#32004B':'#f6ebd9'}" stroke-width="${((k<1?1.25:1.7)/k).toFixed(2)}"><circle cx="0" cy="4.6" r="3.9"/><path d="M-5.8 19.2C-5.8 12.8-3 10.2 0 10.2S5.8 12.8 5.8 19.2z"/></g>`;
   const TI2={Collaborativo:[[8,0,1],[22,0,1]].map(([x,y,k])=>[x,0,k]),Competitivo:[[8,1,1],[22,0,1]],Squadre:[[2.5,1,.5],[9.5,1,.5],[19.5,0,.5],[26.5,0,.5]],'Tutti contro uno':[[2.5,0,.5],[9.5,0,.5],[16.5,0,.5],[26.5,1,.5]]};
   const badge=g=>{const f=TI2[g.type];if(!f)return'';return `<span class="tb" title="${e(g.type)}"><svg viewBox="-1.5 -1 32 22" width="28" height="19" stroke="#32004B" stroke-linejoin="round">${f.map(([x,on,k])=>FG(x,k<1?5:0,k,on)).join('')}</svg></span>`};
-  const th=g=>`<div class="tw">${g.image_name?`<img class="th" loading="lazy" src="${img(g.image_name)}" alt="">`:`<div class="th">${e((g.title||'?')[0].toUpperCase())}</div>`}${badge(g)}</div>`;
+  const th=g=>`<div class="tw">${g.image_name?`<img class="th" ${g._ch?'decoding="sync"':'loading="lazy"'} src="${img(g.image_name)}" alt="">`:`<div class="th">${e((g.title||'?')[0].toUpperCase())}</div>`}${badge(g)}</div>`;
   let LL=L;
   if(!q){const seen=new Set();LL=[];for(const it of L){const sr=it.kind==='g'&&it.series_id?S.find(x=>x.id===it.series_id):null;
     if(sr){if(seen.has(sr.id))continue;seen.add(sr.id);const gs=L.filter(x=>x.kind==='g'&&x.series_id===sr.id);
@@ -298,9 +299,8 @@ function render(){
   const gcard=g=>`<div class="card${g._ch?' ch':''}" data-k="${g.kind}${g.id}">${th(g)}<div class="tx"><b>${e(sw(g)?g.subtitle:g.title)}</b>${!sw(g)&&g.subtitle?`<small>${e(g.subtitle)}</small>`:''}</div>${g.kind==='g'?`<div class="act"><button class="st${g.is_favorite?' on':''}" data-fav="${g.id}" aria-label="Preferito">${IC.star}</button><button class="pl" data-play="${g.id}" aria-label="Segna come giocato">${IC.chk}<i>${g._pc||''}</i></button></div>`:''}</div>`;
   const kid=(c,n)=>gcard(Object.assign(Object.create(c),{_ch:n}));
   KIDS=id=>{const it=LL.find(x=>x.kind==='s'&&x.id===id);return it?it._k.map(c=>kid(c,it.title)).join(''):''};
-  const kw=(id,o)=>`<div class="kids${o?' o':''}" data-for="${id}"><div class="ki">${KIDS(id)}</div></div>`;
-  $('#grid').innerHTML=LL.map(g=>g.kind==='s'?`<div class="card ser${OPEN.has(g.id)?' open':''}" data-k="s${g.id}">${th(Object.assign(Object.create(g._f||{}),{image_name:g._s.image_name||null,title:g.title}))}<div class="tx"><b>${e(g.title)}</b><small>${e(g.subtitle)}</small></div></div>${OPEN.has(g.id)?kw(g.id,1):''}`:gcard(g)).join('');
-  KW=kw;
+  $('#grid').innerHTML=LL.map(g=>g.kind==='s'?`<div class="card ser${OPEN.has(g.id)?' open':''}" data-k="s${g.id}">${th(Object.assign(Object.create(g._f||{}),{image_name:g._s.image_name||null,title:g.title}))}<div class="tx"><b>${e(g.title)}</b><small>${e(g.subtitle)}</small></div></div>${OPEN.has(g.id)?KIDS(g.id):''}`:gcard(g)).join('');
+  for(const g of LL)if(g._k)for(const c of g._k)if(c.image_name&&!PRE.has(c.image_name)){PRE.add(c.image_name);new Image().src=img(c.image_name)}
   LN=L.length;wheelSet(W);setCount();
 }
 let CUR=null;
@@ -351,29 +351,56 @@ $('#tabs').innerHTML='<i id="tind" class="nt"></i>'+TABS.map(x=>`<button data-t=
 const moveInd=()=>{const b=document.querySelector('#tabs button.on'),i=$('#tind');if(!b||!b.offsetWidth)return;const br=b.getBoundingClientRect(),tr=$('#tabs').getBoundingClientRect();i.style.width=(br.width-14)+'px';i.style.transform=`translateX(${br.left-tr.left-4+7+$('#tabs').scrollLeft}px)`;if(i.classList.contains('nt'))requestAnimationFrame(()=>requestAnimationFrame(()=>i.classList.remove('nt')))};
 for(const x of TABS)if(!document.querySelector(`[data-v="${x.id}"]`)){const v=document.createElement('section');v.className='view black';v.dataset.v=x.id;v.hidden=true;$('main').append(v)}
 /* ---------- COLLANE ---------- */
-const OPEN=new Set();let KIDS,KW;
-function toggleSer(id){const card=$('#grid').querySelector(`.card.ser[data-k="s${id}"]`);if(!card)return;
-  const ex=card.nextElementSibling&&card.nextElementSibling.classList.contains('kids')?card.nextElementSibling:null;
-  if(OPEN.has(id)){OPEN.delete(id);card.classList.remove('open');if(ex){ex.classList.remove('o');setTimeout(()=>ex.remove(),480)}}
-  else{OPEN.add(id);card.classList.add('open');if(ex)ex.remove();card.insertAdjacentHTML('afterend',KW(id,0));const k=card.nextElementSibling;void k.offsetHeight;k.classList.add('o')}}
+const OPEN=new Set(),PRE=new Set();let KIDS;
+let SEND=null;
+/* Apertura/chiusura: il layout cambia una volta sola, poi si muovono solo i transform (GPU) */
+function toggleSer(id){
+  if(SEND)SEND();
+  const card=$('#grid').querySelector(`.card.ser[data-k="s${id}"]`);if(!card)return;
+  const open=!OPEN.has(id),vh=innerHeight,kids=[],rest=[],an=[];
+  const T={duration:420,easing:'cubic-bezier(.3,.75,.2,1)',fill:'both'};
+  const top=x=>x.getBoundingClientRect().top;
+  const mv=(x,a,b)=>an.push(x.animate([{transform:`translate3d(0,${a}px,0)`},{transform:`translate3d(0,${b}px,0)`}],T));
+  if(open)card.insertAdjacentHTML('afterend',KIDS(id));
+  for(let n=card.nextElementSibling;n;n=n.nextElementSibling)(rest.length||!n.classList.contains('ch')?rest:kids).push(n);
+  open?OPEN.add(id):OPEN.delete(id);card.classList.toggle('open',open);
+  const t0=top(card),kt=kids.map(top),rt=rest.map(top),h=kids.length*((kt[0]??t0)-t0);
+  /* chiudendo vicino al fondo la pagina si accorcia: lo spostamento c entra nell'animazione invece di scattare alla fine */
+  const y=scrollY,ny=document.documentElement.scrollHeight-h-vh,c=open?0:Math.max(0,y-Math.max(0,ny));
+  if(c){mv(card,0,c);for(let n=card.previousElementSibling;n;n=n.previousElementSibling){const b=top(n);if(b+c<-200)break;mv(n,0,c)}}
+  kids.forEach((k,i)=>{const d=t0-kt[i];open?mv(k,d,0):mv(k,0,d+c)});
+  rest.forEach((r,i)=>{if(rt[i]-h<vh+60&&rt[i]>-200)open?mv(r,-h,0):mv(r,0,c-h)});
+  let done=false;
+  SEND=()=>{if(done)return;done=true;SEND=null;if(!open)kids.forEach(k=>k.remove());an.forEach(a=>a.cancel());if(c)scrollTo(0,y-c)};
+  const f=SEND;if(an.length)an[0].finished.then(f,()=>{});else f();
+}
+function pickGames(s,cur,ok){
+  const sel=new Set(cur),D2=$('#sd');
+  const l=[...G].sort((a,b)=>cur.has(b.id)-cur.has(a.id)||a.title.localeCompare(b.title,'it')||(a.subtitle||'').localeCompare(b.subtitle||'','it'));
+  D2.innerHTML=`<div class="dh"><div class="dt"><h2>Scegli i giochi</h2></div><button type="button" class="sx" id="sdx" aria-label="Chiudi">${XI}</button></div>
+  <div style="padding:0 18px 14px"><input id="spq" placeholder="Cerca un gioco…" autocomplete="off"></div>
+  <div class="fb" id="sdb"><div id="sdl">${l.map(g=>{const o=g.series_id&&g.series_id!==s.id?S.find(x=>x.id===g.series_id):null,sub=[g.subtitle,o&&'Ora in '+o.name].filter(Boolean).join(' · ');
+    return `<div class="srow${sel.has(g.id)?' on':''}" data-g="${g.id}" data-t="${e((g.title+' '+(g.subtitle||'')).toLowerCase())}">${g.image_name?`<img loading="lazy" src="${img(g.image_name)}" alt="">`:`<div class="sth">${e((g.title||'?')[0].toUpperCase())}</div>`}<div class="tx"><b>${e(g.title)}</b>${sub?`<small>${e(sub)}</small>`:''}</div></div>`}).join('')}</div></div>
+  <div class="sf col"><button type="button" class="pri" id="sdo">Conferma</button></div>`;
+  $('#sdx').onclick=()=>D2.close();
+  $('#sdo').onclick=()=>{ok(sel);D2.close()};
+  $('#spq').oninput=ev=>{const k=ev.target.value.trim().toLowerCase();for(const r of $('#sdl').children)r.style.display=r.dataset.t.includes(k)?'':'none'};
+  $('#sdl').onclick=ev=>{const r=ev.target.closest('[data-g]');if(!r)return;const i=G.find(g=>g.id==r.dataset.g).id;sel.has(i)?sel.delete(i):sel.add(i);r.classList.toggle('on',sel.has(i))};
+  D2.showModal();$('#sdb').scrollTop=0;
+}
 function openSForm(s){
   PH=null;BACK=null;const F2=$('#f');F2.onchange=F2.onclick=null;
-  const orig=new Set(G.filter(g=>g.series_id===s.id).map(g=>g.id)),ids=new Set(orig);let pick=false,pq='';
+  const orig=new Set(G.filter(g=>g.series_id===s.id).map(g=>g.id));let ids=new Set(orig);
   F2.innerHTML=`<form id="sf2" class="fm">${fhead('Modifica collana',false)}<div class="fb">
   ${fld('Copertina',covBox(s,s.image_name?'Cambia copertina':'Scegli copertina'))}
   ${fld('Nome',`<input name="name" required value="${e(s.name)}">`)}
-  <div class="fld"><div style="display:flex;align-items:center;justify-content:space-between"><h3 style="margin:0">Giochi</h3><button type="button" class="sx" id="spa" aria-label="Aggiungi gioco">${'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'}</button></div><div id="sml" style="display:grid;gap:8px;margin-top:8px"></div><div id="spk" hidden style="margin-top:12px"></div></div>
+  ${fld('Giochi','<div id="sml"></div>')}
   </div>${ffoot}</form>`;
-  const row=(g,x)=>`<div class="srow" data-g="${g.id}">${g.image_name?`<img src="${img(g.image_name)}" alt="">`:`<div class="sth">${e((g.title||'?')[0].toUpperCase())}</div>`}<div class="tx"><b>${e(g.title)}</b>${g.subtitle?`<small>${e(g.subtitle)}</small>`:''}</div>${x?XI:''}</div>`;
-  const byT=(a,b)=>a.title.localeCompare(b.title,'it');
-  const paint=()=>{const m=G.filter(g=>ids.has(g.id)).sort(byT);$('#sml').innerHTML=m.length?m.map(g=>row(g,1)).join(''):'<div class="meta" style="padding:0">Nessun gioco nella collana</div>';
-    $('#spa').classList.toggle('on',pick);$('#spk').hidden=!pick;
-    if(pick){const k=pq.trim().toLowerCase(),o=G.filter(g=>!ids.has(g.id)&&(!k||g.title.toLowerCase().includes(k))).sort(byT);
-      $('#spk').innerHTML=`<input id="spq" placeholder="Cerca un gioco…" value="${e(pq)}" autocomplete="off"><div style="display:grid;gap:8px;margin-top:8px">${o.map(g=>row(g,0)).join('')||'<div class="meta" style="padding:0">Nessun gioco</div>'}</div>`;
-      const q=$('#spq');q.oninput=()=>{pq=q.value;const p=q.selectionStart;paint();const n=$('#spq');n.focus();n.setSelectionRange(p,p)}}};
-  $('#spa').onclick=()=>{pick=!pick;pq='';paint()};
-  $('#sml').onclick=ev=>{const r=ev.target.closest('[data-g]');if(r){ids.delete(+r.dataset.g);paint()}};
-  $('#spk').onclick=ev=>{const r=ev.target.closest('[data-g]');if(r){ids.add(+r.dataset.g);paint()}};
+  $('#fcn').insertAdjacentHTML('beforebegin','<button type="button" class="sx" id="spa" aria-label="Scegli i giochi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>');
+  const nk=s.name.trim().toLowerCase();
+  const paint=()=>{const m=G.filter(g=>ids.has(g.id)).map(g=>g.subtitle&&g.title.trim().toLowerCase()===nk?[g.subtitle,'']:[g.title,g.subtitle||'']).sort((a,b)=>a[0].localeCompare(b[0],'it'));
+    $('#sml').innerHTML=m.map(([a,b])=>`<div class="xl st"><span>${e(a)}</span>${b?`<span>${e(b)}</span>`:''}</div>`).join('')||'<div class="meta" style="padding:0">Nessun gioco nella collana</div>'};
+  $('#spa').onclick=()=>pickGames(s,ids,n=>{ids=n;paint()});
   paint();bindCover();
   $('#sf2').onsubmit=async ev=>{ev.preventDefault();const f=new FormData(ev.target),fm=$('#fm'),btn=$('#fs');btn.disabled=true;fm.textContent='Salvataggio…';
     try{const row={name:f.get('name').trim()};if(PH)row.image_name=await upCover();
