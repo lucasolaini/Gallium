@@ -118,10 +118,18 @@ dialog[open]::backdrop{animation:bkf .5s ease-out}
 dialog img{width:100%;max-height:46vh;object-fit:cover;display:block}
 dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
 .tag{display:inline-block;border:1px solid var(--bd);border-radius:var(--r);padding:2px 9px;margin:6px 6px 0 0;font-size:13px;color:var(--mu)}
-#m[open],#f[open]{display:flex;flex-direction:column;height:min(80vh,720px);height:min(80dvh,720px);max-height:none;overflow:hidden}
+#m[open],#f[open],#sd[open]{display:flex;flex-direction:column;height:min(80vh,720px);height:min(80dvh,720px);max-height:none;overflow:hidden}
 .dh{flex:none;display:flex;align-items:flex-start;gap:6px;padding:14px 14px 12px 18px}
 .dt{flex:1;min-width:0;overflow-wrap:anywhere}.dt h2{margin:0;font-size:22px;font-weight:800;line-height:1.2}.dt div{color:var(--mu);font-size:15px;margin-top:2px}
-#m .dh .sx{flex:none}
+#m .dh .sx,#sd .dh .sx{flex:none}
+.card.ser{box-shadow:4px 4px 0 #7a4a99,9px 9px 0 #bda4d2}
+.fb.sl{gap:10px;align-content:start}.fb.sl .mu{color:var(--mu)}
+.srow{display:flex;align-items:center;gap:14px;border:1px solid var(--bd);border-radius:var(--r);padding:8px;cursor:pointer;background:var(--card)}
+.srow img,.sth{width:56px;height:56px;max-height:none;flex:none;border-radius:var(--r);object-fit:cover;background:var(--bd);display:grid;place-items:center;font-weight:700;font-size:22px;color:var(--mu)}
+.srow .tx{flex:1;min-width:0}.srow b{display:block;font-size:17px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.srow small{display:block;font-size:14px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow.on{background:var(--ac);border-color:var(--ac);color:var(--on)}.srow.on small{color:#e6d8f0}
+#sd button:focus{outline:none}
+#spq{font:inherit;font-size:16px;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);padding:0 12px;height:44px;width:100%;box-sizing:border-box}
 #mi{flex:none;position:relative;overflow:hidden;height:26vh;height:26dvh;background:var(--bd);display:grid;place-items:center;color:var(--mu);font-weight:700;font-size:56px}
 #mi img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover}
 #mb{outline:none;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 18px 22px}
@@ -210,7 +218,7 @@ const SB_URL='https://ucyhbyyooybzpfbkbjnm.supabase.co', SB_KEY='sb_publishable_
 const sb=supabase.createClient(SB_URL,SB_KEY);
 const $=s=>document.querySelector(s);
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let DIFF={},DMIN=1,DMAX=1,G=[],X=[],T=[],D=[],C=[],I=[],U=null,FX=[],PH=null;
+let DIFF={},DMIN=1,DMAX=1,G=[],X=[],T=[],D=[],C=[],S=[],I=[],U=null,FX=[],PH=null;
 const F={q:'',box:new Set(['g']),pmin:'',pmax:'',dmin:'',dmax:'',os:new Set(),pl:new Set(),d:new Set(),ty:new Set(),c:new Set(),sk:'name',sd:1};
 const img=n=>`${SB_URL}/storage/v1/object/public/covers/${(n||'').split('/').map(encodeURIComponent).join('/')}`;
 const rng=(a,b,u='')=>a===b?a+u:a+'–'+b+u;
@@ -278,7 +286,12 @@ function render(){
   const TI2={Collaborativo:[[8,0,1],[22,0,1]].map(([x,y,k])=>[x,0,k]),Competitivo:[[8,1,1],[22,0,1]],Squadre:[[2.5,1,.5],[9.5,1,.5],[19.5,0,.5],[26.5,0,.5]],'Tutti contro uno':[[2.5,0,.5],[9.5,0,.5],[16.5,0,.5],[26.5,1,.5]]};
   const badge=g=>{const f=TI2[g.type];if(!f)return'';return `<span class="tb" title="${e(g.type)}"><svg viewBox="-1.5 -1 32 22" width="28" height="19" stroke="#32004B" stroke-linejoin="round">${f.map(([x,on,k])=>FG(x,k<1?5:0,k,on)).join('')}</svg></span>`};
   const th=g=>`<div class="tw">${g.image_name?`<img class="th" loading="lazy" src="${img(g.image_name)}" alt="">`:`<div class="th">${e((g.title||'?')[0].toUpperCase())}</div>`}${badge(g)}</div>`;
-  $('#grid').innerHTML=L.map(g=>`<div class="card" data-k="${g.kind}${g.id}">${th(g)}<div class="tx"><b>${e(g.title)}</b>${g.subtitle?`<small>${e(g.subtitle)}</small>`:''}</div>${g.kind==='g'?`<div class="act"><button class="st${g.is_favorite?' on':''}" data-fav="${g.id}" aria-label="Preferito">${IC.star}</button><button class="pl" data-play="${g.id}" aria-label="Segna come giocato">${IC.chk}<i>${g._pc||''}</i></button></div>`:''}</div>`).join('');
+  const sGm=id=>G.filter(g=>g.series_id===id);
+  let LL=L;
+  if(!q){const seen=new Set();LL=[];for(const it of L){const sr=it.kind==='g'&&it.series_id?S.find(x=>x.id===it.series_id):null;
+    if(sr){if(seen.has(sr.id))continue;seen.add(sr.id);const gs=sGm(sr.id);LL.push({kind:'s',id:sr.id,title:sr.name,subtitle:gs.length+(gs.length===1?' gioco':' giochi'),image_name:sr.image_name||gs.find(g=>g.image_name)?.image_name});continue}
+    LL.push(it)}}
+  $('#grid').innerHTML=LL.map(g=>`<div class="card${g.kind==='s'?' ser':''}" data-k="${g.kind}${g.id}">${th(g)}<div class="tx"><b>${e(g.title)}</b>${g.subtitle?`<small>${e(g.subtitle)}</small>`:''}</div>${g.kind==='g'?`<div class="act"><button class="st${g.is_favorite?' on':''}" data-fav="${g.id}" aria-label="Preferito">${IC.star}</button><button class="pl" data-play="${g.id}" aria-label="Segna come giocato">${IC.chk}<i>${g._pc||''}</i></button></div>`:''}</div>`).join('');
   LN=L.length;wheelSet(W);setCount();
 }
 let CUR=null;
@@ -295,14 +308,15 @@ $('#grid').onclick=ev=>{
   const fv=ev.target.closest('[data-fav]');if(fv){toggleFav(fv.dataset.fav);return}
   const pv=ev.target.closest('[data-play]');if(pv){addPlay(pv.dataset.play);return}
   const c=ev.target.closest('.card');if(!c)return;
+  if(c.dataset.k[0]==='s'){openSeries(+c.dataset.k.slice(1));return}
   const it=I.find(x=>x.kind===c.dataset.k[0]&&x.id==c.dataset.k.slice(1));
-  if(it)showDetail(it.kind==='g'?it:it.base);
+  FROMS=null;if(it)showDetail(it.kind==='g'?it:it.base);
 };
 $('#x').onclick=()=>$('#m').close();
-$('#ax').onclick=()=>{if(CUR){$('#m').close();openXForm(null,CUR)}};
+$('#ax').onclick=()=>{if(CUR){NOBACK=true;$('#m').close();openXForm(null,CUR)}};
 $('#mb').onclick=ev=>{const pm=ev.target.closest('[data-pm]');if(pm&&CUR){+pm.dataset.pm>0?addPlay(CUR.id):delPlay(CUR.id);return}
-  const d=ev.target.closest('[data-x]');if(d&&CUR){const x=CUR._x.find(q=>q.id==d.dataset.x);if(x){$('#m').close();openXForm(x,CUR)}}};
-$('#ed').onclick=()=>{if(CUR){$('#m').close();openForm(G.find(x=>x.id==CUR.id))}};
+  const d=ev.target.closest('[data-x]');if(d&&CUR){const x=CUR._x.find(q=>q.id==d.dataset.x);if(x){NOBACK=true;$('#m').close();openXForm(x,CUR)}}};
+$('#ed').onclick=()=>{if(CUR){NOBACK=true;$('#m').close();openForm(G.find(x=>x.id==CUR.id))}};
 $('#m').onclick=ev=>{if(ev.target.id==='m')$('#m').close()};
 $('#q').oninput=ev=>{F.q=ev.target.value;$('#qx').hidden=!F.q;render()};
 $('#qx').onclick=()=>{$('#q').value='';F.q='';$('#qx').hidden=true;render();$('#q').focus()};
@@ -316,6 +330,52 @@ const TABS=[{id:'games',t:'I miei giochi',l:'Giochi',i:TI.games,s:1},{id:'wheel'
 $('#tabs').innerHTML='<i id="tind" class="nt"></i>'+TABS.map(x=>`<button data-t="${x.id}"><span>${x.i}</span>${e(x.l)}</button>`).join('');
 const moveInd=()=>{const b=document.querySelector('#tabs button.on'),i=$('#tind');if(!b||!b.offsetWidth)return;const br=b.getBoundingClientRect(),tr=$('#tabs').getBoundingClientRect();i.style.width=(br.width-14)+'px';i.style.transform=`translateX(${br.left-tr.left-4+7+$('#tabs').scrollLeft}px)`;if(i.classList.contains('nt'))requestAnimationFrame(()=>requestAnimationFrame(()=>i.classList.remove('nt')))};
 for(const x of TABS)if(!document.querySelector(`[data-v="${x.id}"]`)){const v=document.createElement('section');v.className='view black';v.dataset.v=x.id;v.hidden=true;$('main').append(v)}
+/* ---------- COLLANE ---------- */
+const SDG=document.createElement('dialog');SDG.id='sd';document.body.append(SDG);
+let FROMS=null,NOBACK=false;
+$('#m').addEventListener('close',()=>{const nb=NOBACK;NOBACK=false;if(!nb&&FROMS!=null)openSeries(FROMS)});
+SDG.onclick=ev=>{if(ev.target===SDG)SDG.close()};
+const PLI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const PEI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
+const byT=(a,b)=>(a.title+' '+(a.subtitle||'')).localeCompare(b.title+' '+(b.subtitle||''),'it',{numeric:true});
+const sRow=(g,sn)=>{const sw=sn&&g.subtitle&&g.title.trim().toLowerCase()===sn.trim().toLowerCase();return `<div class="srow" data-g="${g.id}">${g.image_name?`<img src="${img(g.image_name)}" alt="" loading="lazy">`:`<div class="sth">${e((g.title||'?')[0].toUpperCase())}</div>`}<div class="tx"><b>${e(sw?g.subtitle:g.title)}</b>${!sw&&g.subtitle?`<small>${e(g.subtitle)}</small>`:''}</div></div>`};
+function openSeries(id){
+  const s=S.find(x=>x.id===id);if(!s)return;const gs=G.filter(g=>g.series_id===id).sort(byT);
+  SDG.innerHTML=`<div class="dh"><div class="dt"><h2>${e(s.name)}</h2><div>${gs.length} ${gs.length===1?'gioco':'giochi'}</div></div><button class="sx" id="sad" aria-label="Aggiungi gioco">${PLI}</button><button class="sx" id="sed" aria-label="Modifica collana">${PEI}</button><button class="sx" id="sxc" aria-label="Chiudi">${XQ}</button></div><div class="fb sl">${gs.length?gs.map(g=>sRow(g,s.name)).join(''):'<p class="mu" style="margin:0">Nessun gioco in questa collana.</p>'}</div>`;
+  $('#sxc').onclick=()=>SDG.close();
+  $('#sad').onclick=()=>sPicker(s);
+  $('#sed').onclick=()=>{SDG.close();openSForm(s)};
+  SDG.querySelector('.sl').onclick=ev=>{const r=ev.target.closest('[data-g]');if(!r)return;const it=I.find(x=>x.kind==='g'&&x.id==r.dataset.g);if(!it)return;FROMS=id;SDG.close();showDetail(it)};
+  if(!SDG.open)SDG.showModal();
+}
+function sPicker(s){
+  const free=G.filter(g=>!g.series_id).sort(byT);
+  SDG.innerHTML=`<div class="dh"><div class="dt"><h2>Aggiungi giochi</h2><div>a ${e(s.name)}</div></div><button class="sx" id="spx" aria-label="Indietro">${XQ}</button></div><div class="fb sl"><input id="spq" placeholder="Cerca un gioco…" autocomplete="off">${free.map(g=>sRow(g).replace('class="srow"','class="srow sel"')).join('')}</div><div class="sf col"><button class="pri" id="spa">Aggiungi</button></div>`;
+  $('#spx').onclick=()=>openSeries(s.id);
+  const rows=[...SDG.querySelectorAll('.srow')];
+  $('#spq').oninput=ev=>{const v=ev.target.value.trim().toLowerCase();rows.forEach(r=>r.style.display=r.textContent.toLowerCase().includes(v)?'':'none')};
+  SDG.querySelector('.sl').onclick=ev=>{const r=ev.target.closest('.srow');if(r){r.classList.toggle('on');const n=SDG.querySelectorAll('.srow.on').length;$('#spa').textContent=n?`Aggiungi ${n}`:'Aggiungi'}};
+  $('#spa').onclick=async()=>{const ids=[...SDG.querySelectorAll('.srow.on')].map(r=>+r.dataset.g);if(!ids.length)return openSeries(s.id);
+    const r=await sb.from('games').update({series_id:s.id}).in('id',ids);if(r.error)return toast('Errore: '+r.error.message);await load();openSeries(s.id)};
+}
+function openSForm(s){
+  PH=null;BACK=null;BACKS=s.id;const F2=$('#f');F2.onchange=F2.onclick=null;
+  F2.innerHTML=`<form id="sf2" class="fm">${fhead('Modifica collana',true)}<div class="fb">
+  ${fld('Copertina',covBox(s,s.image_name?'Cambia copertina':'Scegli copertina'))}
+  ${fld('Nome',`<input name="name" required value="${e(s.name)}">`)}
+  </div>${ffoot}</form>`;
+  bindCover();
+  $('#fdl').onclick=async()=>{if(!confirm('Eliminare la collana? I giochi restano nella collezione.'))return;
+    const r=await sb.from('series').delete().eq('id',s.id);if(r.error){$('#fm').textContent='Errore: '+r.error.message;return}
+    if(s.image_name?.includes('/'))sb.storage.from('covers').remove([s.image_name]);BACKS=null;$('#f').close();load()};
+  $('#sf2').onsubmit=async ev=>{ev.preventDefault();const f=new FormData(ev.target),fm=$('#fm'),btn=$('#fs');btn.disabled=true;fm.textContent='Salvataggio…';
+    try{const row={name:f.get('name').trim()};if(PH)row.image_name=await upCover();
+      ck(await sb.from('series').update(row).eq('id',s.id));
+      if(PH&&s.image_name?.includes('/'))sb.storage.from('covers').remove([s.image_name]);
+      BACKS=null;$('#f').close();await load();openSeries(s.id)}
+    catch(err){fm.textContent='Errore: '+(err.message||err);btn.disabled=false}};
+  F2.showModal();
+}
 /* ---------- PROFILO ---------- */
 const PV=document.querySelector('[data-v=profile]');PV.id='pfv';
 addEventListener('focusin',ev=>{if(ev.target.closest('#pfv')&&ev.target.matches('input,textarea'))document.body.classList.add('kb')});
@@ -323,7 +383,7 @@ addEventListener('focusout',()=>document.body.classList.remove('kb'));
 const qrSvg=t=>{const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleCount(),m=2;let d='';
   for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+m} ${r+m}h1v1h-1z`;
   return `<svg class="qr" viewBox="0 0 ${n+2*m} ${n+2*m}" shape-rendering="crispEdges" role="img" aria-label="QR code"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#32004B"/></svg>`};
-async function resetData(){try{localStorage.removeItem('bg3'+U.id);localStorage.removeItem('pf'+U.id)}catch{}PJ='';G=[];X=[];T=[];D=[];C=[];$('#grid').innerHTML='';showTab('games');await load()}
+async function resetData(){try{localStorage.removeItem('bg3'+U.id);localStorage.removeItem('pf'+U.id)}catch{}PJ='';G=[];X=[];T=[];D=[];C=[];S=[];$('#grid').innerHTML='';showTab('games');await load()}
 const rpc=async(f,a)=>{const r=await sb.rpc(f,a);if(r.error)throw new Error(r.error.message);return r.data};
 async function joinWith(code){
   if(!confirm('Entrando nel nucleo vedrai e gestirai solo la libreria condivisa. La tua libreria resta intatta e tornerai a vederla uscendo dal nucleo. Continuare?'))return false;
@@ -462,7 +522,7 @@ function wheelShow(){layout();wheelFit();setCount();wLabel();wDraw()}
     else{WST='idle';if(moved>0.15)wSettle();else{WWIN=null;wLabel()}wKick()}};
   wc.addEventListener('pointerup',up);wc.addEventListener('pointercancel',up);
 })();
-$('#wo').onclick=()=>{const it=WL[WWIN];if(it)showDetail(it.kind==='g'?it:it.base)};
+$('#wo').onclick=()=>{const it=WL[WWIN];FROMS=null;if(it)showDetail(it.kind==='g'?it:it.base)};
 $('#wfv').onclick=()=>{WFAV=!WFAV;$('#wfv').classList.toggle('on',WFAV);render()};
 $('#wf').onclick=()=>$('#fb').click();
 addEventListener('resize',()=>{if(!WV.hidden){wheelShow()}});
@@ -589,8 +649,8 @@ function bindCover(){
   $('#ph').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{PH=await shrink(f);$('#pv').src=URL.createObjectURL(PH);$('#pv').classList.add('on')}catch(err){$('#fm').textContent='Errore: '+err}};
   $('#fcn').onclick=()=>$('#f').close();
 }
-let BACK=null;
-$('#f').addEventListener('close',()=>{const id=BACK;BACK=null;if(id==null)return;const it=I.find(x=>x.kind==='g'&&x.id==id);if(it)showDetail(it)});
+let BACK=null,BACKS=null;
+$('#f').addEventListener('close',()=>{const sid=BACKS;BACKS=null;if(sid!=null){openSeries(sid);return}const id=BACK;BACK=null;if(id==null)return;const it=I.find(x=>x.kind==='g'&&x.id==id);if(it)showDetail(it)});
 async function reopen(id){await load();const it=I.find(x=>x.kind==='g'&&x.id==id);if(it)showDetail(it)}
 function openForm(g){
   g=g||{};PH=null;BACK=g.id??null;
@@ -604,11 +664,13 @@ function openForm(g){
   ${fld('Durata (minuti)',`<div class="two"><input name="min_duration" type="number" inputmode="numeric" min="1" required placeholder="Min" value="${g.min_duration??''}"><input name="max_duration" type="number" inputmode="numeric" min="1" required placeholder="Max" value="${g.max_duration??''}"></div>`)}
   ${fld('Tipo',`<select name="type_id" required>${opts(T,g.type_id)}</select>`)}
   ${fld('Difficoltà',`<select name="difficulty_id" required>${opts(D,g.difficulty_id)}</select>`)}
+  ${fld('Collana',`<select name="series_id" id="fs2"><option value="">Nessuna</option>${[...S].sort((a,b)=>a.name.localeCompare(b.name,'it')).map(x=>`<option value="${x.id}"${x.id===g.series_id?' selected':''}>${e(x.name)}</option>`).join('')}<option value="__new">Nuova collana…</option></select><input name="new_series" id="fns" placeholder="Nome della nuova collana" style="display:none;margin-top:8px">`)}
   ${fld('Categorie',`<div class="cg" id="fc">${sorted(C).map(c=>`<button type="button" data-c="${c.id}" class="${cs.has(c.id)?'on':''}">${e(c.name)}</button>`).join('')}</div>`)}
   ${fld('One shot',`<div class="seg" style="grid-template-columns:1fr"><button type="button" id="os" class="${g.one_shot?'on':''}">One shot</button></div>`)}
   ${fld('Descrizione',`<textarea name="description" rows="5">${e(g.description)}</textarea>`)}
   </div>${ffoot}</form>`;
   $('#fc').onclick=ev=>{if(ev.target.dataset.c)ev.target.classList.toggle('on')};
+  $('#fs2').onchange=()=>{const n=$('#fs2').value==='__new';$('#fns').style.display=n?'':'none';$('#fns').required=n;if(n)$('#fns').focus()};
   $('#os').onclick=ev=>ev.currentTarget.classList.toggle('on');
   if(g.id)$('#fdl').onclick=()=>{if(confirm('Eliminare questo gioco e le sue espansioni?'))del(g.id)};
   bindCover();
@@ -623,6 +685,11 @@ async function save(g){
       min_duration:+f.get('min_duration'),max_duration:+f.get('max_duration'),type_id:+f.get('type_id'),difficulty_id:+f.get('difficulty_id'),
       one_shot:$('#os').classList.contains('on'),description:f.get('description').trim()||null};
     if(row.min_players>row.max_players||row.min_duration>row.max_duration)throw 'I valori minimi non possono superare i massimi';
+    const sv=f.get('series_id');
+    if(sv==='__new'){const nm=(f.get('new_series')||'').trim();if(!nm)throw 'Inserisci il nome della collana';
+      const ex=S.find(x=>x.name.toLowerCase()===nm.toLowerCase());
+      if(ex)row.series_id=ex.id;else{const r=await sb.from('series').insert({name:nm}).select('id').single();ck(r);row.series_id=r.data.id}}
+    else row.series_id=sv?+sv:null;
     if(PH)row.image_name=await upCover();
     let id=g.id;
     if(id)ck(await sb.from('games').update(row).eq('id',id));
@@ -661,27 +728,27 @@ async function del(id){
   const r=await sb.from('games').delete().eq('id',id);
   if(r.error){alert('Errore: '+r.error.message);return}
   if(g.image_name?.includes('/'))sb.storage.from('covers').remove([g.image_name]);
-  BACK=null;$('#f').close();$('#m').close();load();
+  BACK=null;NOBACK=true;FROMS=null;$('#f').close();$('#m').close();load();
 }
 $('#fab').onclick=()=>openForm();
 $('#gl').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
 
 let LT=0;
 async function load(){
-  try{const c=JSON.parse(localStorage.getItem('bg3'+U.id));if(c&&!G.length){G=c.g;X=c.x;T=c.t;D=c.d;C=c.c;init()}}catch{}
+  try{const c=JSON.parse(localStorage.getItem('bg3'+U.id));if(c&&!G.length){G=c.g;X=c.x;T=c.t;D=c.d;C=c.c;S=c.s||[];init()}}catch{}
   try{
     const q=(t,x)=>sb.from(t).select(x).then(r=>{if(r.error)throw r.error.message;return r.data});
-    [G,X,T,D,C]=await Promise.all([q('games','*,t:types(name),d:difficulties(name,sort_order),gc:game_categories(category_id,c:categories(name)),pl:plays(count)'),
-      q('expansions','*'),q('types','*'),q('difficulties','*'),q('categories','*')]);
+    [G,X,T,D,C,S]=await Promise.all([q('games','*,t:types(name),d:difficulties(name,sort_order),gc:game_categories(category_id,c:categories(name)),pl:plays(count)'),
+      q('expansions','*'),q('types','*'),q('difficulties','*'),q('categories','*'),q('series','*')]);
     const FS=new Set((await q('favorites','game_id')).map(r=>r.game_id));G.forEach(g=>g.is_favorite=FS.has(g.id));LT=Date.now();
     init();$('#st').textContent='';
-    try{localStorage.setItem('bg3'+U.id,JSON.stringify({g:G,x:X,t:T,d:D,c:C}))}catch{}
+    try{localStorage.setItem('bg3'+U.id,JSON.stringify({g:G,x:X,t:T,d:D,c:C,s:S}))}catch{}
   }catch(err){$('#st').textContent=G.length?'· offline, dati salvati':'· errore ('+err+')'}
 }
 sb.auth.onAuthStateChange((ev,ses)=>{
   const u=ses?.user||null;if((u&&U&&u.id===U.id)||(!u&&!U))return;
   U=u;document.body.classList.toggle('out',!U);
-  if(U){showTab('games');setTimeout(()=>load().then(checkPending),0)}else{G=[];X=[];T=[];D=[];C=[];$('#grid').innerHTML=''}
+  if(U){showTab('games');setTimeout(()=>load().then(checkPending),0)}else{G=[];X=[];T=[];D=[];C=[];S=[];$('#grid').innerHTML=''}
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
