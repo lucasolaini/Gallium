@@ -122,7 +122,9 @@ dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
 .dh{flex:none;display:flex;align-items:flex-start;gap:6px;padding:14px 14px 12px 18px}
 .dt{flex:1;min-width:0;overflow-wrap:anywhere}.dt h2{margin:0;font-size:22px;font-weight:800;line-height:1.2}.dt div{color:var(--mu);font-size:15px;margin-top:2px}
 #m .dh .sx,#sd .dh .sx{flex:none}
-.card.ser{box-shadow:4px 4px 0 #7a4a99,9px 9px 0 #bda4d2}
+.card.ser{padding:14px 18px;min-height:0;box-shadow:4px 4px 0 #7a4a99,9px 9px 0 #bda4d2;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:background .3s,color .3s,box-shadow .3s}
+.card.ser.open{background:var(--ac);color:var(--on);border-color:var(--ac);box-shadow:4px 4px 0 #7a4a99}.card.ser.open small{color:#e6d8f0}
+.card.ch{margin-left:12px}
 .fb.sl{gap:10px;align-content:start}.fb.sl .mu{color:var(--mu)}
 .srow{display:flex;align-items:center;gap:14px;border:1px solid var(--bd);border-radius:var(--r);padding:8px;cursor:pointer;background:var(--card)}
 .srow img,.sth{width:56px;height:56px;max-height:none;flex:none;border-radius:var(--r);object-fit:cover;background:var(--bd);display:grid;place-items:center;font-weight:700;font-size:22px;color:var(--mu)}
@@ -286,12 +288,14 @@ function render(){
   const TI2={Collaborativo:[[8,0,1],[22,0,1]].map(([x,y,k])=>[x,0,k]),Competitivo:[[8,1,1],[22,0,1]],Squadre:[[2.5,1,.5],[9.5,1,.5],[19.5,0,.5],[26.5,0,.5]],'Tutti contro uno':[[2.5,0,.5],[9.5,0,.5],[16.5,0,.5],[26.5,1,.5]]};
   const badge=g=>{const f=TI2[g.type];if(!f)return'';return `<span class="tb" title="${e(g.type)}"><svg viewBox="-1.5 -1 32 22" width="28" height="19" stroke="#32004B" stroke-linejoin="round">${f.map(([x,on,k])=>FG(x,k<1?5:0,k,on)).join('')}</svg></span>`};
   const th=g=>`<div class="tw">${g.image_name?`<img class="th" loading="lazy" src="${img(g.image_name)}" alt="">`:`<div class="th">${e((g.title||'?')[0].toUpperCase())}</div>`}${badge(g)}</div>`;
-  const sGm=id=>G.filter(g=>g.series_id===id);
   let LL=L;
   if(!q){const seen=new Set();LL=[];for(const it of L){const sr=it.kind==='g'&&it.series_id?S.find(x=>x.id===it.series_id):null;
-    if(sr){if(seen.has(sr.id))continue;seen.add(sr.id);const gs=sGm(sr.id);LL.push({kind:'s',id:sr.id,title:sr.name,subtitle:gs.length+(gs.length===1?' gioco':' giochi'),image_name:sr.image_name||gs.find(g=>g.image_name)?.image_name});continue}
+    if(sr){if(seen.has(sr.id))continue;seen.add(sr.id);const gs=L.filter(x=>x.kind==='g'&&x.series_id===sr.id);
+      LL.push({kind:'s',id:sr.id,title:sr.name,subtitle:gs.length+(gs.length===1?' gioco':' giochi'),_s:sr});
+      if(OPEN.has(sr.id))for(const c of gs)LL.push(Object.assign(Object.create(c),{_ch:sr.name}));continue}
     LL.push(it)}}
-  $('#grid').innerHTML=LL.map(g=>`<div class="card${g.kind==='s'?' ser':''}" data-k="${g.kind}${g.id}">${th(g)}<div class="tx"><b>${e(g.title)}</b>${g.subtitle?`<small>${e(g.subtitle)}</small>`:''}</div>${g.kind==='g'?`<div class="act"><button class="st${g.is_favorite?' on':''}" data-fav="${g.id}" aria-label="Preferito">${IC.star}</button><button class="pl" data-play="${g.id}" aria-label="Segna come giocato">${IC.chk}<i>${g._pc||''}</i></button></div>`:''}</div>`).join('');
+  const sw=g=>g._ch&&g.subtitle&&g.title.trim().toLowerCase()===g._ch.trim().toLowerCase();
+  $('#grid').innerHTML=LL.map(g=>g.kind==='s'?`<div class="card ser${OPEN.has(g.id)?' open':''}" data-k="s${g.id}"><div class="tx"><b>${e(g.title)}</b><small>${e(g.subtitle)}</small></div></div>`:`<div class="card${g._ch?' ch':''}" data-k="${g.kind}${g.id}">${th(g)}<div class="tx"><b>${e(sw(g)?g.subtitle:g.title)}</b>${!sw(g)&&g.subtitle?`<small>${e(g.subtitle)}</small>`:''}</div>${g.kind==='g'?`<div class="act"><button class="st${g.is_favorite?' on':''}" data-fav="${g.id}" aria-label="Preferito">${IC.star}</button><button class="pl" data-play="${g.id}" aria-label="Segna come giocato">${IC.chk}<i>${g._pc||''}</i></button></div>`:''}</div>`).join('');
   LN=L.length;wheelSet(W);setCount();
 }
 let CUR=null;
@@ -304,19 +308,24 @@ function showDetail(g){
     ${g._x.length?'<h3>Espansioni</h3>'+g._x.map(x=>`<div class="xl" data-x="${x.id}"><span>${e(x.name)}</span><span>${x.additional_players?`+${x.additional_players} giocatori`:''}</span></div>`).join(''):''}`;
   $('#mb').scrollTop=0;$('#m').showModal();
 }
+let SLP=false,SLT=0;
+$('#grid').addEventListener('pointerdown',ev=>{SLP=false;const c=ev.target.closest('.card.ser');if(!c)return;const x0=ev.clientX,y0=ev.clientY;clearTimeout(SLT);
+  SLT=setTimeout(()=>{SLP=true;const sr=S.find(q=>q.id==c.dataset.k.slice(1));if(sr)openSForm(sr)},650);
+  const stop=m=>{if(m.type==='pointermove'&&Math.hypot(m.clientX-x0,m.clientY-y0)<8)return;clearTimeout(SLT);removeEventListener('pointermove',stop);removeEventListener('pointerup',stop);removeEventListener('pointercancel',stop)};
+  addEventListener('pointermove',stop);addEventListener('pointerup',stop);addEventListener('pointercancel',stop)});
 $('#grid').onclick=ev=>{
   const fv=ev.target.closest('[data-fav]');if(fv){toggleFav(fv.dataset.fav);return}
   const pv=ev.target.closest('[data-play]');if(pv){addPlay(pv.dataset.play);return}
   const c=ev.target.closest('.card');if(!c)return;
-  if(c.dataset.k[0]==='s'){openSeries(+c.dataset.k.slice(1));return}
+  if(c.dataset.k[0]==='s'){if(SLP){SLP=false;return}const id=+c.dataset.k.slice(1);OPEN.has(id)?OPEN.delete(id):OPEN.add(id);render();return}
   const it=I.find(x=>x.kind===c.dataset.k[0]&&x.id==c.dataset.k.slice(1));
-  FROMS=null;if(it)showDetail(it.kind==='g'?it:it.base);
+  if(it)showDetail(it.kind==='g'?it:it.base);
 };
 $('#x').onclick=()=>$('#m').close();
-$('#ax').onclick=()=>{if(CUR){NOBACK=true;$('#m').close();openXForm(null,CUR)}};
+$('#ax').onclick=()=>{if(CUR){$('#m').close();openXForm(null,CUR)}};
 $('#mb').onclick=ev=>{const pm=ev.target.closest('[data-pm]');if(pm&&CUR){+pm.dataset.pm>0?addPlay(CUR.id):delPlay(CUR.id);return}
-  const d=ev.target.closest('[data-x]');if(d&&CUR){const x=CUR._x.find(q=>q.id==d.dataset.x);if(x){NOBACK=true;$('#m').close();openXForm(x,CUR)}}};
-$('#ed').onclick=()=>{if(CUR){NOBACK=true;$('#m').close();openForm(G.find(x=>x.id==CUR.id))}};
+  const d=ev.target.closest('[data-x]');if(d&&CUR){const x=CUR._x.find(q=>q.id==d.dataset.x);if(x){$('#m').close();openXForm(x,CUR)}}};
+$('#ed').onclick=()=>{if(CUR){$('#m').close();openForm(G.find(x=>x.id==CUR.id))}};
 $('#m').onclick=ev=>{if(ev.target.id==='m')$('#m').close()};
 $('#q').oninput=ev=>{F.q=ev.target.value;$('#qx').hidden=!F.q;render()};
 $('#qx').onclick=()=>{$('#q').value='';F.q='';$('#qx').hidden=true;render();$('#q').focus()};
@@ -331,48 +340,17 @@ $('#tabs').innerHTML='<i id="tind" class="nt"></i>'+TABS.map(x=>`<button data-t=
 const moveInd=()=>{const b=document.querySelector('#tabs button.on'),i=$('#tind');if(!b||!b.offsetWidth)return;const br=b.getBoundingClientRect(),tr=$('#tabs').getBoundingClientRect();i.style.width=(br.width-14)+'px';i.style.transform=`translateX(${br.left-tr.left-4+7+$('#tabs').scrollLeft}px)`;if(i.classList.contains('nt'))requestAnimationFrame(()=>requestAnimationFrame(()=>i.classList.remove('nt')))};
 for(const x of TABS)if(!document.querySelector(`[data-v="${x.id}"]`)){const v=document.createElement('section');v.className='view black';v.dataset.v=x.id;v.hidden=true;$('main').append(v)}
 /* ---------- COLLANE ---------- */
-const SDG=document.createElement('dialog');SDG.id='sd';document.body.append(SDG);
-let FROMS=null,NOBACK=false;
-$('#m').addEventListener('close',()=>{const nb=NOBACK;NOBACK=false;if(!nb&&FROMS!=null)openSeries(FROMS)});
-SDG.onclick=ev=>{if(ev.target===SDG)SDG.close()};
-const PLI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
-const PEI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
-const byT=(a,b)=>(a.title+' '+(a.subtitle||'')).localeCompare(b.title+' '+(b.subtitle||''),'it',{numeric:true});
-const sRow=(g,sn)=>{const sw=sn&&g.subtitle&&g.title.trim().toLowerCase()===sn.trim().toLowerCase();return `<div class="srow" data-g="${g.id}">${g.image_name?`<img src="${img(g.image_name)}" alt="" loading="lazy">`:`<div class="sth">${e((g.title||'?')[0].toUpperCase())}</div>`}<div class="tx"><b>${e(sw?g.subtitle:g.title)}</b>${!sw&&g.subtitle?`<small>${e(g.subtitle)}</small>`:''}</div></div>`};
-function openSeries(id){
-  const s=S.find(x=>x.id===id);if(!s)return;const gs=G.filter(g=>g.series_id===id).sort(byT);
-  SDG.innerHTML=`<div class="dh"><div class="dt"><h2>${e(s.name)}</h2><div>${gs.length} ${gs.length===1?'gioco':'giochi'}</div></div><button class="sx" id="sad" aria-label="Aggiungi gioco">${PLI}</button><button class="sx" id="sed" aria-label="Modifica collana">${PEI}</button><button class="sx" id="sxc" aria-label="Chiudi">${XQ}</button></div><div class="fb sl">${gs.length?gs.map(g=>sRow(g,s.name)).join(''):'<p class="mu" style="margin:0">Nessun gioco in questa collana.</p>'}</div>`;
-  $('#sxc').onclick=()=>SDG.close();
-  $('#sad').onclick=()=>sPicker(s);
-  $('#sed').onclick=()=>{SDG.close();openSForm(s)};
-  SDG.querySelector('.sl').onclick=ev=>{const r=ev.target.closest('[data-g]');if(!r)return;const it=I.find(x=>x.kind==='g'&&x.id==r.dataset.g);if(!it)return;FROMS=id;SDG.close();showDetail(it)};
-  if(!SDG.open)SDG.showModal();
-}
-function sPicker(s){
-  const free=G.filter(g=>!g.series_id).sort(byT);
-  SDG.innerHTML=`<div class="dh"><div class="dt"><h2>Aggiungi giochi</h2><div>a ${e(s.name)}</div></div><button class="sx" id="spx" aria-label="Indietro">${XQ}</button></div><div class="fb sl"><input id="spq" placeholder="Cerca un gioco…" autocomplete="off">${free.map(g=>sRow(g).replace('class="srow"','class="srow sel"')).join('')}</div><div class="sf col"><button class="pri" id="spa">Aggiungi</button></div>`;
-  $('#spx').onclick=()=>openSeries(s.id);
-  const rows=[...SDG.querySelectorAll('.srow')];
-  $('#spq').oninput=ev=>{const v=ev.target.value.trim().toLowerCase();rows.forEach(r=>r.style.display=r.textContent.toLowerCase().includes(v)?'':'none')};
-  SDG.querySelector('.sl').onclick=ev=>{const r=ev.target.closest('.srow');if(r){r.classList.toggle('on');const n=SDG.querySelectorAll('.srow.on').length;$('#spa').textContent=n?`Aggiungi ${n}`:'Aggiungi'}};
-  $('#spa').onclick=async()=>{const ids=[...SDG.querySelectorAll('.srow.on')].map(r=>+r.dataset.g);if(!ids.length)return openSeries(s.id);
-    const r=await sb.from('games').update({series_id:s.id}).in('id',ids);if(r.error)return toast('Errore: '+r.error.message);await load();openSeries(s.id)};
-}
+const OPEN=new Set();
 function openSForm(s){
-  PH=null;BACK=null;BACKS=s.id;const F2=$('#f');F2.onchange=F2.onclick=null;
+  PH=null;BACK=null;const F2=$('#f');F2.onchange=F2.onclick=null;
   F2.innerHTML=`<form id="sf2" class="fm">${fhead('Modifica collana',true)}<div class="fb">
-  ${fld('Copertina',covBox(s,s.image_name?'Cambia copertina':'Scegli copertina'))}
   ${fld('Nome',`<input name="name" required value="${e(s.name)}">`)}
   </div>${ffoot}</form>`;
-  bindCover();
   $('#fdl').onclick=async()=>{if(!confirm('Eliminare la collana? I giochi restano nella collezione.'))return;
     const r=await sb.from('series').delete().eq('id',s.id);if(r.error){$('#fm').textContent='Errore: '+r.error.message;return}
-    if(s.image_name?.includes('/'))sb.storage.from('covers').remove([s.image_name]);BACKS=null;$('#f').close();load()};
+    OPEN.delete(s.id);$('#f').close();load()};
   $('#sf2').onsubmit=async ev=>{ev.preventDefault();const f=new FormData(ev.target),fm=$('#fm'),btn=$('#fs');btn.disabled=true;fm.textContent='Salvataggio…';
-    try{const row={name:f.get('name').trim()};if(PH)row.image_name=await upCover();
-      ck(await sb.from('series').update(row).eq('id',s.id));
-      if(PH&&s.image_name?.includes('/'))sb.storage.from('covers').remove([s.image_name]);
-      BACKS=null;$('#f').close();await load();openSeries(s.id)}
+    try{ck(await sb.from('series').update({name:f.get('name').trim()}).eq('id',s.id));$('#f').close();await load()}
     catch(err){fm.textContent='Errore: '+(err.message||err);btn.disabled=false}};
   F2.showModal();
 }
@@ -522,7 +500,7 @@ function wheelShow(){layout();wheelFit();setCount();wLabel();wDraw()}
     else{WST='idle';if(moved>0.15)wSettle();else{WWIN=null;wLabel()}wKick()}};
   wc.addEventListener('pointerup',up);wc.addEventListener('pointercancel',up);
 })();
-$('#wo').onclick=()=>{const it=WL[WWIN];FROMS=null;if(it)showDetail(it.kind==='g'?it:it.base)};
+$('#wo').onclick=()=>{const it=WL[WWIN];if(it)showDetail(it.kind==='g'?it:it.base)};
 $('#wfv').onclick=()=>{WFAV=!WFAV;$('#wfv').classList.toggle('on',WFAV);render()};
 $('#wf').onclick=()=>$('#fb').click();
 addEventListener('resize',()=>{if(!WV.hidden){wheelShow()}});
@@ -649,8 +627,8 @@ function bindCover(){
   $('#ph').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{PH=await shrink(f);$('#pv').src=URL.createObjectURL(PH);$('#pv').classList.add('on')}catch(err){$('#fm').textContent='Errore: '+err}};
   $('#fcn').onclick=()=>$('#f').close();
 }
-let BACK=null,BACKS=null;
-$('#f').addEventListener('close',()=>{const sid=BACKS;BACKS=null;if(sid!=null){openSeries(sid);return}const id=BACK;BACK=null;if(id==null)return;const it=I.find(x=>x.kind==='g'&&x.id==id);if(it)showDetail(it)});
+let BACK=null;
+$('#f').addEventListener('close',()=>{const id=BACK;BACK=null;if(id==null)return;const it=I.find(x=>x.kind==='g'&&x.id==id);if(it)showDetail(it)});
 async function reopen(id){await load();const it=I.find(x=>x.kind==='g'&&x.id==id);if(it)showDetail(it)}
 function openForm(g){
   g=g||{};PH=null;BACK=g.id??null;
@@ -728,7 +706,7 @@ async function del(id){
   const r=await sb.from('games').delete().eq('id',id);
   if(r.error){alert('Errore: '+r.error.message);return}
   if(g.image_name?.includes('/'))sb.storage.from('covers').remove([g.image_name]);
-  BACK=null;NOBACK=true;FROMS=null;$('#f').close();$('#m').close();load();
+  BACK=null;$('#f').close();$('#m').close();load();
 }
 $('#fab').onclick=()=>openForm();
 $('#gl').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
