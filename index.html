@@ -60,7 +60,7 @@ html:has(dialog[open]),body:has(dialog[open]),html.fv,html.fv body{overflow:hidd
 #grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:16px 21px 0 26px}
 .card{position:relative;display:flex;align-items:center;gap:14px;min-width:0;min-height:96px;box-sizing:border-box;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:10px 8px 10px 108px;cursor:pointer;box-shadow:4px 4px 0 #7a4a99}
 .tw{position:absolute;left:-6px;top:-8px;width:100px;height:100px}.th{width:100px;height:100px;box-shadow:0 5px 12px rgba(50,0,75,.28);flex:none;border-radius:16px;object-fit:cover;background:var(--bd);display:grid;place-items:center;font-weight:700;font-size:30px;color:var(--mu)}
-.tb{position:absolute;right:-8px;bottom:-6px;display:flex;background:var(--card);border:1.5px solid var(--plum);border-radius:9px;padding:3px 5px;pointer-events:none}.tb svg{display:block}
+.tb{position:absolute;right:-6px;bottom:-5px;display:flex;background:var(--card);border:1.25px solid var(--plum);border-radius:7px;padding:2px 4px;pointer-events:none}.tb svg{display:block}
 .card .tx{flex:1;min-width:0}
 .card b{display:block;font-size:19px;line-height:1.25;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card small{display:block;font-size:16px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -275,8 +275,8 @@ function render(){
   const fo=!!(F.pmin!==''||F.pmax!==''||F.dmin!==''||F.dmax!==''||F.os.size||F.pl.size||F.d.size||F.ty.size||F.c.size);
   $('#fb').classList.toggle('on',fo||!!(F.box.size&&!(F.box.size===1&&F.box.has('g'))));$('#wf').classList.toggle('on',fo);$('#sb').classList.toggle('on',F.sk!=='name'||F.sd!==1);
   const FG=(x,y,k,on)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="${on?'#32004B':'#f6ebd9'}" stroke-width="${((k<1?1.25:1.7)/k).toFixed(2)}"><circle cx="0" cy="4.6" r="3.9"/><path d="M-5.8 19.2C-5.8 12.8-3 10.2 0 10.2S5.8 12.8 5.8 19.2z"/></g>`;
-  const TI2={Collaborativo:[[8,1,0],[22,1,0]],Competitivo:[[8,1,1],[22,1,0]],Squadre:[[3.5,.5,1],[10.5,.5,1],[17.5,.5,0],[24.5,.5,0]],'Tutti contro uno':[[3.5,.5,0],[10.5,.5,0],[17.5,.5,0],[26,.5,1]]};
-  const badge=g=>{const f=TI2[g.type];if(!f)return'';return `<span class="tb" title="${e(g.type)}"><svg viewBox="-1 -1 32 22" width="38" height="26" stroke="#32004B" stroke-linejoin="round">${f.map(([x,k,on])=>FG(x,k<1?5:0,k,on)).join('')}</svg></span>`};
+  const TI2={Collaborativo:[[3.5,0],[10.5,0],[17.5,0],[24.5,0]],Competitivo:[[3.5,1],[10.5,0],[17.5,1],[24.5,0]],Squadre:[[2.5,1],[9.5,1],[19.5,0],[26.5,0]],'Tutti contro uno':[[2.5,0],[9.5,0],[16.5,0],[26.5,1]]};
+  const badge=g=>{const f=TI2[g.type];if(!f)return'';return `<span class="tb" title="${e(g.type)}"><svg viewBox="-1.5 -1 32 22" width="28" height="19" stroke="#32004B" stroke-linejoin="round">${f.map(([x,on])=>FG(x,5,.5,on)).join('')}</svg></span>`};
   const th=g=>`<div class="tw">${g.image_name?`<img class="th" loading="lazy" src="${img(g.image_name)}" alt="">`:`<div class="th">${e((g.title||'?')[0].toUpperCase())}</div>`}${badge(g)}</div>`;
   $('#grid').innerHTML=L.map(g=>`<div class="card" data-k="${g.kind}${g.id}">${th(g)}<div class="tx"><b>${e(g.title)}</b>${g.subtitle?`<small>${e(g.subtitle)}</small>`:''}</div>${g.kind==='g'?`<div class="act"><button class="st${g.is_favorite?' on':''}" data-fav="${g.id}" aria-label="Preferito">${IC.star}</button><button class="pl" data-play="${g.id}" aria-label="Segna come giocato">${IC.chk}<i>${g._pc||''}</i></button></div>`:''}</div>`).join('');
   LN=L.length;wheelSet(W);setCount();
