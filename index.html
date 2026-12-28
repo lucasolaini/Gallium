@@ -125,7 +125,7 @@ dialog[open].nobk::backdrop{animation:none;background:transparent}
 dialog img{width:100%;max-height:46vh;object-fit:cover;display:block}
 dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
 .tag{display:inline-block;border:1px solid var(--bd);border-radius:var(--r);padding:2px 9px;margin:6px 6px 0 0;font-size:13px;color:var(--mu)}
-#m[open],#f[open],#sd[open]{display:flex;flex-direction:column;height:min(80vh,720px);height:min(80dvh,720px);max-height:none;overflow:hidden;margin-top:max(env(safe-area-inset-top),calc((100dvh - min(80dvh,720px))/2));margin-bottom:auto;transition:height .28s ease}
+#m[open],#f[open],#sd[open]{display:flex;flex-direction:column;height:min(80vh,720px);height:min(80dvh,720px);max-height:none;overflow:hidden;margin-top:max(env(safe-area-inset-top),calc((100dvh - min(80dvh,720px))/2));margin-bottom:auto}.fb.kbpad{padding-bottom:60dvh}
 .dh{flex:none;display:flex;align-items:flex-start;gap:6px;padding:14px 14px 12px 18px}
 .dt{flex:1;min-width:0;overflow-wrap:anywhere}.dt h2{margin:0;font-size:22px;font-weight:800;line-height:1.2}.dt div{color:var(--mu);font-size:15px;margin-top:2px}
 #m .dh .sx,#sd .dh .sx{flex:none}
@@ -180,7 +180,7 @@ body.out #top,body.out #stb,body.out #sr,body.out #tabs,body.out main,body.out #
 #login button:active{background:var(--plum);color:#fff}
 body.out #login{display:flex}
 .pri{background:var(--ac);border-color:var(--ac);color:var(--on)}
-#fab{position:fixed;transition:transform .28s ease;right:14px;top:calc(100svh - var(--tbb) - var(--tb) - 98px);width:88px;height:88px;border-radius:var(--r);padding:0;display:grid;place-items:center;box-shadow:0 6px 18px rgba(50,0,75,.35);z-index:6}
+#fab{position:fixed;transition:transform .28s ease;right:14px;top:calc(100svh - var(--tbb) - var(--tb) - 68px);width:58px;height:58px;border-radius:var(--r);padding:0;display:grid;place-items:center;box-shadow:0 6px 18px rgba(50,0,75,.35);z-index:6}
 
 .fm{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;padding:0;gap:0}
 .fb{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 18px 20px;display:grid;gap:20px;align-content:start}
@@ -214,7 +214,7 @@ label.chk{display:flex;align-items:center;gap:8px}label.chk input{width:auto}
 <nav id="tabs"></nav>
 <div id="toasts"></div>
 <div id="login"><div class="lbar">I miei giochi</div><div class="lc"><div class="lcard"><h3>Accesso</h3><p>Accedi con il tuo account Google per consultare e gestire la collezione.</p><button id="gl">Accedi con Google</button></div></div></div>
-<button id="fab" class="pri" title="Nuovo gioco"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+<button id="fab" class="pri" title="Nuovo gioco"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 <dialog id="sd"></dialog>
 <dialog id="m"><div class="dh"><div class="dt" id="mt"></div><button class="sx" id="ax" aria-label="Aggiungi espansione"><svg viewBox="0 0 1024 1024" width="22" height="22" fill="currentColor"><path d="M881.088 634.144a31.968 31.968 0 0 0-30.816-1.824 80 80 0 1 1 0-144.64A32 32 0 0 0 896 458.752V288a64 64 0 0 0-64-64h-144.896a144.48 144.48 0 0 0-44.576-120.96A144 144 0 0 0 400.96 224h-144.96a64 64 0 0 0-64 64v128.864a144.48 144.48 0 0 0-151.68 94.496 144.32 144.32 0 0 0 125.184 192.48c8.864 0.64 17.728 0.448 26.528-0.576V832a64 64 0 0 0 64 64h576a64 64 0 0 0 64-64v-170.752a31.968 31.968 0 0 0-14.912-27.104zM832 832H256v-170.752a32 32 0 0 0-45.728-28.928 80 80 0 1 1 0-144.64A32 32 0 0 0 256 458.752V288h186.752a32 32 0 0 0 28.928-45.728 80 80 0 1 1 144.64 0A32 32 0 0 0 645.248 288H832v128.928a144 144 0 1 0 0 286.208V832z"/></svg></button><button class="sx" id="ed" aria-label="Modifica"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><button class="sx" id="x" aria-label="Chiudi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="mi"></div><div id="mb" tabindex="-1" autofocus></div></dialog>
 <dialog id="f"></dialog>
@@ -649,7 +649,7 @@ addEventListener('scroll',()=>{
 /* lista corta (poco o niente da scorrere): le barre restano fisse e in fondo c'e spazio per non coprire l'ultima carta */
 function fitBars(){const g=$('#grid');if(!g.offsetParent)return;
   const short=g.getBoundingClientRect().bottom+scrollY+16-innerHeight<240;
-  document.body.classList.toggle('short',short);g.style.marginBottom=short?'calc(var(--tb) + var(--tbb) + 96px)':'';
+  document.body.classList.toggle('short',short);g.style.marginBottom=short?'calc(var(--tb) + var(--tbb) + 68px)':'';
   if(short)document.body.classList.remove('hide')}
 new ResizeObserver(fitBars).observe($('#grid'));
 window.addEventListener('resize',()=>{fitBars();layout();$('#tind').classList.add('nt');moveInd()});
@@ -803,19 +803,16 @@ async function del(id){
   BACK=null;$('#f').close();$('#m').close();load();
 }
 $('#fab').onclick=()=>openForm();
-/* tastiera: la finestra resta ancorata in alto e si accorcia solo dal basso, con transizione */
-function kbFit(){const vv=visualViewport,kb=innerHeight-vv.height>120;
-  for(const d of document.querySelectorAll('#m[open],#f[open],#sd[open]')){
-    if(!kb){d.style.height='';continue}
-    d.style.height=Math.max(240,vv.offsetTop+vv.height-d.offsetTop-8)+'px';
-    const a=document.activeElement,fb=a&&d.contains(a)&&a.closest('.fb');
-    if(fb)setTimeout(()=>{const r=a.getBoundingClientRect(),f=fb.getBoundingClientRect();
-      if(r.bottom>f.bottom-12)fb.scrollBy({top:r.bottom-f.bottom+12,behavior:'smooth'});else if(r.top<f.top+12)fb.scrollBy({top:r.top-f.top-12,behavior:'smooth'})},300)}}
-if(window.visualViewport)visualViewport.addEventListener('resize',kbFit);
-/* iOS sposta tutta la finestra per mostrare il campo: al focus lo si fa risultare in cima per un istante, cosi non si muove nulla */
-if(/iP(hone|ad|od)/.test(navigator.userAgent))document.addEventListener('focus',ev=>{const a=ev.target;
-  if(!a.matches||!a.matches('dialog input:not([type=file]),dialog textarea'))return;
-  a.style.transform='translateY(-2000px)';setTimeout(()=>a.style.transform='',60)},true);
+/* tastiera: la finestra non si muove. Prima di dare il focus si porta il campo in alto DENTRO il form, cosi iOS non ha motivo di spostare nulla */
+let TP=null;
+document.addEventListener('touchstart',ev=>{const t=ev.touches[0];TP=[t.clientX,t.clientY]},{passive:true});
+document.addEventListener('touchend',ev=>{const a=ev.target;
+  if(!a.matches||!a.matches('dialog input:not([type=file]),dialog textarea')||a===document.activeElement)return;
+  const t=ev.changedTouches[0];if(!TP||Math.hypot(t.clientX-TP[0],t.clientY-TP[1])>10)return;
+  ev.preventDefault();const fb=a.closest('.fb');
+  if(fb){const r=a.getBoundingClientRect(),d=r.top-fb.getBoundingClientRect().top-36;
+    if(r.bottom>innerHeight*.4&&d>0){fb.classList.add('kbpad');fb.scrollTop+=d}}
+  a.focus({preventScroll:true});try{a.setSelectionRange(a.value.length,a.value.length)}catch(_){}},{passive:false});
 $('#gl').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
 
 let LT=0;
