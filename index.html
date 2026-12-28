@@ -692,7 +692,8 @@ function burst(el,kind,o={}){
 }
 /* ogni tocco risponde: un piccolo rimbalzo e, dove ha senso, qualche scintilla */
 document.addEventListener('click',ev=>{
-  const el=ev.target.closest('button,.cbtn,.card,.srow,.xl[data-x]');if(!el||el.disabled)return;
+  const el=ev.target.closest('button,.cbtn,.card,.srow,.xl[data-x]');if(!el||el.disabled||el.matches('.card.ser'))return;
+  if(el.matches('[data-pm="-1"]')&&CUR&&!(CUR._pc>0)){shake(el);return}
   const w=el.offsetWidth>150,m=el.classList.contains('card')?[1,.965,1.015,1]:w?[1,.95,1.025,1]:[1,.82,1.16,1];
   el.animate(m.map(v=>({scale:String(v)})),{duration:380,easing:'ease-out'});
   if(el.matches('.card,.srow,.xl,.cbtn,.rd,.dg,[data-fav],[data-play],[data-pm="1"],#x,#fcn,#sdx,#qc,[data-close],#frs'))return;
