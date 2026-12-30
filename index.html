@@ -51,15 +51,15 @@ main{padding-bottom:16px;overflow-x:clip}
 .ww,#wr{position:relative;z-index:1}.wt{z-index:3}
 .fest{position:absolute;left:0;top:calc(var(--hh) - 3px);width:100%;height:30px}
 .fest circle{animation:blink 1.2s steps(1) infinite}.fest circle:nth-of-type(3n+2){animation-delay:-.4s}.fest circle:nth-of-type(3n){animation-delay:-.8s}
-.sign{position:absolute;z-index:2;left:50%;transform:translateX(-50%);width:min(290px,calc(100% - 64px));height:100px;box-sizing:border-box;display:grid;place-items:center;align-content:center;background:#32004B;border:3px solid #F28C28;border-radius:18px;box-shadow:0 0 0 4px #32004B,0 8px 22px rgba(50,0,75,.35),0 0 26px rgba(242,140,40,.65)}
+.sign{position:absolute;z-index:2;left:50%;transform:translateX(-50%);width:min(320px,calc(100% - 40px));height:84px;box-sizing:border-box;display:grid;place-items:center;align-content:center;background:#32004B;border:3px solid #F28C28;border-radius:18px;box-shadow:0 0 0 4px #32004B,0 8px 22px rgba(50,0,75,.35),0 0 26px rgba(242,140,40,.65)}
 .sign b{color:#FFF6E3;font-size:33px;font-weight:800;letter-spacing:.06em;white-space:nowrap;text-shadow:0 0 6px #ffd9a0,0 0 14px #F28C28,0 0 28px #F28C28;animation:neon 3.4s linear infinite}
 .sign i{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:#FFF1C9;box-shadow:0 0 6px 2px #ffb347;animation:blink 1s steps(1) infinite}
 .sign i:nth-of-type(even){animation-delay:-.5s}
 #wv .sign b.two{white-space:normal;text-align:center;line-height:1.15;letter-spacing:.02em;max-width:calc(100% - 28px);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#wv .sign small{color:#F6D9AE;font-size:13px;font-weight:600;line-height:1.2;max-width:min(258px,calc(100vw - 104px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wv .sign small{color:#F6D9AE;font-size:13px;font-weight:600;line-height:1.2;max-width:min(288px,calc(100vw - 80px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #wv .sign.sub b{font-size:29px;line-height:1.2}#wv.compact .sign.sub b{font-size:22px}#wv .sign small{font-size:14px}#wv.compact .sign small{font-size:12px}
 #wv .sign.go{cursor:pointer}
-#wv.compact .sign{height:76px;border-radius:15px}
+#wv.compact .sign{height:66px;border-radius:15px}
 #wv.compact .sign b{font-size:26px}
 .rays{position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(rgba(242,140,40,.42) 0 9deg,rgba(255,246,227,.5) 9deg 18deg);-webkit-mask-image:radial-gradient(circle,#000 38%,transparent 70%);mask-image:radial-gradient(circle,#000 38%,transparent 70%);animation:turn 36s linear infinite;z-index:-1}
 .bulbs{position:absolute;inset:0;pointer-events:none}
@@ -566,7 +566,7 @@ const wc=$('#wc'),wx=wc.getContext('2d');
 })();
 const wcol=i=>{if(i===WL.length-1&&WL.length>1&&i%4===0)return [WX,1];return WP[i%4]};
 const wCompact=()=>innerHeight<740;
-const wTop=()=>$('#hd').offsetHeight+(wCompact()?164:194);
+const wTop=()=>$('#hd').offsetHeight+(wCompact()?154:178);
 function wheelSize(){return Math.max(220,Math.min(innerWidth-24,430,innerHeight-wTop()-78-112))}
 function wheelFit(){const s=wheelSize(),d=Math.min(devicePixelRatio||1,3);WSZ=s;wc.style.width=wc.style.height=s+'px';wc.width=wc.height=Math.round(s*d);wx.setTransform(d,0,0,d,0,0);
   const c=s/2,R=c-24;[...$('#bulbs').children].forEach((b,i)=>{const a=-Math.PI/2+(i+.5)*Math.PI/12;b.style.left=(c+Math.cos(a)*(R+7))+'px';b.style.top=(c+2+Math.sin(a)*(R+7))+'px'});
@@ -602,7 +602,7 @@ function wDraw(){
 function wSign(t,sub){const g=$('#sign'),b=g.querySelector('b'),m=g.querySelector('small'),w=g.clientWidth-32,key=t+'|'+sub+'|'+w+'|'+g.clientHeight;if(!w||b.dataset.k===key)return;b.dataset.k=key;
   b.textContent=t;m.textContent=sub;m.hidden=!sub;g.classList.toggle('sub',!!sub);b.classList.remove('two','one');b.style.fontSize='';let f=parseFloat(getComputedStyle(b).fontSize);const min=sub?19:20;
   while(f>min&&b.offsetWidth>w)b.style.fontSize=--f+'px';
-  if(b.offsetWidth>w){b.classList.add('two');b.style.fontSize=wCompact()?'16px':'20px'}}
+  if(b.offsetWidth>w){b.classList.add('two');b.style.fontSize=wCompact()?'15px':'18px'}}
 function wLabel(){
   const n=WL.length,l=$('#wl'),s=$('#ws');
   WV.classList.toggle('win',WST==='idle'&&WWIN!=null&&!!WL[WWIN]);
