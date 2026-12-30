@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>I miei giochi</title>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png?v=3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Giochi">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -27,6 +27,7 @@ select{flex:1;min-width:0}
 .meta{color:var(--mu);font-size:13px;padding:8px 14px}.meta:empty{display:none}
 #top{position:fixed;top:0;left:0;right:0;z-index:20}
 #hd{background:var(--plum);color:var(--on);padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+#hd.bare{padding:env(safe-area-inset-top) 0 0}#hd.bare>*{display:none}
 #hd h1{margin:0;white-space:nowrap;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 #stb{position:fixed;left:14px;right:14px;z-index:15;height:48px;display:flex;padding:4px;gap:4px;background:var(--card);border-radius:var(--r);box-shadow:0 6px 18px rgba(50,0,75,.2);transition:transform .28s ease,opacity .28s ease}
 #stb button{flex:1;border:0;background:none;border-radius:6px;padding:0;font-size:14px;font-weight:600;color:var(--mu)}
@@ -658,7 +659,7 @@ function showTab(id){
   if(CURT==='games'&&x.id!=='games')GY=scrollY;
   document.querySelectorAll('[data-v]').forEach(v=>v.hidden=v.dataset.v!==x.id);
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===x.id));moveInd();
-  document.body.classList.remove('hide','spin');$('#ht').textContent=x.t;LC=x.s?LN:null;setCount();$('#sr').hidden=$('#stb').hidden=!x.s;$('#fab').style.display=x.s?'':'none';
+  document.body.classList.remove('hide','spin');$('#ht').textContent=x.t;$('#hd').classList.toggle('bare',x.id==='wheel');LC=x.s?LN:null;setCount();$('#sr').hidden=$('#stb').hidden=!x.s;$('#fab').style.display=x.s?'':'none';
   layout();
   if(x.id==='wheel')wheelShow();
   if(x.id==='profile')profileShow();
