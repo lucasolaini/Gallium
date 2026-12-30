@@ -51,12 +51,12 @@ main{padding-bottom:16px;overflow-x:clip}
 .ww,#wr{position:relative;z-index:1}.wt{z-index:3}
 .fest{position:absolute;left:0;top:calc(var(--hh) - 3px);width:100%;height:30px}
 .fest circle{animation:blink 1.2s steps(1) infinite}.fest circle:nth-of-type(3n+2){animation-delay:-.4s}.fest circle:nth-of-type(3n){animation-delay:-.8s}
-.sign{position:absolute;z-index:2;left:50%;transform:translateX(-50%);width:min(320px,calc(100% - 40px));height:100px;box-sizing:border-box;display:grid;place-items:center;align-content:center;background:#32004B;border:3px solid #F28C28;border-radius:18px;box-shadow:0 0 0 4px #32004B,0 8px 22px rgba(50,0,75,.35),0 0 26px rgba(242,140,40,.65)}
+.sign{position:absolute;z-index:2;left:50%;transform:translateX(-50%);width:min(290px,calc(100% - 64px));height:100px;box-sizing:border-box;display:grid;place-items:center;align-content:center;background:#32004B;border:3px solid #F28C28;border-radius:18px;box-shadow:0 0 0 4px #32004B,0 8px 22px rgba(50,0,75,.35),0 0 26px rgba(242,140,40,.65)}
 .sign b{color:#FFF6E3;font-size:33px;font-weight:800;letter-spacing:.06em;white-space:nowrap;text-shadow:0 0 6px #ffd9a0,0 0 14px #F28C28,0 0 28px #F28C28;animation:neon 3.4s linear infinite}
 .sign i{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:#FFF1C9;box-shadow:0 0 6px 2px #ffb347;animation:blink 1s steps(1) infinite}
 .sign i:nth-of-type(even){animation-delay:-.5s}
 #wv .sign b.two{white-space:normal;text-align:center;line-height:1.15;letter-spacing:.02em;max-width:calc(100% - 28px);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#wv .sign small{color:#F6D9AE;font-size:13px;font-weight:600;line-height:1.2;max-width:min(288px,calc(100vw - 80px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wv .sign small{color:#F6D9AE;font-size:13px;font-weight:600;line-height:1.2;max-width:min(258px,calc(100vw - 104px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #wv .sign.sub b{font-size:29px;line-height:1.2}#wv.compact .sign.sub b{font-size:22px}#wv .sign small{font-size:14px}#wv.compact .sign small{font-size:12px}
 #wv .sign.go{cursor:pointer}
 #wv.compact .sign{height:76px;border-radius:15px}
@@ -663,7 +663,7 @@ function confetti(){
     requestAnimationFrame(f)})(t0);
 }
 
-const layout=()=>{const h=$('#hd').offsetHeight;document.documentElement.style.setProperty('--hh',h+'px');const g=$('#sr').hidden,st=g?0:58,sr=g?0:48;$('#stb').style.top=(h+12)+'px';$('#sr').style.top=(h+12+st)+'px';$('#toasts').style.top=(h+12+st+sr+10)+'px';$('main').style.paddingTop=(h+12+st+sr+(g?0:16))+'px';const down=Math.max(0,(innerHeight-wTop()-wheelSize()-144)*.9);$('#wv').classList.toggle('compact',wCompact());$('#wv').style.paddingTop=(wTop()+down)+'px';$('#wt').style.top=(h+12)+'px';$('#sign').style.top=(h+(wCompact()?70:74)+down)+'px'};
+const layout=()=>{const h=$('#hd').offsetHeight;document.documentElement.style.setProperty('--hh',h+'px');const g=$('#sr').hidden,st=g?0:58,sr=g?0:48;$('#stb').style.top=(h+12)+'px';$('#sr').style.top=(h+12+st)+'px';$('#toasts').style.top=(h+12+st+sr+10)+'px';$('main').style.paddingTop=(h+12+st+sr+(g?0:16))+'px';const down=Math.max(0,(innerHeight-wTop()-wheelSize()-144)*.65);$('#wv').classList.toggle('compact',wCompact());$('#wv').style.paddingTop=(wTop()+down)+'px';$('#wt').style.top=(h+12)+'px';$('#sign').style.top=(h+(wCompact()?70:74)+down)+'px'};
 let CURT='games',GY=0;
 function showTab(id){
   const x=TABS.find(t=>t.id===id)||TABS[0];
