@@ -8,14 +8,13 @@
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Giochi">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#32004B">
 <style>
 @font-face{font-family:"Open Sans";src:url(OpenSans.woff2) format("woff2");font-weight:300 800;font-display:swap}
 :root{--tbb:6px;--oat:#ECD2AB;--plum:#32004B;--bg:var(--oat);--card:#f6ebd9;--tx:var(--plum);--mu:#734a6d;--ac:var(--plum);--bd:#dcc3a5;--tb:72px;--on:#fff;--r:8px;color-scheme:light}
 *{box-sizing:border-box}html,body{margin:0}
 @media (display-mode:standalone){:root{--tbb:calc(max(env(safe-area-inset-bottom) - 14px,0px) + 6px)}}
-body{background:var(--bg);color:var(--tx);font:15px/1.4 "Open Sans",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body{background:var(--bg);color:var(--tx);font:15px/1.4 "Open Sans",system-ui,sans-serif;padding:0 0 env(safe-area-inset-bottom)}
 [hidden]{display:none!important}
 button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
@@ -27,7 +26,7 @@ select{flex:1;min-width:0}
 .meta{color:var(--mu);font-size:13px;padding:8px 14px}.meta:empty{display:none}
 #top{position:fixed;top:0;left:0;right:0;z-index:20}
 #hd{background:var(--plum);color:var(--on);padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
-#hd.bare{padding:env(safe-area-inset-top) 0 0}#hd.bare>*{display:none}
+#hd.bare{padding:calc(12px + env(safe-area-inset-top)) 0 0}#hd.bare>*{display:none}
 #hd h1{margin:0;white-space:nowrap;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 #stb{position:fixed;left:14px;right:14px;z-index:15;height:48px;display:flex;padding:4px;gap:4px;background:var(--card);border-radius:var(--r);box-shadow:0 6px 18px rgba(50,0,75,.2);transition:transform .28s ease,opacity .28s ease}
 #stb button{flex:1;border:0;background:none;border-radius:6px;padding:0;font-size:14px;font-weight:600;color:var(--mu)}
