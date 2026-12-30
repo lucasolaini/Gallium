@@ -56,6 +56,7 @@ main{padding-bottom:16px;overflow-x:clip}
 .sign b{color:#FFF6E3;font-size:30px;font-weight:800;letter-spacing:.06em;white-space:nowrap;text-shadow:0 0 6px #ffd9a0,0 0 14px #F28C28,0 0 28px #F28C28;animation:neon 3.4s linear infinite}
 .sign i{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:#FFF1C9;box-shadow:0 0 6px 2px #ffb347;animation:blink 1s steps(1) infinite}
 .sign i:nth-of-type(even){animation-delay:-.5s}
+#wv .sign b.two{white-space:normal;text-align:center;line-height:1.15;letter-spacing:.02em;max-width:calc(100% - 28px);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #wv.compact .sign{height:52px;border-radius:15px}
 #wv.compact .sign b{font-size:23px}
 .rays{position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(rgba(242,140,40,.42) 0 9deg,rgba(255,246,227,.5) 9deg 18deg);-webkit-mask-image:radial-gradient(circle,#000 38%,transparent 70%);mask-image:radial-gradient(circle,#000 38%,transparent 70%);animation:turn 36s linear infinite;z-index:-1}
@@ -597,9 +598,16 @@ function wDraw(){
   x.save();x.translate(c,cy-R-3);x.rotate(-WTK*0.5);x.beginPath();x.moveTo(-13,-22);x.lineTo(13,-22);x.lineTo(0,18);x.closePath();
   x.fillStyle='#F28C28';x.fill();x.lineWidth=3;x.strokeStyle='#32004B';x.lineJoin='round';x.stroke();x.restore();
 }
+/* l'insegna mostra il gioco sotto la freccia / il vincitore; i nomi lunghi rimpiccioliscono, poi vanno a capo */
+function wSign(t){const g=$('#sign'),b=g.querySelector('b'),w=g.clientWidth-32,key=t+'|'+w+'|'+g.clientHeight;if(!w||b.dataset.k===key)return;b.dataset.k=key;
+  b.textContent=t;b.classList.remove('two');b.style.fontSize='';let f=parseFloat(getComputedStyle(b).fontSize);
+  while(f>18&&b.offsetWidth>w)b.style.fontSize=--f+'px';
+  if(b.offsetWidth>w){b.classList.add('two');b.style.fontSize=wCompact()?'15px':'19px'}}
 function wLabel(){
   const n=WL.length,l=$('#wl'),s=$('#ws'),b=$('#wo');
   WV.classList.toggle('win',WST==='idle'&&WWIN!=null&&!!WL[WWIN]);
+  const it0=n&&(WST!=='idle'?WL[wIndex()]:WWIN!=null?WL[WWIN]:null);
+  wSign(it0?it0.title:'CHE SI GIOCA?');l.hidden=!!it0;
   if(!n){l.textContent='Nessun gioco';s.textContent='Cambia i filtri per riempire la ruota';b.hidden=true;return}
   if(WST!=='idle'){const it=WL[wIndex()];l.textContent=it?it.title:'';s.textContent=it?.subtitle||'';b.hidden=true;return}
   if(WWIN!=null&&WL[WWIN]){const it=WL[WWIN];l.textContent=it.title;s.textContent=it.subtitle||'';b.hidden=false}
