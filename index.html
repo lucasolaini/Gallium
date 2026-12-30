@@ -57,10 +57,10 @@ main{padding-bottom:16px;overflow-x:clip}
 .sign i:nth-of-type(even){animation-delay:-.5s}
 #wv .sign b.two{white-space:normal;text-align:center;line-height:1.15;letter-spacing:.02em;max-width:calc(100% - 28px);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #wv .sign small{color:#F6D9AE;font-size:13px;font-weight:600;line-height:1.2;max-width:min(288px,calc(100vw - 80px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#wv .sign.sub b{font-size:29px;line-height:1.2}#wv.compact .sign.sub b{font-size:22px}#wv .sign small{font-size:14px}#wv.compact .sign small{font-size:12px}
+#wv .sign.sub b{font-size:29px;line-height:1.2}#wv .sign.sub b{font-size:22px}#wv .sign small{font-size:14px}#wv .sign small{font-size:12px}
 #wv .sign.go{cursor:pointer}
-#wv.compact .sign{height:66px;border-radius:15px}
-#wv.compact .sign b{font-size:26px}
+#wv .sign{height:66px;border-radius:15px}
+#wv .sign b{font-size:26px}
 .rays{position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(rgba(242,140,40,.42) 0 9deg,rgba(255,246,227,.5) 9deg 18deg);-webkit-mask-image:radial-gradient(circle,#000 38%,transparent 70%);mask-image:radial-gradient(circle,#000 38%,transparent 70%);animation:turn 36s linear infinite;z-index:-1}
 .bulbs{position:absolute;inset:0;pointer-events:none}
 .bulbs i{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#FFF1C9;box-shadow:0 0 7px 2px #ffb347;animation:blink 1s steps(1) infinite}
@@ -158,6 +158,8 @@ dialog[open].out::backdrop{animation:bkx .32s ease forwards}
 dialog[open].nobk::backdrop{animation:none;background:transparent}
 @keyframes popx{from{transform:none;opacity:1}to{transform:translateY(28px) scale(.94);opacity:0}}
 @keyframes bkx{from{opacity:1}to{opacity:0}}
+#ask{width:min(86vw,360px)}#ask .in{padding:20px 18px 16px;text-align:center}#ask h2{font-size:19px;line-height:1.3;margin:0}#ask p{margin:8px 0 0;color:var(--mu);font-size:14px}
+#ask .ab{display:flex;gap:10px;margin-top:18px}#ask button{flex:1;height:46px;font-weight:700;border:2px solid var(--ac);background:transparent}#ask button.y{background:var(--ac);color:var(--on)}#ask button.y.del{background:#b3261e;border-color:#b3261e}#ask button:focus:not(:focus-visible){outline:none}
 dialog img{width:100%;max-height:46vh;object-fit:cover;display:block}
 dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
 .tag{display:inline-block;border:1px solid var(--bd);border-radius:var(--r);padding:2px 9px;margin:6px 6px 0 0;font-size:13px;color:var(--mu)}
@@ -256,6 +258,7 @@ label.chk{display:flex;align-items:center;gap:8px}label.chk input{width:auto}
 <dialog id="sd"></dialog>
 <dialog id="m"><div class="dh"><div class="dt" id="mt"></div><button class="sx" id="ax" aria-label="Aggiungi espansione"><svg viewBox="0 0 1024 1024" width="22" height="22" fill="currentColor"><path d="M881.088 634.144a31.968 31.968 0 0 0-30.816-1.824 80 80 0 1 1 0-144.64A32 32 0 0 0 896 458.752V288a64 64 0 0 0-64-64h-144.896a144.48 144.48 0 0 0-44.576-120.96A144 144 0 0 0 400.96 224h-144.96a64 64 0 0 0-64 64v128.864a144.48 144.48 0 0 0-151.68 94.496 144.32 144.32 0 0 0 125.184 192.48c8.864 0.64 17.728 0.448 26.528-0.576V832a64 64 0 0 0 64 64h576a64 64 0 0 0 64-64v-170.752a31.968 31.968 0 0 0-14.912-27.104zM832 832H256v-170.752a32 32 0 0 0-45.728-28.928 80 80 0 1 1 0-144.64A32 32 0 0 0 256 458.752V288h186.752a32 32 0 0 0 28.928-45.728 80 80 0 1 1 144.64 0A32 32 0 0 0 645.248 288H832v128.928a144 144 0 1 0 0 286.208V832z"/></svg></button><button class="sx" id="ed" aria-label="Modifica"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><button class="sx" id="x" aria-label="Chiudi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="mi"></div><div id="mb" tabindex="-1" autofocus></div></dialog>
 <dialog id="f"></dialog>
+<dialog id="ask" aria-labelledby="askt"></dialog>
 <div id="bk"></div>
 <div class="sheet" id="fsh" role="dialog" aria-label="Filtra per"><div class="sh"><h2>Filtra Per</h2><button class="sx" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="sbd" id="fbody"></div><div class="sf"><button id="frs">Azzera</button><button class="pri" id="fap">Applica Filtri</button></div></div>
@@ -477,7 +480,7 @@ const qrSvg=t=>{const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleC
 async function resetData(){try{localStorage.removeItem('bg3'+U.id);localStorage.removeItem('pf'+U.id)}catch{}PJ='';G=[];X=[];T=[];D=[];C=[];S=[];$('#grid').innerHTML='';showTab('games');await load()}
 const rpc=async(f,a)=>{const r=await sb.rpc(f,a);if(r.error)throw new Error(r.error.message);return r.data};
 async function joinWith(code){
-  if(!confirm('Entrando nel nucleo vedrai e gestirai solo la libreria condivisa. La tua libreria resta intatta e tornerai a vederla uscendo dal nucleo. Continuare?'))return false;
+  if(!await ask('Entrare nel nucleo?','Vedrai e gestirai solo la libreria condivisa. La tua resta intatta e tornerai a vederla uscendo dal nucleo.','Entra'))return false;
   try{const r=await rpc('join_library',{p_code:code});await resetData();return true}
   catch(er){toast(er.message);return false}
 }
@@ -489,7 +492,7 @@ const QRI='<svg viewBox="136.3 178.8 708.8 708.9" width="24" height="24" fill="c
 const XQ='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const QD=document.createElement('dialog');QD.id='qd';document.body.append(QD);
 QD.onclick=ev=>{if(ev.target===QD)QD.close()};
-const logout=()=>{if(confirm('Uscire dall\'account?'))sb.auth.signOut()};
+const logout=async()=>{if(await ask('Uscire dall\'account?','','Esci',true))sb.auth.signOut()};
 function openQr(code){
   const url=location.origin+location.pathname+'?join='+code;
   QD.innerHTML=`<div class="dh"><div class="dt"><h2>Condividi la tua libreria</h2></div><button class="sx" id="qc" aria-label="Chiudi">${XQ}</button></div><div style="padding:0 18px 18px">${qrSvg(url)}<p class="cd">${e(code)}</p><div class="row"><button id="cc">Copia codice</button>${navigator.share?'<button id="sh">Condividi link</button>':''}</div></div>`;
@@ -512,10 +515,10 @@ function paintProfile(d){
   const g=id=>document.getElementById(id);
   g('lo').onclick=logout;
   if(g('qb'))g('qb').onclick=()=>openQr(d.code);
-  if(g('lv'))g('lv').onclick=async()=>{if(!confirm('Uscire dal nucleo? Tornerai alla tua libreria.'))return;
+  if(g('lv'))g('lv').onclick=async()=>{if(!await ask('Uscire dal nucleo?','Tornerai alla tua libreria.','Esci',true))return;
     const r=await sb.from('library_members').delete().eq('member_id',U.id);if(r.error)return toast('Errore: '+r.error.message);resetData()};
   if(g('jb'))g('jb').onclick=()=>{const v=g('jc').value.trim();if(!v)return toast('Inserisci un codice');g('jb').classList.add('on');joinWith(v).then(ok=>{if(!ok)g('jb')?.classList.remove('on')})};
-  PV.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{if(!confirm('Rimuovere '+b.dataset.n+' dal nucleo?'))return;
+  PV.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{if(!await ask('Rimuovere '+b.dataset.n+'?','Non farà più parte del nucleo.','Rimuovi',true))return;
     const r=await sb.from('library_members').delete().eq('member_id',b.dataset.rm);if(r.error)return toast('Errore: '+r.error.message);
     d.mem=d.mem.filter(m=>m.member_id!==b.dataset.rm);try{localStorage.setItem('pf'+U.id,JSON.stringify(d))}catch{}paintProfile(d);profileShow()});
 }
@@ -565,9 +568,8 @@ const wc=$('#wc'),wx=wc.getContext('2d');
   $('#bulbs').innerHTML='<i></i>'.repeat(24);
 })();
 const wcol=i=>{if(i===WL.length-1&&WL.length>1&&i%4===0)return [WX,1];return WP[i%4]};
-const wCompact=()=>innerHeight<740;
-const wTop=()=>$('#hd').offsetHeight+(wCompact()?154:178);
-function wheelSize(){return Math.max(220,Math.min(innerWidth-2,450,innerHeight-wTop()-151))}
+const wTop=()=>$('#hd').offsetHeight+154;
+function wheelSize(){return Math.max(220,Math.min(innerWidth-44,430,innerHeight-wTop()-151))}
 function wheelFit(){const s=wheelSize(),d=Math.min(devicePixelRatio||1,3);WSZ=s;wc.style.width=wc.style.height=s+'px';wc.width=wc.height=Math.round(s*d);wx.setTransform(d,0,0,d,0,0);
   const c=s/2,R=c-24;[...$('#bulbs').children].forEach((b,i)=>{const a=-Math.PI/2+(i+.5)*Math.PI/12;b.style.left=(c+Math.cos(a)*(R+7))+'px';b.style.top=(c+2+Math.sin(a)*(R+7))+'px'});
   $('#rays').style.width=$('#rays').style.height=(s*1.75)+'px';$('#halo').style.width=$('#halo').style.height=(R*.38+10)+'px'}
@@ -602,7 +604,7 @@ function wDraw(){
 function wSign(t,sub){const g=$('#sign'),b=g.querySelector('b'),m=g.querySelector('small'),w=g.clientWidth-32,key=t+'|'+sub+'|'+w+'|'+g.clientHeight;if(!w||b.dataset.k===key)return;b.dataset.k=key;
   b.textContent=t;m.textContent=sub;m.hidden=!sub;g.classList.toggle('sub',!!sub);b.classList.remove('two','one');b.style.fontSize='';let f=parseFloat(getComputedStyle(b).fontSize);const min=sub?19:20;
   while(f>min&&b.offsetWidth>w)b.style.fontSize=--f+'px';
-  if(b.offsetWidth>w){b.classList.add('two');b.style.fontSize=wCompact()?'15px':'18px'}}
+  if(b.offsetWidth>w){b.classList.add('two');b.style.fontSize='15px'}}
 function wLabel(){
   const n=WL.length,l=$('#wl'),s=$('#ws');
   WV.classList.toggle('win',WST==='idle'&&WWIN!=null&&!!WL[WWIN]);
@@ -663,7 +665,7 @@ function confetti(){
     requestAnimationFrame(f)})(t0);
 }
 
-const layout=()=>{const h=$('#hd').offsetHeight;document.documentElement.style.setProperty('--hh',h+'px');const g=$('#sr').hidden,st=g?0:58,sr=g?0:48;$('#stb').style.top=(h+12)+'px';$('#sr').style.top=(h+12+st)+'px';$('#toasts').style.top=(h+12+st+sr+10)+'px';$('main').style.paddingTop=(h+12+st+sr+(g?0:16))+'px';/* ruota appoggiata sopra i tab, insegna poco sopra la ruota */const wy=Math.max(wTop(),innerHeight-99-wheelSize());$('#wv').classList.toggle('compact',wCompact());$('#wv').style.paddingTop=(wy-5)+'px';$('#wt').style.top=(h+12)+'px';$('#sign').style.top=Math.max(h+64,wy-(wCompact()?66:84)-41)+'px'};
+const layout=()=>{const h=$('#hd').offsetHeight;document.documentElement.style.setProperty('--hh',h+'px');const g=$('#sr').hidden,st=g?0:58,sr=g?0:48;$('#stb').style.top=(h+12)+'px';$('#sr').style.top=(h+12+st)+'px';$('#toasts').style.top=(h+12+st+sr+10)+'px';$('main').style.paddingTop=(h+12+st+sr+(g?0:16))+'px';/* ruota appoggiata sopra i tab, insegna poco sopra la ruota */const base=innerHeight-99-wheelSize(),wy=Math.max(wTop(),base-Math.max(0,base-wTop()-52)*.45);$('#wv').style.paddingTop=(wy-5)+'px';$('#wt').style.top=(h+12)+'px';$('#sign').style.top=Math.max(h+64,wy-66-41)+'px'};
 let CURT='games',GY=0;
 function showTab(id){
   const x=TABS.find(t=>t.id===id)||TABS[0];
@@ -851,6 +853,10 @@ function bindCover(){
   $('#fcn').onclick=()=>$('#f').close();
 }
 let BACK=null;
+/* conferma nello stile dell'app: Promise<boolean> */
+function ask(title,text,okLabel,del){return new Promise(res=>{const d=$('#ask'),end=v=>{d.close();res(v)};
+  d.innerHTML=`<div class="in"><h2 id="askt">${e(title)}</h2>${text?`<p>${e(text)}</p>`:''}<div class="ab"><button type="button">Annulla</button><button type="button" class="y${del?' del':''}">${e(okLabel)}</button></div></div>`;
+  const [n,y]=d.querySelectorAll('button');n.onclick=()=>end(false);y.onclick=()=>end(true);d.oncancel=()=>res(false);d.showModal()})}
 /* chiusura morbida per tutte le finestre; passando da una all'altra lo sfondo scuro resta fermo */
 for(const d of document.querySelectorAll('dialog')){
   const P=HTMLDialogElement.prototype;let t=0;
@@ -884,7 +890,7 @@ function openForm(g){
   $('#fc').onclick=ev=>{if(ev.target.dataset.c)ev.target.classList.toggle('on')};
   $('#fs2').onchange=()=>{const n=$('#fs2').value==='__new';$('#fns').style.display=n?'':'none';$('#fns').required=n;if(n)$('#fns').focus()};
   $('#os').onclick=ev=>ev.currentTarget.classList.toggle('on');
-  if(g.id)$('#fdl').onclick=()=>{if(confirm('Eliminare questo gioco e le sue espansioni?'))del(g.id)};
+  if(g.id)$('#fdl').onclick=async()=>{if(await ask('Eliminare questo gioco?','Verranno eliminate anche le sue espansioni.','Elimina',true))del(g.id)};
   bindCover();
   $('#gf').onsubmit=ev=>{ev.preventDefault();save(g)};
   F2.showModal();
@@ -922,7 +928,7 @@ function openXForm(x,b){
   ${fld('Giocatori aggiuntivi',`<input name="additional_players" type="number" inputmode="numeric" min="0" required value="${x.additional_players??0}">`)}
   </div>${ffoot}</form>`;
   bindCover();
-  if(x.id)$('#fdl').onclick=async()=>{if(!confirm('Eliminare questa espansione?'))return;
+  if(x.id)$('#fdl').onclick=async()=>{if(!await ask('Eliminare questa espansione?','','Elimina',true))return;
     const r=await sb.from('expansions').delete().eq('id',x.id);if(r.error){$('#fm').textContent='Errore: '+r.error.message;return}
     if(x.image_name?.includes('/'))sb.storage.from('covers').remove([x.image_name]);BACK=null;$('#f').close();reopen(b.id)};
   $('#xf').onsubmit=async ev=>{ev.preventDefault();const f=new FormData(ev.target),fm=$('#fm'),btn=$('#fs');btn.disabled=true;fm.textContent='Salvataggio…';
