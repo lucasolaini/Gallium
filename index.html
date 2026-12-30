@@ -665,7 +665,7 @@ function confetti(){
     requestAnimationFrame(f)})(t0);
 }
 
-const layout=()=>{const h=$('#hd').offsetHeight;document.documentElement.style.setProperty('--hh',h+'px');const g=$('#sr').hidden,st=g?0:58,sr=g?0:48;$('#stb').style.top=(h+12)+'px';$('#sr').style.top=(h+12+st)+'px';$('#toasts').style.top=(h+12+st+sr+10)+'px';$('main').style.paddingTop=(h+12+st+sr+(g?0:16))+'px';/* ruota appoggiata sopra i tab, insegna poco sopra la ruota */const base=innerHeight-99-wheelSize(),wy=Math.max(wTop(),base-Math.max(0,base-wTop()-52)*.45);$('#wv').style.paddingTop=(wy-5)+'px';$('#wt').style.top=(h+12)+'px';$('#sign').style.top=Math.max(h+64,wy-66-41)+'px'};
+const layout=()=>{const h=$('#hd').offsetHeight;document.documentElement.style.setProperty('--hh',h+'px');const g=$('#sr').hidden,st=g?0:58,sr=g?0:48;$('#stb').style.top=(h+12)+'px';$('#sr').style.top=(h+12+st)+'px';$('#toasts').style.top=(h+12+st+sr+10)+'px';$('main').style.paddingTop=(h+12+st+sr+(g?0:16))+'px';/* ruota appoggiata sopra i tab, insegna poco sopra la ruota */const wy=Math.max(wTop(),Math.min(wTop()+49,innerHeight-99-wheelSize()));$('#wv').style.paddingTop=(wy-5)+'px';$('#wt').style.top=(h+12)+'px';$('#sign').style.top=Math.max(h+64,wy-66-41)+'px'};
 let CURT='games',GY=0;
 function showTab(id){
   const x=TABS.find(t=>t.id===id)||TABS[0];
