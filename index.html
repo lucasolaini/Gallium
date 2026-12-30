@@ -112,6 +112,8 @@ html:has(dialog[open]),body:has(dialog[open]),html.fv,html.fv body{overflow:hidd
 .toast button{flex:none;background:none;border:0;color:var(--plum);padding:0;display:grid;place-items:center;width:24px;height:24px}
 /* scroll: in alto scorrono insieme sotto l'intestazione, in basso escono insieme dal fondo dello schermo */
 body.hide #sr,body.hide #stb{transform:translate3d(0,-150px,0);pointer-events:none}
+/* app installata: barra e + agganciati al fondo, non calcolati dall'altezza (svh su iOS non e affidabile) */
+@media (display-mode:standalone){#tabs{top:auto;bottom:var(--tbb)}#fab{top:auto;bottom:calc(var(--tbb) + var(--tb) + 10px)}}
 body.hide #tabs{transform:translate3d(-50%,var(--outT,100px),0)}
 body.hide #fab{transform:translate3d(0,var(--outF,170px),0)}
 body.lock{overflow:hidden}
