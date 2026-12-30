@@ -664,7 +664,7 @@ function confetti(){
     requestAnimationFrame(f)})(t0);
 }
 
-const layout=()=>{const h=$('#hd').offsetHeight;document.documentElement.style.setProperty('--hh',h+'px');const g=$('#sr').hidden,st=g?0:58,sr=g?0:48;$('#stb').style.top=(h+12)+'px';$('#sr').style.top=(h+12+st)+'px';$('#toasts').style.top=(h+12+st+sr+10)+'px';$('main').style.paddingTop=(h+12+st+sr+(g?0:16))+'px';const free=innerHeight-wTop()-78-wheelSize()-112;$('#wv').classList.toggle('compact',wCompact());$('#wv').style.paddingTop=(wTop()+Math.max(0,free*.45))+'px';$('#wt').style.top=(h+12)+'px';$('#sign').style.top=(h+(wCompact()?70:74))+'px'};
+const layout=()=>{const h=$('#hd').offsetHeight;document.documentElement.style.setProperty('--hh',h+'px');const g=$('#sr').hidden,st=g?0:58,sr=g?0:48;$('#stb').style.top=(h+12)+'px';$('#sr').style.top=(h+12+st)+'px';$('#toasts').style.top=(h+12+st+sr+10)+'px';$('main').style.paddingTop=(h+12+st+sr+(g?0:16))+'px';const down=Math.max(0,(innerHeight-wTop()-wheelSize()-144)*.9);$('#wv').classList.toggle('compact',wCompact());$('#wv').style.paddingTop=(wTop()+down)+'px';$('#wt').style.top=(h+12)+'px';$('#sign').style.top=(h+(wCompact()?70:74)+down)+'px'};
 let CURT='games',GY=0;
 function showTab(id){
   const x=TABS.find(t=>t.id===id)||TABS[0];
