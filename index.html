@@ -164,7 +164,7 @@ dialog[open].nobk::backdrop{animation:none;background:transparent}
 dialog img{width:100%;max-height:46vh;object-fit:cover;display:block}
 dialog .in{padding:14px 16px 18px}dialog h2{margin:0 0 4px}
 .tag{display:inline-block;border:1px solid var(--bd);border-radius:var(--r);padding:2px 9px;margin:6px 6px 0 0;font-size:13px;color:var(--mu)}
-#m[open],#f[open],#sd[open]{display:flex;flex-direction:column;height:min(80vh,720px);height:min(80dvh,720px);max-height:none;overflow:hidden;margin-top:max(env(safe-area-inset-top),calc((100dvh - min(80dvh,720px))/2));margin-bottom:auto}.fb.kbpad{padding-bottom:60dvh}
+#m[open],#f[open],#sd[open]{display:flex;flex-direction:column;height:min(80vh,720px);height:min(80dvh,720px);max-height:none;overflow:hidden;margin-top:max(env(safe-area-inset-top),calc((100dvh - min(80dvh,720px))/2));margin-bottom:auto}
 .dh{flex:none;display:flex;align-items:flex-start;gap:6px;padding:14px 14px 12px 18px}
 .dt{flex:1;min-width:0;overflow-wrap:anywhere}.dt h2{margin:0;font-size:22px;font-weight:800;line-height:1.2}.dt div{color:var(--mu);font-size:15px;margin-top:2px}
 #m .dh .sx,#sd .dh .sx{flex:none}
@@ -959,13 +959,19 @@ async function del(id){
 }
 $('#fab').onclick=()=>openForm();
 /* tastiera: non si muove nulla. Niente scroll automatico; per un istante il campo risulta in cima cosi iOS non sposta la finestra.
-   Lo spazio in fondo (.kbpad) permette di scorrere a mano il contenuto se il campo resta coperto. */
+   Spazio in fondo solo se il campo resta coperto dalla tastiera, e solo quanto basta per scorrerlo in vista a mano. */
+function kbRoom(){const a=document.activeElement,f=a?.closest?.('dialog .fb'),v=window.visualViewport;if(!f||!v||!a.matches('input,textarea'))return;
+  const need=a.getBoundingClientRect().bottom+16-(v.offsetTop+v.height),extra=need-(f.scrollHeight-f.clientHeight-f.scrollTop);
+  if(need>0&&extra>0)f.style.paddingBottom=(parseFloat(getComputedStyle(f).paddingBottom)+extra)+'px'}
+window.visualViewport?.addEventListener('resize',kbRoom);
+document.addEventListener('focusin',()=>setTimeout(kbRoom,350));
+document.addEventListener('focusout',ev=>{const f=ev.target.closest?.('dialog .fb');if(f)setTimeout(()=>{if(!f.contains(document.activeElement))f.style.paddingBottom=''},100)});
 let TP=null;
 document.addEventListener('touchstart',ev=>{const t=ev.touches[0];TP=[t.clientX,t.clientY]},{passive:true});
 document.addEventListener('touchend',ev=>{const a=ev.target;
   if(!a.matches||!a.matches('dialog input:not([type=file]),dialog textarea')||a===document.activeElement)return;
   const t=ev.changedTouches[0];if(!TP||Math.hypot(t.clientX-TP[0],t.clientY-TP[1])>10)return;
-  ev.preventDefault();a.closest('.fb')?.classList.add('kbpad');
+  ev.preventDefault();
   a.style.transform='translateY(-2000px)';a.focus({preventScroll:true});setTimeout(()=>a.style.transform='',100);
   try{a.setSelectionRange(a.value.length,a.value.length)}catch(_){}},{passive:false});
 $('#gl').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
